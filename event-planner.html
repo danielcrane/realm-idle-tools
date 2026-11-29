@@ -20,14 +20,28 @@
     <div class="hero-copy">
       <p class="hero-kicker">Realm Idle · Christmas Event</p>
       <h1>Winter Wonderland</h1>
-      <p>Unlock the Snow Globe, compare Christmas treat farms and estimate loot from all ten Jolly monsters.</p>
-      <div class="hero-links"><a href="#snow-globe">Unlock the Snow Globe</a><a href="#treat-farming">Compare Treat Farming</a></div>
+      <p>Compare Christmas treats, learn the event combat rules and plan your Jolly Overlord farm.</p>
+      <div class="hero-links"><a href="#treat-guide">Explore Christmas Treats</a><a href="#event-combat">Event Combat Rules</a><a href="#boss-farming">Plan for Jolly Overlord</a></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <img class="hero-boss" src="combat_simulator/Assets/Monsters/winter/frozenoverlord.png" alt="" width="232" height="232">
       <img class="hero-globe" src="combat_simulator/Assets/Items/Misc/snowglobe.png" alt="" width="82" height="82">
     </div>
   </header>
+
+  <section class="winter-panel" id="treat-guide">
+    <div class="treat-guide-header">
+      <div><h2>Christmas Treats</h2><p id="treat-guide-meta" aria-live="polite"></p></div>
+      <fieldset class="tier-picks">
+        <legend>Treat Tier</legend>
+        <label class="tier-pick"><input type="radio" name="treat-tier" value="Small" checked><span class="tier-pips" aria-hidden="true"><i></i></span>Small</label>
+        <label class="tier-pick"><input type="radio" name="treat-tier" value="Large"><span class="tier-pips" aria-hidden="true"><i></i><i></i></span>Large</label>
+        <label class="tier-pick"><input type="radio" name="treat-tier" value="Grand"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i></i></span>Grand</label>
+      </fieldset>
+    </div>
+    <ul id="treat-guide-items" class="treat-guide-list"></ul>
+    <p class="winter-note">Effects are shown at full strength. Treats keep the same duration at half strength after the shop closes.</p>
+  </section>
 
   <div class="event-calendar" role="group" aria-label="Christmas event dates">
     <div class="event-date">
@@ -45,22 +59,6 @@
   </div>
   <noscript><p class="winter-note">Enable JavaScript to calculate gift, treat and loot estimates.</p></noscript>
 
-  <section class="winter-panel unlock-layout" id="snow-globe">
-    <div>
-      <h2>Unlock the Snow Globe</h2>
-      <p>The Snow Globe costs 15,000 Christmas Gifts and comes with a Tinsel Blade. Gifts accrue at 1,000 per credited hour, online or offline. From zero, budget 15 hours and save your first Gifts for the Globe.</p>
-      <p class="winter-note">An equipped Reindeer or Ice Reindeer adds 25% passive Gifts. Both drop inside Winter Wonderland, so this helps with the unlock only if you already own one.</p>
-    </div>
-    <div class="unlock-calculator">
-      <label for="gift-balance" class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmasgifts.png" width="24" height="24" alt=""> Current Christmas Gifts</label>
-      <input id="gift-balance" type="number" min="0" max="1000000000" step="1" value="0">
-      <label class="check"><input id="gift-reindeer" type="checkbox"><span class="winter-item"><img src="combat_simulator/Assets/Pets/reindeer.png" width="20" height="20" alt=""><img src="combat_simulator/Assets/Pets/icereindeer.png" width="20" height="20" alt=""> Reindeer or Ice Reindeer Equipped</span></label>
-      <div class="countdown"><output id="gift-countdown" for="gift-balance gift-reindeer">15h</output><span id="gift-progress-label">0 / 15,000 Gifts</span></div>
-      <progress id="gift-progress" max="15000" value="0" aria-label="Gifts toward the Snow Globe"></progress>
-      <p id="gift-detail" role="status"></p>
-    </div>
-  </section>
-
   <section class="winter-panel" id="treat-farming">
     <h2>Christmas Treat Farming</h2>
     <p>Choose a stockpile goal and enter your measured kills per hour for each monster you want to compare. For all five treats, the slowest drop sets the farming time.</p>
@@ -70,22 +68,14 @@
       <label>Drop Chance Multiplier<input id="winter-luck" type="number" min="0" max="20" step="any" value="1" aria-describedby="bonus-help"></label>
       <label>Double-Drop Chance (%)<input id="winter-double" type="number" min="0" max="100" step="any" value="0" aria-describedby="bonus-help"></label>
     </div>
-    <p class="winter-note" id="bonus-help">A 20% drop bonus is 1.20×. The same bonuses feed the loot table below. Treats last 30, 60 or 120 minutes by tier and retain half strength after the shop closes.</p>
+    <p class="winter-note" id="bonus-help">A 20% drop bonus is 1.20×. The same bonuses feed the loot table below.</p>
     <div class="presets" aria-label="Quick stockpile goals">
-      <button data-months="3" type="button">3 Months</button><button data-months="6" type="button">6 Months</button><button data-months="9" type="button">9 Months</button><button data-months="12" type="button">12 Months</button>
+      <button data-months="1" type="button">1 Month</button><button data-months="3" type="button">3 Months</button><button data-months="6" type="button">6 Months</button><button data-months="9" type="button">9 Months</button><button data-months="12" type="button">12 Months</button>
     </div>
     <p id="treat-summary" class="farm-summary" role="status"></p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Christmas treat farming comparison">
       <table class="farm-table"><thead><tr><th scope="col">Monster</th><th scope="col">Tier and Duration</th><th scope="col">Your Kills per Hour</th><th scope="col">Expected Treats per Hour</th><th scope="col">Farming Time</th></tr></thead><tbody id="treat-rows"></tbody></table>
     </div>
-    <ul class="winter-item-list treat-effects" aria-label="Treat effects">
-      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/candycane.png" width="24" height="24" alt=""><span><b>Candy Cane</b><small>Gathering</small></span></li>
-      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/gingerbread.png" width="24" height="24" alt=""><span><b>Gingerbread</b><small>Production</small></span></li>
-      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/hotcocoa.png" width="24" height="24" alt=""><span><b>Hot Cocoa</b><small>Damage</small></span></li>
-      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmaschocolate.png" width="24" height="24" alt=""><span><b>Christmas Chocolate</b><small>XP</small></span></li>
-      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmascoal.png" width="24" height="24" alt=""><span><b>Coal</b><small>Thieving</small></span></li>
-    </ul>
-    <p class="winter-note"><span class="winter-item"><img src="combat_simulator/Assets/Icons/supply_shop.png" width="23" height="23" alt=""> Event Shop</span> · <span id="treat-prices"></span></p>
   </section>
 
   <section class="winter-panel" id="winter-loot">
@@ -103,11 +93,13 @@
     <p class="winter-note">Pet and gear rolls use base odds. With all five gear slots filled, a gear roll awards bonus Snowflakes. Those bonus Snowflakes are separate from the direct drops shown here.</p>
   </section>
 
-  <section class="winter-panel winter-rules">
-    <h2>Gear and Food</h2>
-    <div>
+  <section class="winter-panel winter-rules" id="event-combat">
+    <h2>Event Combat and Gear</h2>
+    <div class="winter-rules-cards">
       <article>
         <h3>Cheer and Warmth</h3>
+        <p><strong>Cheer</strong> sets your maximum hit. The minimum is 30% of Cheer, rounded down. You start with 5 Cheer. A Common Tinsel Blade adds 12 and Common Tinsel Mittens add 6.</p>
+        <p><strong>Warmth</strong> makes enemy hits less likely to land and reduces their damage. Each point gives 5 event DEF. Common Tinsel Hat, Coat and Boots give 6, 10 and 6 Warmth.</p>
         <ul class="winter-item-list" aria-label="Christmas gear tiers">
           <li class="winter-item"><img src="combat_simulator/Assets/Items/Christmas/xmas1_weapon.png" width="30" height="30" alt=""> Tinsel</li>
           <li class="winter-item"><img src="combat_simulator/Assets/Items/Christmas/xmas2_weapon.png" width="30" height="30" alt=""> Holly</li>
@@ -125,6 +117,35 @@
         <p><span class="winter-item"><img src="combat_simulator/Assets/Pets/elf.png" width="22" height="22" alt=""> Elf</span> adds healing, Cheer and Snowflakes. <span class="winter-item"><img src="combat_simulator/Assets/Pets/snowman.png" width="22" height="22" alt=""> Snowman</span> adds Warmth.</p>
       </article>
     </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Winter Wonderland bonus rules">
+      <table class="bonus-table">
+        <thead><tr><th scope="col">Bonus</th><th scope="col">Effect in Winter Wonderland</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Blessings and Combat Potions</th><td>Disabled, including boss damage, damage reduction, blessing luck and the Drop Rate Potion.</td></tr>
+          <tr><th scope="row">Regular Combat Stats</th><td>ATK, STR, RNG, MAG, equipment DEF, lifesteal, flat pet damage and pet HP regeneration are disabled. Polar Bear and Ice Polar Bear also lose their minimum hit and boss damage bonuses.</td></tr>
+          <tr><th scope="row">Drop Luck</th><td>Rabbit and Penguin luck, VIP, Drop Rate Talent and Guild drop blessing improve ordinary loot and pet odds. The Community Centre drop bonus applies to ordinary loot. Combat Pet Whistles boost pet rolls. The Christmas gear roll has its own fixed chance.</td></tr>
+          <tr><th scope="row">Weather and Damage Bonuses</th><td>Weather and season double drops can increase ordinary loot quantities. Weather damage, Hot Cocoa damage, Damage Talents and Guild damage are disabled in the zone. An owned Alpha Heart can still proc in active combat.</td></tr>
+          <tr><th scope="row">Walking and Event Pets</th><td>Eagle gives 25% shorter walks. Reindeer and Ice Reindeer give 20% shorter walks and 25% more passive Gifts. Elf gives 10% Cheer, 20% Snowflakes and 25% food healing. Snowman gives 10% Warmth.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="winter-panel" id="boss-farming">
+    <h2>Farming Jolly Overlord</h2>
+    <p>Start with Jolly Chicken for the four Tinsel armor pieces. Upgrade with Snowflakes and move to the best-paying monster you can keep fighting. The examples below aim for the game’s <strong>Safe</strong> rating at Jolly Overlord, where its own food drops are expected to cover the damage you take.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Jolly Overlord farm estimates">
+      <table>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Gear Farming</th><th scope="col">Boss Kills per Hour</th><th scope="col">One Month of Hot Cocoa</th><th scope="col">One Month of Each Grand Treat</th></tr></thead>
+        <tbody id="boss-estimates"></tbody>
+      </table>
+    </div>
+    <p id="boss-shop-estimate" class="farm-summary"></p>
+    <details class="boss-details">
+      <summary>Example Gear Targets and Farming Route</summary>
+      <div id="boss-gear"></div>
+      <p class="winter-note">Gear times start inside the zone with the Tinsel Blade. The model collects all four armor pieces, upgrades as Snowflakes become available, then switches to the best estimated Snowflake rate rated Safe. Times assume continuous farming, no purchased food, no other loot bonuses and no deaths.</p>
+    </details>
+    <p class="winter-note">A month is 366 Grand treats of each type at two hours each. Base drops are 12.5% for Grand Hot Cocoa and 4.375% for each of the other four. The estimates use average drop rates, so the last treat you need can take longer.</p>
   </section>
   <footer>Realm Idle · Winter Wonderland Planner · Game Version 4.1.5.2</footer>
 </main>

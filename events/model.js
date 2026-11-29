@@ -14,10 +14,16 @@ const EventModel = (() => {
     return {chance,perHour:kills*chance*quantity*(1+doubleChance/100)};
   }
 
-  function unlock(winter,balance,reindeer){
-    const remaining=Math.max(0,winter.globeCost-balance);
-    const perHour=3600000/winter.threshold*(reindeer?1.25:1);
-    return {remaining,perHour,hours:remaining/perHour};
+  function passiveGiftRate(winter,reindeer){
+    return 3600000/winter.threshold*(reindeer?1.25:1);
+  }
+
+  function treatEffects(winter,tier){
+    const stats=winter.tiers[tier];
+    return winter.treatStats.map(({kind,name,effect})=>({
+      name,effect,pct:Math.round(stats[kind]*100),
+      ...(kind==='thieve'?{successPct:Math.round(stats[kind]*60)}:{})
+    }));
   }
 
   function treats(winter,monster,{months,kills,luck,doubleChance,treat}){
@@ -43,7 +49,7 @@ const EventModel = (() => {
     return parts.join(' ');
   }
 
-  return {rate,unlock,treats,duration};
+  return {rate,passiveGiftRate,treatEffects,treats,duration};
 })();
 if(typeof module!=='undefined')module.exports=EventModel;
 

@@ -11,7 +11,6 @@ const EventData = {
       "endMonth": 1,
       "endDay": 17
     },
-    "globeCost": 15000,
     "threshold": 3600,
     "treatPrices": {
       "Small": 150,
@@ -47,12 +46,40 @@ const EventData = {
         "mins": 120
       }
     },
+    "offStrength": 0.5,
     "treats": [
       "Candy Cane",
       "Gingerbread",
       "Hot Cocoa",
       "Christmas Chocolate",
       "Coal"
+    ],
+    "treatStats": [
+      {
+        "kind": "gather",
+        "name": "Candy Cane",
+        "effect": "Gathering Speed"
+      },
+      {
+        "kind": "process",
+        "name": "Gingerbread",
+        "effect": "Production Speed"
+      },
+      {
+        "kind": "dmg",
+        "name": "Hot Cocoa",
+        "effect": "Damage"
+      },
+      {
+        "kind": "xp",
+        "name": "Christmas Chocolate",
+        "effect": "All XP"
+      },
+      {
+        "kind": "thieve",
+        "name": "Coal",
+        "effect": "Thieving Speed"
+      }
     ],
     "monsters": [
       {
@@ -901,7 +928,147 @@ const EventData = {
       "Polar Bear": "combat_simulator/Assets/Pets/polarbear.png",
       "Ice Polar Bear": "combat_simulator/Assets/Pets/icepolarbear.png",
       "Ice Reindeer": "combat_simulator/Assets/Pets/icereindeer.png"
-    }
+    },
+    "bossEstimates": [
+      {
+        "label": "Base Drop Rate",
+        "luck": 1,
+        "hours": 70.7925685145294,
+        "snowflakes": 4612789,
+        "cheer": 1685,
+        "warmth": 1880,
+        "killsPerHour": 411.4285714285715,
+        "gear": {
+          "weapon": {
+            "set": "Starlight",
+            "rarity": "Voidborn"
+          },
+          "mittens": {
+            "set": "Starlight",
+            "rarity": "Forgotten"
+          },
+          "hat": {
+            "set": "Starlight",
+            "rarity": "Forgotten"
+          },
+          "coat": {
+            "set": "Starlight",
+            "rarity": "Godforged"
+          },
+          "boots": {
+            "set": "Starlight",
+            "rarity": "Eldritch"
+          }
+        },
+        "stages": [
+          {
+            "name": "Jolly Chicken",
+            "hours": 0
+          },
+          {
+            "name": "Jolly Goblin",
+            "hours": 0.29153563941299787
+          },
+          {
+            "name": "Jolly Skeleton",
+            "hours": 0.9628122922738661
+          },
+          {
+            "name": "Jolly Troll",
+            "hours": 1.8208306649772783
+          },
+          {
+            "name": "Jolly Frost Wolf",
+            "hours": 2.6265972248063374
+          },
+          {
+            "name": "Jolly Ice Elemental",
+            "hours": 20.916852943760585
+          },
+          {
+            "name": "Jolly Glacial Golem",
+            "hours": 28.51817135172078
+          },
+          {
+            "name": "Jolly Frost Giant",
+            "hours": 47.79505134125095
+          },
+          {
+            "name": "Jolly Frozen Yeti",
+            "hours": 59.34681675426833
+          }
+        ]
+      },
+      {
+        "label": "VIP and VIP+",
+        "luck": 1.75,
+        "hours": 54.165585574009796,
+        "snowflakes": 3183012,
+        "cheer": 1235,
+        "warmth": 1600,
+        "killsPerHour": 322.86995515695065,
+        "gear": {
+          "weapon": {
+            "set": "Starlight",
+            "rarity": "Godforged"
+          },
+          "mittens": {
+            "set": "Holly",
+            "rarity": "Eldritch"
+          },
+          "hat": {
+            "set": "Starlight",
+            "rarity": "Abyss"
+          },
+          "coat": {
+            "set": "Starlight",
+            "rarity": "Shadowbound"
+          },
+          "boots": {
+            "set": "Starlight",
+            "rarity": "Relic"
+          }
+        },
+        "stages": [
+          {
+            "name": "Jolly Chicken",
+            "hours": 0
+          },
+          {
+            "name": "Jolly Goblin",
+            "hours": 0.18459119496855347
+          },
+          {
+            "name": "Jolly Skeleton",
+            "hours": 0.7498448125990694
+          },
+          {
+            "name": "Jolly Troll",
+            "hours": 1.6215114792657364
+          },
+          {
+            "name": "Jolly Frost Wolf",
+            "hours": 2.4044041074708637
+          },
+          {
+            "name": "Jolly Ice Elemental",
+            "hours": 20.864688421196355
+          },
+          {
+            "name": "Jolly Glacial Golem",
+            "hours": 23.03728740544179
+          },
+          {
+            "name": "Jolly Frost Giant",
+            "hours": 33.90747062753315
+          },
+          {
+            "name": "Jolly Frozen Yeti",
+            "hours": 42.6452574212821
+          }
+        ]
+      }
+    ]
   }
 };
 if(typeof module !== "undefined") module.exports = EventData;

@@ -22,13 +22,76 @@
   for(const monster of winter.monsters)$('winter-target').add(new Option(monster.name,monster.id));
   for(const name of winter.treats)$('treat-target').add(new Option(name,name));
 
-  function renderUnlock(){
-    const balance=number('gift-balance');
-    const {hours,perHour,remaining}=EventModel.unlock(winter,balance,$('gift-reindeer').checked);
-    $('gift-countdown').textContent=remaining?EventModel.duration(hours):'Ready to Unlock';
-    $('gift-progress').value=Math.min(balance,winter.globeCost);
-    $('gift-progress-label').textContent=format(Math.min(balance,winter.globeCost))+' / '+format(winter.globeCost)+' Gifts';
-    $('gift-detail').textContent=remaining?format(remaining)+' Gifts left at '+format(perHour)+' per credited hour.':'Buy the Snow Globe in the Christmas Event Shop.';
+  function renderTreatGuide(){
+    const tier=document.querySelector('[name="treat-tier"]:checked').value;
+    $('treat-guide-meta').textContent=winter.tiers[tier].mins+' minutes per treat · '+format(winter.treatPrices[tier])+' Gifts each';
+    $('treat-guide-items').replaceChildren(...EventModel.treatEffects(winter,tier).map(effect=>{
+      const item=document.createElement('li');
+      item.className='treat-guide-item';
+      const name=document.createElement('strong');
+      name.textContent=effect.name;
+      const bonus=document.createElement('span');
+      bonus.className='treat-guide-bonus';
+      bonus.textContent='+'+effect.pct+'% '+effect.effect;
+      const copy=document.createElement('div');
+      copy.append(name,bonus);
+      if(effect.successPct){
+        const success=document.createElement('small');
+        success.textContent='+'+effect.successPct+' percentage points to thieving success';
+        copy.append(success);
+      }
+      if(effect.name==='Hot Cocoa'){
+        const note=document.createElement('small');
+        note.textContent='Damage bonus applies outside Winter Wonderland.';
+        copy.append(note);
+      }
+      item.append(artwork(winter.icons[effect.name],36),copy);
+      return item;
+    }));
+  }
+  function renderBossGuide(){
+    const boss=winter.monsters.at(-1);
+    const shopExamples=[];
+    for(const estimate of winter.bossEstimates){
+      const {label,hours,cheer,warmth,snowflakes,killsPerHour,luck,gear,stages}=estimate;
+      const month=EventModel.treats(winter,boss,{months:1,kills:killsPerHour,luck,doubleChance:0,treat:''});
+      const cocoa=month.rows.find(treat=>treat.name==='Hot Cocoa');
+      const giftDrop=boss.drops.find(drop=>drop.item==='Christmas Gift');
+      const shopPerHour=(EventModel.rate(giftDrop,killsPerHour).perHour+EventModel.passiveGiftRate(winter,false))/winter.treatPrices.Grand;
+      const slower=month.rows.filter(treat=>treat!==cocoa);
+      const withShop=slower.reduce((total,treat)=>total+treat.quantity,0)/
+        (slower.reduce((total,treat)=>total+treat.perHour,0)+shopPerHour);
+      shopExamples.push(format(withShop,1)+' h '+(luck===1?'at base drop rate':'with VIP and VIP+'));
+      const row=$('boss-estimates').insertRow();
+      const title=document.createElement('th');
+      title.scope='row';
+      title.textContent=label;
+      row.append(title);
+      for(const value of [format(hours,0)+' h',format(killsPerHour,0),format(cocoa.hours,1)+' h',format(month.hours,1)+' h']){
+        row.insertCell().textContent=value;
+      }
+
+      const panel=document.createElement('article');
+      const heading=document.createElement('h3');
+      heading.textContent=label;
+      const stats=document.createElement('p');
+      stats.append(format(cheer)+' Cheer · '+format(warmth)+' Warmth · ',itemLabel('Snowflake',format(snowflakes)+' Snowflakes'));
+      const items=document.createElement('dl');
+      items.className='boss-gear-list';
+      for(const [slot,{set,rarity}] of Object.entries(gear)){
+        const name=document.createElement('dt');
+        name.textContent=slot==='weapon'?'Blade':slot[0].toUpperCase()+slot.slice(1);
+        const grade=document.createElement('dd');
+        grade.textContent=set+' · '+rarity;
+        items.append(name,grade);
+      }
+      const route=document.createElement('p');
+      route.className='winter-note';
+      route.textContent=stages.map(stage=>stage.name.replace(/^Jolly /,'')).join(' → ');
+      panel.append(heading,stats,items,route);
+      $('boss-gear').append(panel);
+    }
+    $('boss-shop-estimate').textContent='Spend your earned Gifts on the four slower Grand treats, and the all-five estimate drops to '+shopExamples.join(' or ')+'.';
   }
 
   const comparisons=winter.monsters.map(monster=>{
@@ -81,7 +144,7 @@
   function renderLoot(){
     const monster=winter.monsters.find(m=>m.id===$('winter-target').value);
     const kills=number('winter-kph'),{luck,doubleChance}=conditions(),pet=$('winter-pet').value;
-    const {perHour}=EventModel.unlock(winter,0,pet==='reindeer');
+    const perHour=EventModel.passiveGiftRate(winter,pet==='reindeer');
     $('winter-target-art').src=monster.image;
     $('winter-pet-art').replaceChildren(...(pet==='elf'?[artwork(winter.icons.Elf)]:pet==='reindeer'?
       [artwork(winter.icons.Reindeer),artwork(winter.icons['Ice Reindeer'])]:[]));
@@ -100,7 +163,7 @@
     }));
   }
 
-  for(const id of ['gift-balance','gift-reindeer'])$(id).addEventListener('input',renderUnlock);
+  for(const input of document.querySelectorAll('[name="treat-tier"]'))input.addEventListener('change',renderTreatGuide);
   for(const id of ['treat-months','treat-target'])$(id).addEventListener('input',renderFarm);
   for(const button of document.querySelectorAll('[data-months]'))button.addEventListener('click',()=>{
     $('treat-months').value=button.dataset.months;
@@ -117,8 +180,8 @@
     renderLoot();
   });
   $('winter-pet').addEventListener('input',renderLoot);
-  $('treat-prices').textContent=Object.entries(winter.treatPrices).map(([tier,price])=>tier+' '+format(price)).join(' · ')+' Gifts per treat';
-  renderUnlock();
+  renderTreatGuide();
+  renderBossGuide();
   renderFarm();
   renderLoot();
 })();
