@@ -29,10 +29,19 @@
     </div>
   </header>
 
-  <div class="event-calendar" aria-label="Christmas event dates">
-    <div><span class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmasgifts.png" width="23" height="23" alt=""> Gifts Open</span><strong>29 Nov · 17:00 UTC</strong></div>
-    <div><span class="winter-item"><img src="combat_simulator/Assets/Items/Misc/snowglobe.png" width="23" height="23" alt=""> Winter Wonderland Closes</span><strong>11 Jan · 00:00 UTC</strong></div>
-    <div><span class="winter-item"><img src="combat_simulator/Assets/Icons/supply_shop.png" width="23" height="23" alt=""> Event Shop Closes</span><strong>18 Jan · 00:00 UTC</strong></div>
+  <div class="event-calendar" role="group" aria-label="Christmas event dates">
+    <div class="event-date">
+      <span class="event-date-icon"><img src="combat_simulator/Assets/Items/Misc/christmasgifts.png" width="24" height="24" alt=""></span>
+      <div class="event-date-copy"><span>Gifts Open</span><time datetime="2026-11-29T17:00:00Z">29 Nov · 17:00 UTC</time></div>
+    </div>
+    <div class="event-date">
+      <span class="event-date-icon"><img src="combat_simulator/Assets/Items/Misc/snowglobe.png" width="24" height="24" alt=""></span>
+      <div class="event-date-copy"><span>Winter Wonderland Closes</span><time datetime="2027-01-11T00:00:00Z">11 Jan · 00:00 UTC</time></div>
+    </div>
+    <div class="event-date">
+      <span class="event-date-icon"><img src="combat_simulator/Assets/Icons/supply_shop.png" width="24" height="24" alt=""></span>
+      <div class="event-date-copy"><span>Event Shop Closes</span><time datetime="2027-01-18T00:00:00Z">18 Jan · 00:00 UTC</time></div>
+    </div>
   </div>
   <noscript><p class="winter-note">Enable JavaScript to calculate gift, treat and loot estimates.</p></noscript>
 
