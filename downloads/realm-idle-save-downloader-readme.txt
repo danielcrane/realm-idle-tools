@@ -6,7 +6,7 @@ An unofficial local tool for downloading your own Realm Idle cloud save. Interne
 Windows x64 Setup
 -----------------
 
-1. Download the Windows x64 portable ZIP and choose Extract All. Run the launcher from the extracted folder.
+1. Download the Windows x64 portable ZIP and choose Extract All. Keep the downloader folder beside the launcher.
 2. Double-click Start Save Downloader.cmd. No Node.js installation, terminal commands, or administrator access are needed.
 3. Your normal browser opens. Click Sign In with Google and Download Save, then choose the Google account you use in the game.
 4. Your browser downloads a timestamped JSON file, normally to Downloads. If needed, click Download JSON Again on the page.
@@ -22,9 +22,9 @@ https://nodejs.org/en/download/
 
 On Windows, double-click Start Save Downloader.cmd. On macOS or Linux, open a terminal in the extracted folder and run the following command.
 
-    node server.cjs
+    node downloader/server.cjs
 
-There is no npm install, account setup, API key entry, or configuration step. If the browser does not open automatically, copy the localhost address printed in the launcher window. To start without opening a browser, run node server.cjs --no-open.
+There is no npm install, account setup, API key entry, or configuration step. If the browser does not open automatically, copy the localhost address printed in the launcher window. To start manually without opening a browser, run node downloader/server.cjs --no-open.
 
 Which Save Is Downloaded?
 -------------------------
@@ -47,7 +47,7 @@ Troubleshooting
 ---------------
 
 Nothing Opens
-Keep the launcher window open and enter its printed localhost address in a normal browser. Opening index.html directly will not work.
+Keep the launcher window open and enter its printed localhost address in a normal browser.
 
 Popup Blocked or Sign-In Stuck
 Allow popups for the local page, or try Firefox in a normal browser window. Do not use an embedded app browser. Do not turn off browser security globally.
@@ -68,4 +68,4 @@ The launcher is an unsigned local script. Review the files or ask the person who
 Licenses
 --------
 
-The downloader code is provided under the MIT license in LICENSE.txt. Firebase SDK files retain their notices and are covered by sdk/LICENSE.txt. The Windows portable edition additionally includes Node.js license notices in runtime/LICENSE.txt.
+The downloader code is provided under the MIT license in downloader/LICENSE.txt. Firebase SDK files retain their notices and are covered by downloader/sdk/LICENSE.txt. The Windows portable edition additionally includes Node.js license notices in downloader/runtime/LICENSE.txt.
