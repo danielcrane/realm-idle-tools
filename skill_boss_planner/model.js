@@ -2,12 +2,13 @@
 const SkillBossModel=(()=>{
  const S=typeof module!=='undefined'?require('./source-data.js'):SkillBossSource;
  const X=typeof module!=='undefined'?require('../xp/source-data.js'):{data:XP_GAME_DATA,rules:XPSource};
+ const P=typeof module!=='undefined'?require('../maintenance/progression-model.js'):globalThis.Progression;
  const G=X.data,R=X.rules,C=S.config,slots=['helm','body','legs','boots','gloves'];
  const none={name:'None',bonus:{},effect:{},level:1,value:0};
  const options={blessings:[none,...G.blessings.filter(x=>x.effect.tool_speed)],potions:[none,...G.potions.filter(x=>x.stat==='gathering_speed')],amulets:[none,...G.gear.filter(x=>x.gathSpeed)]};
  const pets=skill=>[none,...G.pets.filter(x=>x.bonus.tool_speed||x.bonus.blessing_power||(x.skill===skill&&x.bonus.skill_speed))];
  const armor=(skill,slot)=>[none,...G.gear.filter(x=>x.skillOf===skill&&x.slot===slot)];
- const defaults={boss:'skill_boss_treant',level:130,tool:'Copper Axe',toolRarity:'Common',amulet:'None',amuletRarity:'Common',pet:'None',blessing:'None',divinity:130,potion:'None',potionMinutes:4,community:0,candy:'None',candyMinutes:30,weatherMode:'manual',season:'winter',weather:'sunny',mode:'active',attempts:5,used:0,ticks:200,remaining:200,banked:0,awaySeconds:120,reload:false,prior:0,best:0,start:'2026-10-02T12:00',...Object.fromEntries(slots.flatMap(k=>[[k,'None'],[k+'Rarity','Common']]))};
+ const defaults={...P.defaults,boss:'skill_boss_treant',level:130,tool:'Copper Axe',toolRarity:'Common',amulet:'None',amuletRarity:'Common',pet:'None',blessing:'None',divinity:130,potion:'None',potionMinutes:4,community:0,candy:'None',candyMinutes:30,weatherMode:'manual',season:'winter',weather:'sunny',mode:'active',attempts:5,used:0,ticks:200,remaining:200,banked:0,awaySeconds:120,reload:false,prior:0,best:0,start:'2026-10-02T12:00',...Object.fromEntries(slots.flatMap(k=>[[k,'None'],[k+'Rarity','Common']]))};
  function num(v,label,min,max,integer=false){const n=Number(v);if(v===''||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error(`${label}: enter ${integer?'a whole number':'a number'} from ${min} to ${max}.`);return n;}
  function pick(list,name){const v=list.find(x=>x.name===name);if(!v)throw Error('Invalid selection: '+name);return v;}
  function prepare(input){
@@ -21,7 +22,7 @@ const SkillBossModel=(()=>{
   for(const slot of slots){const a=pick(armor(boss.skill,slot),s[slot]);gear+=scale(a,'skillSpeed','skillScale',s[slot+'Rarity']);if(a.bossSet===boss.id)pieces++;}
   const set=pieces>=6?.15:pieces>=3?.05:0;gear+=set;
   const community=num(s.community,'Community completion',0,100);if(![0,25,50,75,100].includes(community))throw Error('Choose a Community Centre tier.');
-  const factors={Tool:tool.speed*(1+(rarity(s.toolRarity)-1)*.25),Blessing:1+(blessing.effect.tool_speed||0)*(1+(pet.skill==='divinity'?(pet.bonus.blessing_power||0):0)),Pet:1+(pet.bonus.tool_speed||0)+(pet.skill===boss.skill?(pet.bonus.skill_speed||0):0),'Equipment + set':1+gear,Potion:1+pick(options.potions,s.potion).value,Community:community>=25?1.05:1};
+  const factors={Tool:tool.speed*(1+(rarity(s.toolRarity)-1)*.25),Blessing:1+(blessing.effect.tool_speed||0)*(1+(pet.skill==='divinity'?(pet.bonus.blessing_power||0):0)),Pet:1+(pet.bonus.tool_speed||0)+(pet.skill===boss.skill?(pet.bonus.skill_speed||0):0),'Equipment + set':1+gear,Potion:1+pick(options.potions,s.potion).value,Community:community>=25?1.05:1,'Gathering Talent and Guild':1+P.bonus(s,'gather')};
   const start=Date.parse(s.start+'Z');if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(s.start)||!Number.isFinite(start)||new Date(start).toISOString().slice(0,16)!==s.start||start<Date.UTC(2020,0,1)||start>=Date.UTC(2101,0,1))throw Error('Choose a UTC date from 2020 through 2100.');
   if(s.weatherMode!=='manual'||!R.SEASONS[s.season]||!R.WEATHERS[s.weather])throw Error('Choose valid weather.');
   if(s.candy!=='None'&&!G.candies[s.candy])throw Error('Choose a candy tier.');

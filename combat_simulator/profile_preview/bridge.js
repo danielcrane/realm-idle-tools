@@ -3,12 +3,12 @@
  const M=typeof module!=='undefined'?require('../../character_profile/model.js'):root.CharacterProfile;
  const E=typeof module!=='undefined'?require('./engine.js'):root.CombatSim;
  const R=M.R,clone=v=>structuredClone(v),equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- const bonusKeys=['bosses','killLog','vip','vip2','communityTier','museumByStyle'];
+ const bonusKeys=[...Object.keys((typeof module!=='undefined'?require('../../maintenance/progression-model.js'):root.Progression).defaults),'bosses','killLog','vip','vip2','communityTier','museumByStyle'];
  const gear=c=>({equip:c.equip,rarities:c.rarities,prayer:c.prayer});
  function fromProfile(profile,setId,current=E.defaults()){
   const p=M.validate(profile),c=clone(current),set=p.combatSets.find(s=>s.id===setId);
   for(const s of E.skillNames){c.levels[s]=p.skills[s].level;c.exactXP??={};c.exactXP[s]=p.skills[s].xp??R.getXPFor(p.skills[s].level);}
-  Object.assign(c,{bosses:clone(p.account.bosses),killLog:clone(p.account.killLog),vip:p.account.vip,vip2:p.account.vipPlus,communityTier:p.account.communityTier,museumByStyle:M.museumBonuses(p),museumMode:'manual',collection:{}});
+  Object.assign(c,p.account.progression,{bosses:clone(p.account.bosses),killLog:clone(p.account.killLog),vip:p.account.vip,vip2:p.account.vipPlus,communityTier:p.account.communityTier,museumByStyle:M.museumBonuses(p),museumMode:'manual',collection:{}});
   if(set){c.equip={};c.rarities={};for(const [slot,item] of Object.entries(set.equipment)){c.equip[slot]=item.name;c.rarities[slot]=item.rarity;}c.equip.pet=set.pet||null;c.prayer=set.blessing;}
   return E.normalize(c);
  }
@@ -30,7 +30,7 @@
    if(!row?.rarities){warnings.push(name+' has no rarity breakdown; existing spare quantities were retained.');c.ammo.push(...current.ammo.filter(a=>a.name===name));continue;}
    for(const [tier,count] of Object.entries(row.rarities)){const spare=Math.max(0,count-(c.equip.ammo===name&&c.rarities.ammo===Number(tier)?1:0));if(spare)c.ammo.push({name,tier:Number(tier),qty:spare});}
   }
-  c.infiniteFood=false;c.infiniteAmmo=false;if(!inv.complete)warnings.push('Unrecorded quantities are unknown; existing values for those items were retained.');return {config:E.normalize(c),warnings};
+  c.infiniteFood=false;c.advancedAmmo=true;c.infiniteAmmo=false;if(!inv.complete)warnings.push('Unrecorded quantities are unknown; existing values for those items were retained.');return {config:E.normalize(c),warnings};
  }
  const api={fromProfile,merge,modified,setFromConfig,supplies,bonusKeys,gear};if(typeof module!=='undefined')module.exports=api;else root.CombatProfileBridge=api;
 })(globalThis);

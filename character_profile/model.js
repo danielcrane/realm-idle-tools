@@ -2,13 +2,14 @@
 (function(root){
   'use strict';
   const R=typeof module!=='undefined'?require('../combat_simulator/source-rules.js'):root.RealmRules;
+  const P=typeof module!=='undefined'?require('../maintenance/progression-model.js'):root.Progression;
   const X=typeof module!=='undefined'?require('../xp/source-data.js').data:XP_GAME_DATA;
   const LEGACY_STORAGE_KEY='realm-public-character-profile-v1';
   const requestedId=typeof location!=='undefined'?new URLSearchParams(location.search).get('character'):null;
   const characterId=requestedId&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(requestedId)?requestedId:'default';
   const scopedKey=key=>characterId==='default'?key:key+':character:'+characterId;
   const STORAGE_KEY=scopedKey(LEGACY_STORAGE_KEY);
-  const skills={attack:'Attack',strength:'Strength',defense:'Defense',ranged:'Ranged',magic:'Magic',...X.skills};
+  const skills={attack:'Attack',strength:'Strength',defense:'Defense',ranged:'Ranged',magic:'Magic',hunter:'Hunter',...X.skills};
   const combatSkills=['attack','strength','defense','ranged','magic'];
   const slots={weapon:'Weapon',shield:'Off Hand',helm:'Head',body:'Body',legs:'Legs',boots:'Feet',gloves:'Hands',ring1:'Ring I',ring2:'Ring II',cape:'Cape',ammo:'Ammo / Sigil',amulet:'Amulet'};
   const petMap=new Map();
@@ -33,7 +34,7 @@
   const blessings=[...R.PRAYERS,...R.TOME_UNLOCKED_PRAYERS];
   const monsters=[...new Map(Object.values(R.MONSTERS).flat().map(m=>[m.name,m])).values()];
   const emptyBonuses=()=>Object.fromEntries(Object.entries(R.MUSEUM_BASE).map(([style,base])=>[style,Object.fromEntries(Object.keys(base).map(k=>[k,0]))]));
-  function defaults(){return {version:1,name:'My Adventurer',inventory:{complete:false,items:{}},lastGameImport:null,skills:Object.fromEntries(Object.keys(skills).map(k=>[k,{level:1,xp:null}])),pets:[],museum:{mode:'collection',items:{},manual:emptyBonuses()},combatSets:[],skillingSets:[],skillingGear:emptySkillingGear(),account:{vip:false,vipPlus:false,communityTier:0,bosses:[],tomes:[],killLog:{}}};}
+  function defaults(){return {version:1,name:'My Adventurer',inventory:{complete:false,items:{}},lastGameImport:null,skills:Object.fromEntries(Object.keys(skills).map(k=>[k,{level:1,xp:null}])),pets:[],museum:{mode:'collection',items:{},manual:emptyBonuses()},combatSets:[],skillingSets:[],skillingGear:emptySkillingGear(),account:{progression:P.normalize(),vip:false,vipPlus:false,communityTier:0,bosses:[],tomes:[],killLog:{}}};}
   function newSet(kind,id,name,skill='woodcutting'){return {id,name,skill:kind==='skilling'?skill:null,equipment:{},tool:null,pet:'',blessing:''};}
   const skillingGroups={jewelry:'Jewellery',woodcutting:'Woodcutting',mining:'Mining',fishing:'Fishing'};
   const jewelrySlots={gatheringAmulet:'Amethyst Amulet',productionAmulet:'Topaz Amulet',ring1:'Pearl Ring I',ring2:'Pearl Ring II'};
@@ -63,6 +64,7 @@
   }
   function setSlots(kind,skill){return kind==='combat'?Object.keys(slots):[...(X.tools[skill]?['helm','body','legs','boots','gloves']:[]),'amulet','ring1','ring2'];}
   function offHandAllowed(weaponName,offHandName){const weapon=R.EQUIPMENT[weaponName];return !offHandName||!weapon?.twoHand||!!(weapon.ranged&&R.EQUIPMENT[offHandName]?.quiver);}
+  function fixedRarity(name){return !!R.EQUIPMENT[name]?.infinite&&name!=='Wraith Rune';}
   function cap(style,stat){return stat==='def'?R.MUSEUM_DEF_CAP[style]:stat==='dr'?R.MUSEUM_DR_CAP[style]:R.MUSEUM_CAP[stat]??1e12;}
   function museumBonuses(p){
     const result=emptyBonuses();
@@ -77,7 +79,7 @@
   }
   function communityBonuses(tier){return Object.fromEntries(R.CC_TIERS.map((row,i)=>[row.key,i<tier?.05:0]));}
   function blessingAvailable(p,id){const b=blessings.find(b=>b.id===id);return !id||!!b&&(R.TOME_UNLOCKED_PRAYERS.some(t=>t.id===id)?p.account.tomes.includes(id):b.level<=p.skills.divinity.level);}
-  function warnings(p,set){const out=[];if(set.pet&&!p.pets.includes(set.pet))out.push('The selected pet is not marked as owned.');if(!blessingAvailable(p,set.blessing))out.push('The selected blessing requires a higher Divinity level or an unlocked tome.');if(set.tool){const tool=X.tools[set.skill]?.find(t=>t.name===set.tool.name);if(tool&&p.skills[set.skill].level<tool.level)out.push(`${tool.name} requires ${skills[set.skill]} level ${tool.level}.`);}return out;}
+  function warnings(p,set){const out=[];for(const item of Object.values(set.equipment||{})){const required=R.EQUIPMENT[item.name]?.hunterLvl;if(required>p.skills.hunter.level)out.push(item.name+' requires Hunter level '+required+'.');}if(set.pet&&!p.pets.includes(set.pet))out.push('The selected pet is not marked as owned.');if(!blessingAvailable(p,set.blessing))out.push('The selected blessing requires a higher Divinity level or an unlocked tome.');if(set.tool){const tool=X.tools[set.skill]?.find(t=>t.name===set.tool.name);if(tool&&p.skills[set.skill].level<tool.level)out.push(`${tool.name} requires ${skills[set.skill]} level ${tool.level}.`);}return out;}
   function assert(value,message){if(!value)throw new Error(message);}
   function obj(v,label){assert(v&&typeof v==='object'&&!Array.isArray(v),label+' must be an object.');return v;}
   function num(v,min,max,label,integer=true){assert(typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max&&(!integer||Number.isInteger(v)),`${label} must be ${integer?'a whole number':'a number'} between ${min} and ${max}.`);return v;}
@@ -87,9 +89,9 @@
   function validate(raw){
     obj(raw,'Profile');assert(raw.version===1,'Unsupported profile version.');
     const p=defaults();p.name=str(raw.name,'Character name',60);obj(raw.skills,'Skills');
-    for(const key of Object.keys(skills)){const s=obj(raw.skills[key],skills[key]);const level=num(s.level,1,130,skills[key]+' level');const xp=s.xp===null?null:num(s.xp,0,Number.MAX_SAFE_INTEGER,skills[key]+' total XP',false);assert(xp===null||R.getLevel(xp)===level,skills[key]+' level and total XP do not match.');p.skills[key]={level,xp};}
+    for(const key of Object.keys(skills)){const s=obj(raw.skills[key]??(key==='hunter'?{level:1,xp:null}:undefined),skills[key]);const level=num(s.level,1,130,skills[key]+' level');const xp=s.xp===null?null:num(s.xp,0,Number.MAX_SAFE_INTEGER,skills[key]+' total XP',false);assert(xp===null||R.getLevel(xp)===level,skills[key]+' level and total XP do not match.');p.skills[key]={level,xp};}
     p.pets=[...new Set(selected(raw.pets,petVariants.map(p=>p.name),'owned pets').map(canonicalPet))];
-    const a=obj(raw.account,'Account');for(const key of ['vip','vipPlus']){assert(typeof a[key]==='boolean','VIP status must be on or off.');p.account[key]=a[key];}
+    const a=obj(raw.account,'Account');p.account.progression=P.normalize(a.progression||{});for(const key of ['vip','vipPlus']){assert(typeof a[key]==='boolean','VIP status must be on or off.');p.account[key]=a[key];}
     p.account.communityTier=num(a.communityTier,0,4,'Community Centre tier');
     p.account.bosses=selected(a.bosses,Object.values(R.MONSTERS).flat().filter(m=>m.boss).map(m=>m.id),'boss clears');
     p.account.tomes=selected(a.tomes,R.TOME_UNLOCKED_PRAYERS.map(t=>t.id),'unlocked tomes');
@@ -105,7 +107,7 @@
         const name=str(row.name,'Set name');assert(!names.has(name.toLowerCase()),'Set names must be unique within each category.');names.add(name.toLowerCase());
         const skill=kind==='skilling'?choice(row.skill,Object.keys(X.skills),'skilling skill'):null;
         const set=newSet(kind,id,name,skill);set.pet=canonicalPet(choice(row.pet,['',...petVariants.map(p=>p.name)],'set pet'));set.blessing=choice(row.blessing,['',...blessings.map(b=>b.id)],'blessing');
-        for(const [slot,value] of Object.entries(obj(row.equipment,'Equipment'))){choice(slot,setSlots(kind,skill),'equipment slot');obj(value,'Equipment item');const item=choice(value.name,gearOptions(kind,skill,slot),'equipment item');const rarity=num(value.rarity,1,21,'Item rarity');assert(!R.EQUIPMENT[item]?.infinite||item==='Wraith Rune'||rarity===1,'Only Wraith Rune supports rarities above Common; other infinite runes use Common rarity.');set.equipment[slot]={name:item,rarity};}
+        for(const [slot,value] of Object.entries(obj(row.equipment,'Equipment'))){choice(slot,setSlots(kind,skill),'equipment slot');obj(value,'Equipment item');const item=choice(value.name,gearOptions(kind,skill,slot),'equipment item');const rarity=num(value.rarity,1,21,'Item rarity');assert(!fixedRarity(item)||rarity===1,'Only Wraith Rune supports rarities above Common; other infinite runes use Common rarity.');set.equipment[slot]={name:item,rarity};}
         assert(offHandAllowed(set.equipment.weapon?.name,set.equipment.shield?.name),'A two-handed weapon cannot be combined with this off-hand item. Bows allow quivers.');
         if(row.tool!==null){assert(kind==='skilling'&&X.tools[skill],'This set cannot have a gathering tool.');obj(row.tool,'Tool');set.tool={name:choice(row.tool.name,X.tools[skill].map(t=>t.name),'tool'),rarity:num(row.tool.rarity,1,21,'Tool rarity')};}
         return set;
@@ -169,6 +171,6 @@
     storage.setItem(marker,'1');
     for(const key of keys)storage.removeItem(key);
   }
-  const api={R,X,STORAGE_KEY,LEGACY_STORAGE_KEY,characterId,scopedKey,listCharacters,createCharacter,deleteCharacter,isCharacterDeleted,skills,combatSkills,slots,pets,petVariants,petEffectKey,canonicalPet,museumItems,blessings,monsters,defaults,newSet,setSlots,offHandAllowed,gearOptions,skillingGroups,jewelrySlots,emptySkillingGear,bestItemOptions,minimumSkillingRarity,migrateSkillingSets,museumBonuses,communityBonuses,blessingAvailable,warnings,cap,validate,decode,encode};
+  const api={R,X,STORAGE_KEY,LEGACY_STORAGE_KEY,characterId,scopedKey,listCharacters,createCharacter,deleteCharacter,isCharacterDeleted,skills,combatSkills,slots,pets,petVariants,petEffectKey,canonicalPet,museumItems,blessings,monsters,defaults,newSet,setSlots,offHandAllowed,fixedRarity,gearOptions,skillingGroups,jewelrySlots,emptySkillingGear,bestItemOptions,minimumSkillingRarity,migrateSkillingSets,museumBonuses,communityBonuses,blessingAvailable,warnings,cap,validate,decode,encode};
   if(typeof module!=='undefined')module.exports=api;else root.CharacterProfile=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

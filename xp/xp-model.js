@@ -1,22 +1,23 @@
 'use strict';
 const XPModel = (() => {
   const source=typeof module!=='undefined'?require('./source-data.js'):{data:XP_GAME_DATA,rules:XPSource};
-  const G=source.data,R=source.rules;
+  const G=source.data,R=source.rules,P=typeof module!=='undefined'?require('../maintenance/progression-model.js'):globalThis.Progression;
   const none={name:'None',bonus:{},effect:{},value:0,attacks:0,level:1};
   const options={
     skills:Object.values(G.skills),blessings:[none,...G.blessings],pets:[none,...G.pets],
     rarities:G.rarities,amulets:[none,...G.gear.filter(g=>g.slot==='amulet')],
     gatheringPotions:[none,...G.potions.filter(p=>p.stat==='gathering_speed')],
     productionPotions:[none,...G.potions.filter(p=>p.stat==='production_speed')],
-    xpPotions:[none,...G.potions.filter(p=>p.stat==='gathering_xp_boost')],
+    xpPotions:[none,...G.potions.filter(p=>['gathering_xp_boost','divinity_xp'].includes(p.stat))],
     seasons:[{name:'None',id:'none'},...Object.entries(R.SEASONS).map(([id,v])=>({id,...v}))],
     weather:[{name:'None',id:'none'},...Object.entries(R.WEATHERS).map(([id,v])=>({id,...v}))],
     community:[0,25,50,75,100].map(n=>({name:n+'%',value:String(n)}))
   };
   const actions=G.actions.map(a=>({...a,seconds:a.time/1000}));
   const tiers={None:{bonus:0,minutes:0},...Object.fromEntries(Object.entries(G.candies).map(([name,t])=>[name,{bonus:t.xp,minutes:t.mins}]))};
+  for(const [name,t] of Object.entries(G.candies))tiers['Christmas '+name]={bonus:t.xp,minutes:t.mins,event:'christmas'};
   const defaults={
-    skill:'Woodcutting',action:'woodcutting|Tree',from:1,to:10,currentXp:0,vip:true,vipPlus:true,
+    ...P.defaults,skill:'Woodcutting',action:'woodcutting|Tree',from:1,to:10,currentXp:0,vip:true,vipPlus:true,
     timingMode:'offline',weatherMode:'manual',season:'none',weather:'none',community:'100',divinityLevel:130,
     blessing:'None',pet:'None',gatheringPotion:'None',productionPotion:'None',xpPotion:'None',
     gatheringMinutes:4,productionMinutes:4,xpMinutes:4,
@@ -35,9 +36,9 @@ const XPModel = (() => {
   function armorOptions(skill,slot){return [none,...G.gear.filter(g=>g.slot===slot&&g.skillOf===skillId(skill))];}
   function number(v,label,min=0,max=1e15,integer=false){if(v===''||!Number.isFinite(Number(v))||Number(v)<min||Number(v)>max||(integer&&!Number.isInteger(Number(v))))throw Error(label+' must be '+(integer?'a whole number ':'')+'between '+min+' and '+max+'.');return Number(v);}
   function select(list,name){const o=list.find(o=>o.name===name||o.id===name);if(!o)throw Error('Choose a valid option: '+name);return o;}
-  function strengthAt(t){return R.candyStrengthAt(t,'halloween');}
-  function strengthOver(start,end){return R.candyStrengthOver(start,end,'halloween');}
-  function candyAverage(tier,count,start,hours){if(!tiers[tier])throw Error('Choose a valid candy.');if(!hours||!tiers[tier].bonus)return 0;const duration=Math.min(hours*3600000,tiers[tier].minutes*60000*count);return tiers[tier].bonus*duration/(hours*3600000)*strengthOver(start,start+duration);}
+  function strengthAt(t,event='halloween'){return R.candyStrengthAt(t,event);}
+  function strengthOver(start,end,event='halloween'){return R.candyStrengthOver(start,end,event);}
+  function candyAverage(tier,count,start,hours){if(!tiers[tier])throw Error('Choose a valid candy.');if(!hours||!tiers[tier].bonus)return 0;const duration=Math.min(hours*3600000,tiers[tier].minutes*60000*count);return tiers[tier].bonus*duration/(hours*3600000)*strengthOver(start,start+duration,tiers[tier].event);}
   function weatherAt(s,t){const season=select(options.seasons,s.season),weather=select(options.weather,s.weather);if((weather.id==='snow'&&season.id!=='winter')||(weather.id==='heatwave'&&season.id!=='summer'))throw Error('Snow requires Winter; Heatwave requires Summer.');const out={};for(const b of [season.bonus||{},weather.bonus||{}])for(const [key,v]of Object.entries(b))out[key]=(out[key]||0)+v;return out;}
   function weatherSpan(s,start,end){return weatherAt(s,start);}
   // Matches source calculator ticks and offline production batching. Gathering is unbatched offline.
@@ -81,7 +82,7 @@ const XPModel = (() => {
     const customXp=['customXp1','customXp2','customXp3'].reduce((m,key)=>m*(1+number(s[key],key,0,1000)/100),1);
     const cc=number(s.community,'Community Center',0,100);if(![0,25,50,75,100].includes(cc))throw Error('Choose a Community Center tier.');
     const potion=select(k==='gathering'?options.gatheringPotions:options.productionPotions,k==='gathering'?s.gatheringPotion:k==='production'?s.productionPotion:'None');
-    const xpPotion=select(options.xpPotions,k==='gathering'?s.xpPotion:'None');
+    const xpPotion=select(options.xpPotions,k==='gathering'||k==='divinity'?s.xpPotion:'None');if(xpPotion.name!=='None'&&xpPotion.stat!==(k==='divinity'?'divinity_xp':'gathering_xp_boost'))throw Error('Choose an XP potion for this skill.');
     const speedMs=s.infinitePotions?Infinity:number(k==='gathering'?s.gatheringMinutes:s.productionMinutes,'Speed potion minutes',0,1e12)*60000,xpMs=s.infinitePotions?Infinity:number(s.xpMinutes,'XP potion minutes',0,1e12)*60000;
     const start=Date.parse(s.start+'Z');if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(s.start)||!Number.isFinite(start)||new Date(start).toISOString().slice(0,16)!==s.start||start<Date.UTC(2020,0,1)||start>=Date.UTC(2101,0,1))throw Error('Choose a valid UTC date from 2020 through 2100.');
     const hours=number(s.sessionHours,'Session hours',0,87600),end=start+hours*3600000;if(end>=Date.UTC(2102,0,1))throw Error('Session end must be before 2102.');
@@ -93,12 +94,12 @@ const XPModel = (() => {
   }
   function stats(p,weather,candyXp,candySpeed,speedPotion=true,xpPotion=true){
     const {s,k,pet,pray,gear,cc}=p,b=pet.bonus;
-    const xpFactors={'VIP':1+(s.vip?.25:0)+(s.vipPlus?.5:0),'Blessing':1+(pray.xp_boost||0),'Pet':(1+(b.xp_boost||0))*(1+(k==='divinity'?(b.divinity_xp_boost||0):0)),'Equipment':1+gear.xp,'Weather':1+(weather.xp||0),'Divinity weather':1+(k==='divinity'?(weather.divinity_xp||0):0),'Community Center':cc>=75?1.05:1,'Custom XP':p.customXp,'XP candy':1+candyXp};
+    const xpFactors={'VIP':1+(s.vip?.25:0)+(s.vipPlus?.5:0),'Blessing':1+(pray.xp_boost||0),'Pet':(1+(b.xp_boost||0))*(1+(k==='divinity'?(b.divinity_xp_boost||0):0)),'Equipment':1+gear.xp,'Weather':1+(weather.xp||0),'Divinity weather':1+(k==='divinity'?(weather.divinity_xp||0):0),'Community Center':cc>=75?1.05:1,'Skilling Talent and Guild':1+P.bonus(s,'sxp'),'Divinity Talent and Guild':1+(k==='divinity'?P.bonus(s,'div'):0),'Weekly Guild XP':1+P.normalize(s).guildXP/100,'Custom XP':p.customXp,'XP candy':1+candyXp};
     const product=o=>Object.values(o).reduce((a,b)=>a*b,1),xpAll=product(xpFactors);
     xpFactors['XP potion']=1+(xpPotion?p.xpPotion.value:0);
     let speedFactors={'Fixed action time':1};
-    if(k==='gathering')speedFactors={'Tool':p.tool.speed,'Blessing':1+(pray.tool_speed||0),'Pet':1+(b.tool_speed||0)+(pet.skill===p.id?(b.skill_speed||0):0),'Equipment + set':1+gear.gather,'Weather':1+(weather.gather_speed||0),'Community Center':cc>=25?1.05:1,'Speed potion':1+(speedPotion?p.potion.value:0),'Speed candy':1+candySpeed};
-    if(k==='production')speedFactors={'Blessing':1+(pray.craft_speed||0),'Pet':1+(b.production_speed||0),'Equipment':1+gear.prod,'Weather':1+(weather.process_speed||0),'Community Center':cc>=50?1.05:1,'Speed potion':1+(speedPotion?p.potion.value:0),'Speed candy':1+candySpeed};
+    if(k==='gathering')speedFactors={'Tool':p.tool.speed,'Blessing':1+(pray.tool_speed||0),'Pet':1+(b.tool_speed||0)+(pet.skill===p.id?(b.skill_speed||0):0),'Equipment + set':1+gear.gather,'Weather':1+(weather.gather_speed||0),'Community Center':cc>=25?1.05:1,'Speed potion':1+(speedPotion?p.potion.value:0),'Speed candy':1+candySpeed,'Gathering Talent and Guild':1+P.bonus(s,'gather')};
+    if(k==='production')speedFactors={'Blessing':1+(pray.craft_speed||0),'Pet':1+(b.production_speed||0),'Equipment':1+gear.prod,'Weather':1+(weather.process_speed||0),'Community Center':cc>=50?1.05:1,'Speed potion':1+(speedPotion?p.potion.value:0),'Speed candy':1+candySpeed,'Production Talent and Guild':1+P.bonus(s,'proc')};
     return {xpFactors,speedFactors,xpAll,xpMult:product(xpFactors),speed:product(speedFactors),weatherSuccess:weather.thieving||0,successBonus:(pray.thieving_success||0)+(p.perks.thieving_success||0)+(weather.thieving||0)};
   }
   function petXp(p,count,mult,offline=false){
@@ -149,7 +150,7 @@ const XPModel = (() => {
     }else{
       count=Math.min(p.available,Math.floor(span/p.a.time));used=count*p.a.time;
       if(p.k==='thieving'){const result=thieving(p.startXp,count,p.a,st.xpAll,st.successBonus,Infinity,st.weatherSuccess);xp=result.xp;successful=result.successful;}
-      else xp=p.a.xp*st.xpAll*count;
+      else{boosted=p.xpPotion.value?Math.min(count,Math.floor(Math.min(span,p.xpMs)/p.a.time)):0;xp=p.a.xp*st.xpAll*(count+boosted*p.xpPotion.value);}
     }
     if(p.k==='production'&&p.potion.value)usedMinutes=Math.min(used,p.speedMs)/60000;
     const materialLimited=Number.isFinite(p.available)&&count>=p.available;
@@ -157,13 +158,13 @@ const XPModel = (() => {
       reason:materialLimited?'Input materials exhausted':'Session time used',remainingSpeedMinutes:p.potion.value?Math.max(0,p.speedMs-(p.k==='gathering'?span:used))/60000:0,remainingXpMinutes:p.xpPotion.value?Math.max(0,p.xpMs-span)/60000:0};
   }
   function calculate(input){
-    const p=prepare(input),weather=weatherAt(p.s,p.start),strength=strengthAt(p.start),candyXp=tiers[p.s.xpCandy].bonus*strength,candySpeed=['gathering','production'].includes(p.k)?tiers[p.s.speedCandy].bonus*strength:0;
+    const p=prepare(input),weather=weatherAt(p.s,p.start),candyXp=tiers[p.s.xpCandy].bonus*strengthAt(p.start,tiers[p.s.xpCandy].event),candySpeed=['gathering','production'].includes(p.k)?tiers[p.s.speedCandy].bonus*strengthAt(p.start,tiers[p.s.speedCandy].event):0;
     const base=maintained(p,weather,0,0),rate=maintained(p,weather,candyXp,candySpeed),session=finiteSession(p),warnings=[];
     if(candyXp&&[p.s.customXp1,p.s.customXp2,p.s.customXp3].some(v=>Number(v)>0))warnings.push('Remove any custom XP bonus that already represents candy to avoid counting it twice.');
     if(p.k==='thieving')warnings.push('XP/hour is the starting-level rate. Target time and session XP update success chance as you level.');
     return {action:p.a,required:p.required,baseRate:base.rate,rate:rate.rate,xp:rate.xp,expectedXp:rate.perAction,seconds:rate.seconds,neededActions:rate.count,targetHours:rate.hours,
       xpFactors:rate.xpFactors,speedFactors:rate.speedFactors,extra:rate.extraXp/(p.a.xp*rate.xpMult),success:rate.chance,
-      currentStrength:strength,candyXp,candySpeed,avgXp:session.avgXp,avgSpeed:session.avgSpeed,hours:p.hours,sessionActions:session.count,sessionXp:session.xp,session,
+      currentStrength:strengthAt(p.start,tiers[p.s.xpCandy].event),candyXp,candySpeed,avgXp:session.avgXp,avgSpeed:session.avgSpeed,hours:p.hours,sessionActions:session.count,sessionXp:session.xp,session,
       weatherName:select(options.seasons,p.s.season).name+' / '+select(options.weather,p.s.weather).name,
       setCount:p.setCount,setSpeed:p.setSpeed,start:p.start,end:p.end,materials:Object.entries(p.a.input).map(([name,qty])=>({name,qty,needed:qty*rate.count,session:qty*session.count})),warnings};
   }

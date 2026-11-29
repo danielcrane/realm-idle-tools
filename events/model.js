@@ -1,17 +1,49 @@
-/* Expected direct drops; independent of the UI and of game state. */
+/* Winter Wonderland economy and expected drops. */
 const EventModel = (() => {
-  function plan(drop, minutes, months, days, kph, bonus, doubleChance) {
-    if(![minutes,months,days,kph,bonus,doubleChance].every(Number.isFinite) || minutes<=0 || months<0 || days<=0 || kph<0 || bonus< -100 || doubleChance<0 || doubleChance>100) throw new Error('Invalid farming inputs');
-    const required = Math.ceil(months * days * 24 * 60 / minutes);
-    const chance = Math.min(1, Math.max(0, drop.c * (1 + bonus / 100)));
-    const rate = kph * chance * (drop.q[0] + drop.q[1]) / 2 * (1 + doubleChance / 100);
-    return {required,chance,rate,hours:required===0?0:rate>0?required/rate:Infinity};
+  const hoursPerMonth = 365.2425 / 12 * 24;
+
+  function rate(drop, kills, luck=1, doubleChance=0, elf=false){
+    const chance=Math.min(1,drop.c*luck);
+    const [low,high]=drop.q;
+    let quantity=(low+high)/2;
+    if(elf&&drop.item==='Snowflake'){
+      let total=0;
+      for(let n=low;n<=high;n++)total+=Math.round(n*1.2);
+      quantity=total/(high-low+1);
+    }
+    return {chance,perHour:kills*chance*quantity*(1+doubleChance/100)};
   }
-  function duration(hours) {
-    if(!Number.isFinite(hours)) return 'Unreachable';
-    const total = Math.ceil(hours * 60);
-    return `${Math.floor(total/1440).toLocaleString()}d ${Math.floor(total%1440/60)}h ${total%60}m`;
+
+  function unlock(winter,balance,reindeer){
+    const remaining=Math.max(0,winter.globeCost-balance);
+    const perHour=3600000/winter.threshold*(reindeer?1.25:1);
+    return {remaining,perHour,hours:remaining/perHour};
   }
-  return {plan,duration};
+
+  function treats(winter,monster,{months,kills,luck,doubleChance,treat}){
+    const tier=monster.drops.find(d=>winter.treats.some(n=>d.item.endsWith(' '+n))).item.split(' ')[0];
+    const minutes=winter.tiers[tier].mins;
+    const wanted=treat?[treat]:winter.treats;
+    const rows=wanted.map(name=>{
+      const drop=monster.drops.find(d=>d.item===tier+' '+name);
+      const quantity=Math.ceil(months*hoursPerMonth*60/minutes);
+      const {chance,perHour}=rate(drop,kills,luck,doubleChance);
+      return {name,quantity,chance,perHour,hours:quantity===0?0:perHour?quantity/perHour:Infinity};
+    });
+    return {tier,minutes,rows,hours:Math.max(...rows.map(row=>row.hours))};
+  }
+
+  function duration(hours){
+    if(!Number.isFinite(hours))return '—';
+    const minutes=Math.ceil(hours*60-1e-9);
+    const parts=[];
+    if(minutes>=1440)parts.push(Math.floor(minutes/1440).toLocaleString()+'d');
+    if(minutes%1440>=60)parts.push(Math.floor(minutes%1440/60)+'h');
+    if(minutes%60||!parts.length)parts.push(minutes%60+'m');
+    return parts.join(' ');
+  }
+
+  return {rate,unlock,treats,duration};
 })();
-if(typeof module !== 'undefined') module.exports = EventModel;
+if(typeof module!=='undefined')module.exports=EventModel;
+

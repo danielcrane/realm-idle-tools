@@ -28,7 +28,7 @@ const ForgeModel=(()=>{
   const achievable=lo,now=chain(item,inv,target,achievable<count?achievable:count);
   return {item,target,count,budget:gold,required,available,achievable,now,canReach:required.missing===0n&&(gold===null||required.totalGold<=gold),goldShortfall:gold===null||gold>=required.totalGold?0n:required.totalGold-gold};
  }
- function stats(item,tier){const mult=data.rarities[tier-1].mult;if(item.kind==='tool')return [{label:'Gathering speed',value:rules.toolSpeed(item.definition,mult).toFixed(2)+'×'},{label:'Required '+item.skill+' level',value:String(item.definition.level)}];return rules.equipmentStats(item.definition,mult);}
+ function stats(item,tier){const mult=data.rarities[tier-1].mult;if(item.kind==='tool')return [{label:'Gathering speed',value:rules.toolSpeed(item.definition,mult).toFixed(2)+'×'},{label:'Required '+item.skill+' level',value:String(item.definition.level)}];return rules.equipmentStats(item.definition,mult,item.name,tier);}
  return {data,rules,integer,input,chain,capacity,plan,stats};
 })();
 if(typeof module!=='undefined')module.exports=ForgeModel;

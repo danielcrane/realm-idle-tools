@@ -21,7 +21,7 @@
   const owned=S.pets(skill).filter(pet=>p.pets.includes(M.canonicalPet(pet.name))&&M.canonicalPet(pet.name)===pet.name);
   const speed=pet=>(1+(pet.bonus.tool_speed||0)+(pet.skill===skill?(pet.bonus.skill_speed||0):0))*(1+(blessing.effect.tool_speed||0)*(1+(pet.skill==='divinity'?(pet.bonus.blessing_power||0):0)));
   const pet=owned.find(pet=>pet.name===saved?.pet)||owned.sort((a,b)=>speed(b)-speed(a))[0];
-  return {level:p.skills[skill].level,divinity:p.skills.divinity.level,community:p.account.communityTier*25,pet:pet?.name||'None',blessing:blessing.name,tool:g.tool?.name||'None',toolRarity:rarity(g.tool?.rarity||1),amulet:amulet?.name||'None',amuletRarity:rarity(amulet?.rarity||1),...Object.fromEntries(S.slots.flatMap(slot=>[[slot,g[slot]?.name||'None'],[slot+'Rarity',rarity(g[slot]?.rarity||1)]]))};
+  return {...p.account.progression,level:p.skills[skill].level,divinity:p.skills.divinity.level,community:p.account.communityTier*25,pet:pet?.name||'None',blessing:blessing.name,tool:g.tool?.name||'None',toolRarity:rarity(g.tool?.rarity||1),amulet:amulet?.name||'None',amuletRarity:rarity(amulet?.rarity||1),...Object.fromEntries(S.slots.flatMap(slot=>[[slot,g[slot]?.name||'None'],[slot+'Rarity',rarity(g[slot]?.rarity||1)]]))};
  }
  function status(text=''){$('boss-profile-status').textContent=text;$('boss-profile-status').hidden=!text;}
  function decorate(){

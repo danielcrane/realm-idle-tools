@@ -6,10 +6,13 @@ const pct=(v,d=1)=>fmt(v*100,d)+'%';
 const minsec=ms=>{const s=Math.floor(ms/1000);return s>=3600?`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`:`${Math.floor(s/60)}m ${s%60}s`;};
 const labels={weapon:'Weapon',shield:'Off hand',helm:'Head',body:'Body',legs:'Legs',gloves:'Hands',boots:'Feet',ring1:'Ring I',ring2:'Ring II',cape:'Cape',ammo:'Ammo / sigil',amulet:'Neck',pet:'Companion'};
 const statLabels={atk:'ATK',str:'STR',def:'DEF',rng:'RNG',mag:'MAG',magic:'MAG',lifesteal:'Lifesteal',dr:'DR',rngBonus:'Flat RNG'};
-const potionGroups={atk_pct:'Attack',combat_xp_boost:'Combat XP',damage_reduction:'Damage Reduction',def_pct:'Defence',gold_boost:'Gold',lifesteal:'Lifesteal',mag_pct:'Magic',rng_pct:'Ranged',str_pct:'Strength'};
+const potionGroups={hunt_damage:'Hunt Damage',drop_rate:'Drop Rate',atk_pct:'Attack',combat_xp_boost:'Combat XP',damage_reduction:'Damage Reduction',def_pct:'Defence',gold_boost:'Gold',lifesteal:'Lifesteal',mag_pct:'Magic',rng_pct:'Ranged',str_pct:'Strength'};
 const potStats=Object.keys(potionGroups);
 function potionOptions(value){return Object.entries(potionGroups).map(([stat,label])=>`<optgroup label="${label}">${options(Object.entries(R.POTIONS).filter(([n,p])=>p.stat===stat).sort(([an,a],[bn,b])=>a.value-b.value||(a.flat||0)-(b.flat||0)||a.duration-b.duration||an.localeCompare(bn)).map(([n])=>[n,n]),value)}</optgroup>`).join('');}
 let config=E.defaults(),result=null,resultConfig=null,resultStale=false,baseline=null,tab='loadout',running=false,runId=0,pickerState=null,restoredSetup=false,autosaveAvailable=true;
+let huntResult=null,huntResultStale=false;
+const choosingHunt=()=>config.encounterMode==='hunter';
+const encounterScenario=()=>choosingHunt()?E.huntScenario(config):{...config,hunterStars:0};
 try{const stored=JSON.parse(localStorage.getItem(CharacterProfile.scopedKey('realm-public-combat-profile-preview-v1')));if(stored){config=E.normalize(stored);restoredSetup=true;}}catch{}
 try{baseline=JSON.parse(localStorage.getItem(CharacterProfile.scopedKey('realm-public-combat-profile-preview-baseline')));const storedTab=localStorage.getItem(CharacterProfile.scopedKey('realm-public-combat-profile-preview-tab'));if(['loadout','supplies','world'].includes(storedTab))tab=storedTab;}catch{}
 function saveMessage(){return autosaveAvailable?(restoredSetup?'Latest setup restored · Autosave on':'Setup saved in this browser · Autosave on'):'Autosave unavailable · Export JSON to keep your setup';}
@@ -39,7 +42,18 @@ function openRarityPicker(slot){
  $('picker-items').innerHTML=R.RARITIES.map(r=>`<button class="rarity-choice" data-rarity-choice="${r.tier}" aria-pressed="${r.tier===tier}" style="--rarity-color:${r.color}"><span class="rarity-gem" aria-hidden="true">◆</span><span><b>${r.name}</b><small>Tier ${r.tier}</small></span><span class="rarity-check" aria-hidden="true">${r.tier===tier?'✓':''}</span></button>`).join('');
  $('picker').showModal();$('picker-items').querySelector('[aria-pressed="true"]').focus();
 }
-function refresh(){config=E.normalize(config);save();renderLoadout();renderSupplies();renderWorld();renderEncounter();renderSnapshot();renderControls();renderComparison();for(const el of document.querySelectorAll('.tabs [role=tab]'))el.setAttribute('aria-selected',el.dataset.tab===tab);for(const id of ['loadout','supplies','world'])$(id).hidden=id!==tab;}
+function refresh(){config=E.normalize(config);save();renderEncounterMode();renderLoadout();renderSupplies();renderWorld();renderEncounter();renderSnapshot();renderControls();renderComparison();for(const el of document.querySelectorAll('.tabs [role=tab]'))el.setAttribute('aria-selected',el.dataset.tab===tab);for(const id of ['loadout','supplies','world'])$(id).hidden=id!==tab;}
+function renderEncounterMode(){
+ const hunter=choosingHunt();
+ document.body.classList.toggle('hunter-encounter',hunter);
+ for(const button of document.querySelectorAll('[data-encounter-mode]'))button.setAttribute('aria-pressed',button.dataset.encounterMode===config.encounterMode);
+ $('encounter-count').hidden=hunter;
+ $('encounter-event-note').hidden=hunter;
+ $('results').hidden=hunter;
+ $('comparison').hidden=hunter;
+ $('hunt-results').hidden=!hunter;
+ $('session-title').textContent=$('run-label').textContent=hunter?'Simulate Hunt':'Simulate Combat';
+}
 function updateResultState(){
  $('results').classList.toggle('results-stale',resultStale);
  if($('result-stale-notice'))$('result-stale-notice').hidden=!resultStale;
@@ -47,10 +61,16 @@ function updateResultState(){
 }
 function invalidateResults(){
  if(running){runId++;running=false;setBusy(false);toast('Setup changed. The previous simulation was cancelled.');}
+ invalidateHuntResult();
  resultStale=!!result;updateResultState();
  if(!result)$('results').innerHTML='<div class="empty-result panel">Setup updated. Run a new simulation to see your forecast.</div>';
  $('run-status').textContent=resultStale?'Setup changed · Previous results are out of date':'Setup updated · Ready to simulate';
  renderComparison();
+}
+function invalidateHuntResult(){
+ huntResultStale=!!huntResult;
+ const notice=$('hunt-stale-notice');
+ if(notice)notice.hidden=!huntResultStale;
 }
 function changed(){restoredSetup=false;invalidateResults();refresh();}
 function renderAdventurerStats(s){
@@ -111,15 +131,49 @@ function renderConditions(){
  }).join('')}</div></div>`;
 }
 function renderWorld(){
- $('world').innerHTML=`${renderConditions()}
+ $('world').innerHTML=`${renderConditions()}<div class="panel"><h3>Talents &amp; Guild Bonuses</h3>${Progression.fields(config,'path')}</div>
  <div class="panel"><h3>Boss Clears</h3><p class="note">Regular zones count qualifying boss clears up to 50%. Event zones get 10% from their own boss; Haunted Hollow requires the Haunted Relic Wraith. The Meadow boss unlocks the Lodge; the Dungeon boss unlocks the Museum.</p><div class="boss-grid">${Object.entries(R.ZONES).map(([id,z])=>({...z,bossId:(R.MONSTERS[id]||[]).find(m=>m.boss)?.id})).filter(z=>z.bossId).map(z=>`<label class="check"><input type="checkbox" data-boss="${z.bossId}" ${config.bosses.includes(z.bossId)?'checked':''}>${esc(z.name)}</label>`).join('')}</div></div>
  <div class="panel"><div class="panel-title"><h3>Hunter’s Lodge</h3><span class="mini-badge">${esc(R.ZONES[config.zone].name)}</span></div><p class="note">Kills for every monster in the selected zone contribute to walking reduction. Target kills also affect damage, defense, and drops.</p>${R.MONSTERS[config.zone].map(m=>`<div class="world-row">${R.monsterIcon(m,25)}<label for="kills-${m.id}">${esc(m.name)}</label><input id="kills-${m.id}" type="number" min="0" max="1000000000000" data-kills="${esc(m.name)}" value="${config.killLog[m.name]||0}"></div>`).join('')}<div class="collection-tools"><select id="lodge-tier" aria-label="Set bestiary tier for selected zone"><option value="0">No milestones</option>${R.BESTIARY_TIERS.map(t=>`<option value="${t.kills}">Tier ${t.label} · ${fmt(t.kills)} kills</option>`).join('')}</select><button id="apply-lodge">Apply to zone</button></div></div>
  ${renderMuseum()}
  ${renderRewards()}`;
 }
-function renderEncounter(){const m=R.MONSTERS[config.zone].find(m=>m.id===config.target);$('encounter').innerHTML=`<div class="form-grid">${field('Zone',select('zone',Object.values(R.ZONES).map(z=>[z.id,z.name]),config.zone))}${field('Target',select('target',R.MONSTERS[config.zone].map(m=>[m.id,m.name+(m.boss?' · Boss':'')]),config.target))}</div><div class="monster-stage"><div class="monster-art">${R.monsterIcon(m,96)}</div><div><div class="monster-meta">${m.boss?'ZONE BOSS':'MONSTER'} · LEVEL ${m.level}</div><h3 class="monster-name">${esc(m.name)}</h3><div class="monster-stats"><span>HP <b>${fmt(m.hp)}</b></span><span>ATK <b>${fmt(m.atk)}</b></span><span>STR <b>${fmt(m.str)}</b></span><span>DEF <b>${fmt(m.def)}</b></span></div><p class="note">${fmt(m.xp)} base XP · ${fmt(m.gold[0])}–${fmt(m.gold[1])} base gold</p></div></div>`;}
+function renderMonster(m,hp=m.hp,extra=''){
+ return `<div class="monster-stage"><div class="monster-art">${R.monsterIcon(m,96)}</div><div><div class="monster-meta">${m.boss?'Zone Boss':'Monster'} · Level ${m.level}</div><h3 class="monster-name">${esc(m.name)}</h3><div class="monster-stats"><span>HP <b>${fmt(hp)}</b></span><span>ATK <b>${fmt(m.atk)}</b></span><span>STR <b>${fmt(m.str)}</b></span><span>DEF <b>${fmt(m.def)}</b></span></div><p class="note">${extra||`${fmt(m.xp)} base XP · ${fmt(m.gold[0])}–${fmt(m.gold[1])} base gold`}</p></div></div>`;
+}
+const huntSelect=(key,items,value,attrs='')=>`<select data-hunt="${key}" ${attrs}>${options(items,value)}</select>`;
+const huntCheck=(key,label,value,disabled=false)=>`<label class="check"><input type="checkbox" data-hunt="${key}" ${value&&!disabled?'checked':''} ${disabled?'disabled':''}>${label}</label>`;
+function renderHuntEncounter(){
+ const h=E.huntDetails(config),plan=config.huntPlan,level=config.levels.hunter;
+ const groups=Object.entries(Progression.data.hunter.monsters).map(([zone,monsters])=>
+  `<optgroup label="${esc(R.ZONES[zone].name)}">${options(monsters.map(m=>[m.id,m.name+(m.boss?' · Boss':'')]),plan.target)}</optgroup>`).join('');
+ const m=R.MONSTERS[h.target.zone].find(m=>m.id===plan.target),multipliers=Progression.data.hunter.multipliers;
+ const alpha=h.alphaChance?`<span class="alpha-note">Alpha · ${h.alphaStars} stars · ${fmt(m.hp*multipliers[h.alphaStars])} HP</span>`:'';
+ const expanded=$('hunt-options')?.open??false;
+ $('encounter').innerHTML=`<div class="form-grid">
+  ${field('Monster',`<select data-hunt="target">${groups}</select>`)}
+  ${field('Stars',huntSelect('stars',Array.from({length:10},(_,i)=>[i+1,i===0?'1 Star':`${i+1} Stars`]),plan.stars))}
+  ${field('Kills',`<input type="number" data-hunt="kills" min="1" max="${E.maxHuntKills}" step="1" value="${plan.kills||''}" placeholder="${h.typicalKills} typical" aria-describedby="hunt-kill-hint">`)}
+  ${field('Alphas',huntSelect('alphas',[[0,'Off'],[1,'On']],Number(plan.alphas&&level>=20),`aria-describedby="hunt-alpha-hint" ${level<20?'disabled':''}`))}
+ </div><div class="form-grid hunt-field-notes"><p id="hunt-kill-hint" class="note">Leave blank for ${fmt(h.typicalKills)} kills.</p><p id="hunt-alpha-hint" class="note">${level<20?'Unlocks at Hunter level 20.':h.alphaChance?`${pct(h.alphaChance,2)} chance after a regular kill.`:'Alpha encounters are off.'}</p></div>
+ ${renderMonster(m,m.hp*multipliers[h.stars],`${esc(h.master.name)} · ${h.stars===1?'1 star':`${h.stars} stars`}${alpha?` <span aria-hidden="true">·</span> ${alpha}`:''}`)}
+ <details id="hunt-options" ${expanded?'open':''}><summary>Hunt Options</summary><div class="form-grid hunt-options-grid">
+  ${field('Hunter Level',`<input type="number" data-hunt="level" min="1" max="130" step="1" required value="${level}">`)}
+  ${h.canUseOdric?field('Huntmaster',huntSelect('odric',[[0,'Maren'],[1,'Odric']],Number(plan.odric))):''}
+  ${huntCheck('keen','Keen Eye (+50% Alpha Chance)',plan.keen,level<55)}
+  ${check('hunterApex','Apex Hunter (+5% Hunt Damage)',config.hunterApex)}
+  ${check('hunterSeeker','Gear Seeker (+25% Hunter Gear)',config.hunterSeeker)}
+  ${check('hunterFinder','Shard Finder (+25% Shards)',config.hunterFinder)}
+  ${check('hunterMasterPerk','Master Hunter (+10% Shards)',config.hunterMasterPerk)}
+ </div></details>
+ ${h.stars>h.starCap?`<p class="note">At Hunter level ${level}, regular offers go up to ${h.starCap} ${h.starCap===1?'star':'stars'}. This is a hypothetical hunt.</p>`:''}`;
+}
+function renderEncounter(){
+ if(choosingHunt()){renderHuntEncounter();return;}
+ const m=R.MONSTERS[config.zone].find(m=>m.id===config.target);
+ $('encounter').innerHTML=`<div class="form-grid">${field('Zone',select('zone',Object.values(R.ZONES).filter(z=>z.id!=='winter').map(z=>[z.id,z.name]),config.zone))}${field('Target',select('target',R.MONSTERS[config.zone].map(m=>[m.id,m.name+(m.boss?' · Boss':'')]),config.target))}</div>${renderMonster(m)}`;
+}
 function renderSnapshot(){
- const s=E.snapshot(config),d=s.defense,expanded=$('combat-stats')?.open;
+ const s=E.snapshot(encounterScenario()),d=s.defense,expanded=$('combat-stats')?.open;
  const row=(label,value)=>`<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
  const statNames={atk:'Attack',str:'Strength',def:'Defence',rng:'Ranged',mag:'Magic'};
  const signed=v=>v===0?'0%':(v>0?'+':'')+pct(v,2);
@@ -134,7 +188,16 @@ function renderSnapshot(){
  <table><tbody>${row('Damage taken per penetrating hit',fmt(d.incoming.min)+'–'+fmt(d.incoming.max))}${row('Average per penetrating hit',fmt(d.incoming.hitAverage,2))}${row('Average per enemy attack (including blocks)',fmt(d.incoming.attackAverage,2))}${row('Enemy penetration chance',pct(s.enemyHitChance))}</tbody></table></details>`;
  $('warnings').innerHTML=s.warnings.map(t=>`<div class="warning">${esc(t)}</div>`).join('');
 }
-function renderControls(){ const expanded=$('simulation-options')?.open; $('session-controls').innerHTML=`<div class="form-grid three">${field('Combat mode',select('mode',[['active','Active play'],['background','Background return'],['offline','Cold offline']],config.mode))}${field(config.singleKill?'Attempt time limit':'Session length',select('minutes',[[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[120,'2 hours'],[240,'4 hours'],[480,'8 hours'],[1440,'24 hours']],config.minutes))}${field(config.singleKill?'Simulated attempts':'Simulated sessions',select('trials',[[16,'16 · quick'],[48,'48 · standard'],[128,'128 · detailed'],[256,'256 · thorough'],...(config.singleKill?[[1000,'1,000 · precise'],[5000,'5,000 · very precise']]:[])],config.trials))}</div><details id="simulation-options" ${expanded?'open':''}><summary>Simulation Options</summary>${check('singleKill','Single kill — stop after the first kill',config.singleKill)}${config.singleKill?'<p class="note">Each attempt starts fresh and ends on a kill, death, ammo exhaustion or the time limit. Uses the selected combat mode, HP and auto-eat settings. Walking and the enemy-death animation are excluded from kill time.</p>':''}<div class="form-grid" style="margin-top:12px">${field('Random seed',input('seed',config.seed,0,4294967295))}</div>${check('progression','Apply level-ups (all modes) and active-play milestones',config.progression)}<p class="note">Fixed levels by default. A repeatable seed helps compare builds; equipment changes can alter the sequence of random events.</p></details>`;}
+const playModes=[['active','Active play'],['background','Background return'],['offline','Cold offline']];
+const trialCounts=[[16,'16 · quick'],[48,'48 · standard'],[128,'128 · detailed'],[256,'256 · thorough']];
+function renderControls(){
+ if(choosingHunt()){
+  const plan=config.huntPlan,expanded=$('hunt-simulation-options')?.open??false;
+  $('session-controls').innerHTML=`<div class="form-grid">${field('Play Mode',huntSelect('mode',playModes,plan.mode))}${field('Simulated Hunts',huntSelect('trials',trialCounts,plan.trials))}</div><details id="hunt-simulation-options" ${expanded?'open':''}><summary>Simulation Options</summary><div class="form-grid hunt-options-grid">${field('Random Seed',`<input type="number" data-hunt="seed" min="0" max="4294967295" step="1" required value="${plan.seed}">`)}</div>${huntCheck('progression','Apply combat level-ups and active-play milestones',plan.progression)}</details>`;
+  return;
+ }
+ const expanded=$('simulation-options')?.open; $('session-controls').innerHTML=`<div class="form-grid three">${field('Combat mode',select('mode',playModes,config.mode))}${field(config.singleKill?'Attempt time limit':'Session length',select('minutes',[[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[120,'2 hours'],[240,'4 hours'],[480,'8 hours'],[1440,'24 hours']],config.minutes))}${field(config.singleKill?'Simulated attempts':'Simulated sessions',select('trials',[...trialCounts,...(config.singleKill?[[1000,'1,000 · precise'],[5000,'5,000 · very precise']]:[])],config.trials))}</div><details id="simulation-options" ${expanded?'open':''}><summary>Simulation Options</summary>${check('singleKill','Single kill — stop after the first kill',config.singleKill)}${config.singleKill?'<p class="note">Each attempt starts fresh and ends on a kill, death, ammo exhaustion or the time limit. Uses the selected combat mode, HP and auto-eat settings. Walking and the enemy-death animation are excluded from kill time.</p>':''}<div class="form-grid" style="margin-top:12px">${field('Random seed',input('seed',config.seed,0,4294967295))}</div>${check('progression','Apply level-ups (all modes) and active-play milestones',config.progression)}<p class="note">Fixed levels by default. A repeatable seed helps compare builds; equipment changes can alter the sequence of random events.</p></details>`;
+}
 function singleKillMarkup(a,c,pinned=false){
  const m=R.MONSTERS[c.zone].find(m=>m.id===c.target);
  return `${pinned?'':'<div id="result-stale-notice" class="result-stale-notice" role="status" hidden><b>Out of date</b><span>Setup changed. Run again to update.</span></div>'}<div class="results-head"><div><h2>${pinned?'Pinned Single Kill':'Single Kill Survival'}</h2><p class="note">${esc(m.name)} · ${a.n} fresh attempts · ${esc(c.mode)}</p></div>${pinned?'':'<button id="pin-result">Pin for comparison</button>'}</div>
@@ -148,11 +211,28 @@ function resultMarkup(a,c,pinned=false){
  const notice=pinned?'':'<div id="result-stale-notice" class="result-stale-notice" role="status" hidden><b>Out of date</b><span>Setup changed. These results are from your last completed simulation. Run again to update.</span></div>';
  const lootId=pinned?'pinned-loot-drops-title':'loot-drops-title';
  return `${notice}<div class="results-head"><div><h2>${pinned?'Pinned Run':'Your Combat Forecast'}</h2><p class="note" style="margin-top:4px">${esc(m.name)} · ${c.minutes} min · ${a.n} sessions · ${esc(c.mode)}</p></div>${pinned?'':'<button id="pin-result">Pin for comparison</button>'}</div><div class="panel result-hero"><div><span class="metric-label">KILLS PER HOUR</span><strong class="big">${fmt(a.kph)}<small>kills / hr</small></strong><span class="range">${fmt(a.kphLow)}–${fmt(a.kphHigh)} typical session range</span><p class="note">Mean 95% CI: ${fmt(Math.max(0,a.kph-a.meanError))}–${fmt(a.kph+a.meanError)}</p></div><div class="result-side"><span class="metric-label">SESSION OUTCOME</span><b>${fmt(a.kills)} kills</b><span class="${danger?'danger':'good'}">${danger?pct(a.deathChance)+' of sessions ended in death':'No deaths observed'}</span>${a.ammoChance?`<span class="danger">${pct(a.ammoChance)} ran out of ammo</span>`:''}<span class="muted small">${fmt(a.endingHp)} HP left on average</span></div></div>
- <div class="result-grid"><div class="panel"><span class="metric-label">COMBAT XP / HR</span><strong>${fmt(a.xp*factor)}</strong><small>${s.style==='melee'?'Each: Attack & Strength':s.style==='magic'?'Magic':'Ranged'} · +${fmt(a.defenseXP*factor)} DEF</small></div><div class="panel"><span class="metric-label">GOLD / HR</span><strong>${fmt(a.gold*factor)}</strong><small>Monster gold · no item sales</small></div><div class="panel"><span class="metric-label">FOOD / HR</span><strong>${fmt(a.food*factor,1)}</strong><small>${fmt(a.food,1)} eaten in session</small></div></div>
+ ${c.hunterStars?`<div class="result-grid"><div class="panel"><span class="metric-label">HUNTER XP / HR</span><strong>${fmt((a.hunterXP||0)*factor)}</strong></div><div class="panel"><span class="metric-label">MUTATION SHARDS / HR</span><strong>${fmt((a.mutationShards||0)*factor,2)}</strong><small>Expected quantity · Fixed Hunt scenario</small></div></div>`:''}<div class="result-grid"><div class="panel"><span class="metric-label">COMBAT XP / HR</span><strong>${fmt(a.xp*factor)}</strong><small>${s.style==='melee'?'Each: Attack & Strength':s.style==='magic'?'Magic':'Ranged'} · +${fmt(a.defenseXP*factor)} DEF</small></div><div class="panel"><span class="metric-label">GOLD / HR</span><strong>${fmt(a.gold*factor)}</strong><small>Monster gold · no item sales</small></div><div class="panel"><span class="metric-label">FOOD / HR</span><strong>${fmt(a.food*factor,1)}</strong><small>${fmt(a.food,1)} eaten in session</small></div></div>
  <section class="panel loot-drops" aria-labelledby="${lootId}"><div class="panel-title"><h3 id="${lootId}">Items Dropped</h3><span class="mini-badge">Total this session</span></div><p class="note">Expected totals for a ${fmt(c.minutes)}-minute session.</p><div class="loot-grid">${Object.entries(a.loot).filter(([n,q])=>q>0).sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<div class="loot-item" title="${esc(n)}"><span class="loot-art">${itemImage(n,28).replace('loading="lazy"','loading="eager"')}</span><span class="loot-name">${esc(n)}</span><b class="loot-quantity">${fmt(q,1)}</b></div>`).join('')||'<p class="note">No drops expected for this run.</p>'}</div></section>
  <div class="panel"><div class="panel-title"><h3>Where the Time Goes</h3><span class="mini-badge">${pct(1-s.walk)} walking reduction at start</span></div><div class="timing-bar" aria-label="Combat, death delay and walking proportions"><span style="width:${combat/total*100}%"></span><span style="width:${a.deathMs/total*100}%"></span><span style="width:${a.walkMs/total*100}%"></span></div><div class="timing-legend"><span><i style="background:var(--green)"></i>Combat ${minsec(combat)}</span><span><i style="background:var(--gold)"></i>Death delay ${minsec(a.deathMs)}</span><span><i style="background:var(--blue)"></i>Walking ${minsec(a.walkMs)}</span></div><p class="note">Lodge ${pct(s.walkParts.lodge)} + boss clears ${pct(s.walkParts.boss)} + pet ${pct(s.walkParts.pet)}. Total reduction caps at 100%. ${a.deathChance||a.ammoChance?`Average combat stop: ${minsec(a.stopAt)}. Rates include the remaining stopped time.`:''}</p><details class="damage-details"><summary>Damage, Supplies & Survival Details</summary><table><tbody>${[['Attacks per kill',a.kills?fmt(a.attacks/a.kills,2):'No kills'],['Ammo / spells used per hour',fmt(a.ammo*factor,1)],['Total damage dealt',fmt(a.damage)],['Total damage taken',fmt(a.taken)],['Enemy maximum hit at start',fmt(s.incomingMax)],['Enemy penetration chance at start',pct(s.enemyHitChance)],['Lifesteal at start',pct(s.stats.lifesteal,2)],['Regeneration per combat tick',fmt((s.pb.hp_regen?Math.floor(s.pb.hp_regen):0)+(E.makeContext(c).r.getPetDef(c.equip.pet)?.bonus.hp_per_tick||0))]].map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><p class="note">${c.progression?'Example final levels: '+Object.entries(a.example.finalLevels).map(([k,v])=>k+' '+v).join(', ')+'. ':''}Potion minutes left in one representative run: ${a.example.potionsRemaining.map(p=>esc(p.name)+' '+(c.infinitePotions?'Unlimited':fmt(p.minutes))).join(', ')||'none'}.</p></details></div>`;
 }
 function renderResults(){if(!result)return;$('results').innerHTML=resultMarkup(result,resultConfig);updateResultState();renderComparison();}
+function renderHuntResults(a,c){
+ const h=E.huntDetails(c),chance=a.completed/a.n;
+ const duration=ms=>ms<60000?`${fmt(ms/1000,1)} s`:minsec(ms);
+ const metric=(label,value,detail='')=>`<div class="panel"><span class="metric-label">${label}</span><strong>${value}</strong>${detail?`<small>${detail}</small>`:''}</div>`;
+ $('hunt-results').innerHTML=`<div id="hunt-stale-notice" class="result-stale-notice" role="status" hidden><b>Out of Date</b><span>Setup changed. Run again to update.</span></div>
+ <div class="results-head"><div><h2>Your Hunt Forecast</h2><p class="note">${esc(h.target.name)} · ${h.stars===1?'1 star':`${h.stars} stars`} · ${fmt(h.kills)} kills · ${fmt(a.n)} trials</p></div></div>
+ <div class="panel result-hero"><div><span class="metric-label">Estimated Hunt Time</span><strong class="big">${a.completionTime===null?'—':duration(a.completionTime)}</strong><span class="range">${a.completed===0?'No trials completed the hunt':a.completed===1?'One trial completed the hunt':`${duration(a.timeLow)}–${duration(a.timeHigh)} typical completion range`}</span></div>
+ <div class="result-side"><span class="metric-label">Hunt Outcomes</span><b>${pct(chance)} completed</b><span class="${a.deathChance?'danger':''}">${pct(a.deathChance)} chance of any death</span><span>${pct(a.huntFailureChance)} ended in a regular hunt death</span>${a.ammoChance?`<span>${pct(a.ammoChance)} ran out of ammo</span>`:''}${a.timeoutChance?`<span>${pct(a.timeoutChance)} reached the 24-hour limit</span>`:''}</div></div>
+ <div class="result-grid">
+ ${metric('Average Kills',`${fmt(a.kills,1)} / ${fmt(h.kills)}`,h.alphaChance?`${fmt(a.alphaKills,2)} Alpha kills on average`:'')}
+ ${metric('Food Used',fmt(a.food,1),`${fmt(a.ammo,1)} ammo or casts used`)}
+ ${metric('Hunter XP',fmt(a.hunterXP))}
+ ${metric('Mutation Shards',fmt(a.mutationShards,2),'Expected quantity')}
+ ${metric('Gold',fmt(a.gold))}
+ ${h.alphaChance?metric('Alpha Falls',fmt(a.alphaFalls,2),'The hunt continues after an Alpha fall'):''}
+ </div><p class="note">Hunt time uses completed trials. Other averages include every trial. Death and completion can overlap when you fall to an Alpha.</p>`;
+}
 function renderSingleKillComparison(b){
  const latest=result,old=b.result,same=latest&&!!latest.singleKill===!!old.singleKill,expanded=$('pinned-run-details')?.open;
  const metric=(a,key)=>a?.singleKill?(key==='chance'?pct(a.survivalChance,1):fmt(a.food,2)):'—';
@@ -177,7 +257,7 @@ function gearDesc(name,tier,style){
  const e=R.EQUIPMENT[name],mult=R.getRarityByTier(tier).mult,parts=[];
  for(const k of ['atk','str','def','rng','rngBonus','magic'])if(e[k]&&relevantCombatStat(k,style))parts.push(statLabels[k]+' +'+Math.floor(e[k]*mult));
  for(const [k,label,scale] of [['magicMult','MAG','magicScale'],['rangedMult','RNG','rangedScale'],['meleeMult','Melee','meleeScale']])if(e[k]&&relevantCombatStat(k,style))parts.push(label+' ×'+fmt(e[k]+(mult-1)*(e[scale]||0),3));
- if(e.lifesteal)parts.push(pct(e.lifesteal)+' LS');if(e.drPenalty)parts.push('−'+pct(e.drPenalty)+' DR');if(e.minHit)parts.push('+'+pct(e.minHit)+' minimum hit');if(e.twoHand)parts.push('Two-handed');if(e.infinite)parts.push('Infinite');return parts.join(' · ')||(style?'No '+style+' combat bonuses':'No direct combat stats');
+ if(e.hunterLvl)parts.push('Requires Hunter '+e.hunterLvl);if(e.lifesteal)parts.push(pct(e.lifesteal)+' LS');if(e.drPenalty)parts.push('−'+pct(e.drPenalty)+' DR');if(e.minHit)parts.push('+'+pct(e.minHit)+' minimum hit');if(e.twoHand)parts.push('Two-handed');if(e.infinite)parts.push('Infinite');return parts.join(' · ')||(style?'No '+style+' combat bonuses':'No direct combat stats');
 }
 function openPicker(slot){pickerState={slot,query:'',tier:config.rarities[slot]||1,filter:'all'};$('picker-title').textContent=slot==='pet'?'Choose a Companion':slot==='prayer'?'Choose a Blessing':'Choose '+labels[slot].replace(/\b(hand|sigil)\b/g,w=>w[0].toUpperCase()+w.slice(1));$('picker-kicker').textContent=slot==='pet'?'ONE PET · ONE BONUS':slot==='prayer'?'DIVINITY':'YOUR LOADOUT';$('picker-controls').innerHTML=`<div class="picker-toolbar"><input id="item-search" type="search" placeholder="Search ${slot==='pet'?'pets':slot==='prayer'?'blessings':'equipment'}…" aria-label="Search choices">${slot!=='pet'&&slot!=='prayer'?`<div class="filter-row"><button data-filter="all" class="active">All</button><button data-filter="melee">Melee</button><button data-filter="ranged">Ranged</button><button data-filter="magic">Magic</button></div><p class="picker-note">${slot==='ammo'?'RNG / MAG · Low to high':'A–Z'} · Stats at ${R.getRarityByTier(pickerState.tier).name} rarity. Set rarity on the equipped item.</p>`:''}</div>`;renderPickerItems();$('picker').showModal();$('item-search').focus();}
 function renderPickerItems(){const p=pickerState;let items=[];$('picker-items').classList.remove('rarity-choices');
@@ -188,7 +268,34 @@ function renderPickerItems(){const p=pickerState;let items=[];$('picker-items').
  items=items.filter(x=>(x.name+' '+x.desc).toLowerCase().includes(p.query.toLowerCase()));$('picker-items').innerHTML=`<button class="pick-item" data-choice=""><span class="empty-icon">−</span><span><b>None</b><small>Leave this slot empty</small></span></button>`+items.map(x=>`<button class="pick-item${x.aboveLevel?' above-level':''}" data-choice="${esc(x.value)}">${x.art}<span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small>${x.aboveLevel?'<small class="level-hint">Above your Divinity level · selectable</small>':''}</span></button>`).join('')+(!items.length?'<p class="no-matches">No matches. Try a different name or filter.</p>':'');}
 function removePin(){baseline=null;try{localStorage.removeItem(CharacterProfile.scopedKey('realm-public-combat-profile-preview-baseline'));}catch{}renderComparison();updateResultState();}
 function setBusy(value){$('run-btn').disabled=value;$('cancel-btn').hidden=!value;$('progress').hidden=!value;}
-async function start(){const warnings=E.snapshot(config).warnings;if(warnings.some(w=>w.startsWith('Equip compatible'))){toast(warnings[0]);return;}const id=++runId,c=E.normalize(config);running=true;setBusy(true);$('progress').value=0;$('run-status').textContent='Preparing simulation…';try{const a=await E.run(c,(done,total)=>{if(id!==runId)return;$('progress').value=100*done/total;$('run-status').textContent=`Simulating session ${done} of ${total}…`;},()=>id!==runId);if(id!==runId)return;result=a;resultConfig=c;resultStale=false;renderResults();$('run-status').textContent=`Complete · ${a.n} seeded sessions`;}catch(err){console.error(err);toast('Simulation failed: '+err.message);$('run-status').textContent='Simulation failed — see error above';}finally{if(id===runId){running=false;setBusy(false);}}}
+function cancelRun(){runId++;running=false;setBusy(false);}
+function switchEncounter(mode){
+ if(mode===config.encounterMode)return;
+ if(running)cancelRun();
+ config.encounterMode=mode;
+ $('run-status').textContent=(choosingHunt()?huntResultStale:resultStale)?'Setup changed · Previous results are out of date':'Ready to simulate';
+ refresh();
+}
+async function start(){
+ const hunter=choosingHunt(),kind=hunter?'hunt':'session';
+ if(hunter){
+  const invalid=document.querySelector('[data-hunt]:invalid');
+  if(invalid){if(invalid.closest('details'))invalid.closest('details').open=true;invalid.reportValidity();return;}
+ }
+ const c=E.normalize(encounterScenario());
+ const missingGear=E.snapshot(c).warnings.find(w=>w.startsWith('Equip compatible'));
+ if(missingGear){toast(missingGear);return;}
+ const id=++runId;
+ running=true;setBusy(true);$('progress').value=0;$('run-status').textContent='Preparing simulation…';
+ try{
+  const a=await E.run(c,(done,total)=>{if(id!==runId)return;$('progress').value=100*done/total;$('run-status').textContent=`Simulating ${kind} ${done} of ${total}…`;},()=>id!==runId);
+  if(id!==runId)return;
+  if(hunter){huntResult=a;huntResultStale=false;renderHuntResults(a,c);}
+  else{result=a;resultConfig=c;resultStale=false;renderResults();}
+  $('run-status').textContent=`Complete · ${a.n} seeded ${kind}s`;
+ }catch(err){console.error(err);toast('Simulation failed: '+err.message);$('run-status').textContent='Simulation failed';}
+ finally{if(id===runId){running=false;setBusy(false);}}
+}
 const helpCardSelector='.block-chance-help, .walk-time-help, .kph-help';
 function showMetricHelp(card,show){
  const button=card?.querySelector('.block-help-toggle'),tip=button&&$(button.getAttribute('aria-controls'));if(!tip||!button)return;
@@ -202,6 +309,7 @@ document.addEventListener('focusout',e=>{if(e.target.matches('.block-help-toggle
 document.addEventListener('click',e=>{
  for(const card of document.querySelectorAll(helpCardSelector))if(!card.contains(e.target)){card.querySelector('.block-help-toggle').dataset.pinned='false';showMetricHelp(card,false);}
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.encounterMode){switchEncounter(b.dataset.encounterMode);return;}
  if(b.dataset.tab){tab=b.dataset.tab;refresh();return;}
  if(b.dataset.museumStyle){config.museumStyle=b.dataset.museumStyle;save();renderWorld();document.querySelector(`[data-museum-style="${config.museumStyle}"]`).focus();return;}
  if(b.dataset.gearRarity){openRarityPicker(b.dataset.gearRarity);return;}
@@ -210,14 +318,14 @@ document.addEventListener('click',e=>{
  if(b.dataset.close){$(b.dataset.close).close();return;}
  if(b.dataset.filter){pickerState.filter=b.dataset.filter;for(const x of document.querySelectorAll('[data-filter]'))x.classList.toggle('active',x===b);renderPickerItems();return;}
  if('choice'in b.dataset){const {slot,tier}=pickerState,name=b.dataset.choice;if(slot==='prayer')config.prayer=name;else{config.equip[slot]=name||null;config.rarities[slot]=tier;}
-  const requested=cloneConfig(config.equip);config=E.normalize(config);$('picker').close();changed();if(name&&slot!=='prayer'&&config.equip[slot]!==name)toast('This item is incompatible with the equipped weapon. Choose a compatible weapon first.');else if(Object.keys(requested).some(k=>requested[k]&&!config.equip[k]))toast('Incompatible off-hand or ammunition was unequipped.');return;
+  const requested=cloneConfig(config.equip);config=E.normalize(config);$('picker').close();changed();if(name&&slot!=='prayer'&&config.equip[slot]!==name)toast(R.EQUIPMENT[name]?.hunterLvl>config.levels.hunter?'This item requires Hunter level '+R.EQUIPMENT[name].hunterLvl+'.':'This item is incompatible with the equipped weapon. Choose a compatible weapon first.');else if(Object.keys(requested).some(k=>requested[k]&&!config.equip[k]))toast('Incompatible off-hand or ammunition was unequipped.');return;
  }
  if(b.dataset.remove){config[b.dataset.remove].splice(+b.dataset.index,1);changed();return;}
  if(b.dataset.add){const type=b.dataset.add;if(type==='foods')config.foods.push({name:'Cooked Salmon',qty:1000});if(type==='ammo'){const name=R.EQUIPMENT[config.equip.ammo]?.infinite?null:config.equip.ammo;config.ammo.push({name:name||'Copper Arrows',tier:config.rarities.ammo||1,qty:10000});}if(type==='potions'){const used=new Set(config.potions.map(p=>R.POTIONS[p.name].stat));const p=Object.entries(R.POTIONS).find(([n,p])=>potStats.includes(p.stat)&&!used.has(p.stat));if(!p){toast('All combat potion effects are already selected.');return;}config.potions.push({name:p[0],minutes:p[1].duration/60000});}changed();return;}
  switch(b.id){
  case 'kph-help-toggle':case 'block-help-toggle':case 'walk-help-toggle':b.dataset.pinned=b.dataset.pinned!=='true';showMetricHelp(b.closest(helpCardSelector),b.dataset.pinned==='true');break;
  case 'run-btn':start();break;
- case 'cancel-btn':runId++;running=false;setBusy(false);$('run-status').textContent='Cancelled';break;
+ case 'cancel-btn':cancelRun();$('run-status').textContent='Cancelled';break;
  case 'method-btn':case 'footer-method':$('method').showModal();break;
  case 'apply-lodge':for(const m of R.MONSTERS[config.zone])config.killLog[m.name]=+$('lodge-tier').value;changed();break;
  case 'pin-result':if(baseline){removePin();break;}if(result){baseline=cloneConfig({name:R.MONSTERS[resultConfig.zone].find(m=>m.id===resultConfig.target).name,mode:resultConfig.mode,minutes:resultConfig.minutes,result,config:resultConfig});let saved=true;try{localStorage.setItem(CharacterProfile.scopedKey('realm-public-combat-profile-preview-baseline'),JSON.stringify(baseline));}catch{saved=false;}renderComparison();updateResultState();toast(saved?'Full result pinned above the current forecast.':'Result pinned for this visit; browser storage is unavailable.');}break;
@@ -246,6 +354,20 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){let dismissed=false;for(const card of document.querySelectorAll(helpCardSelector))if(!card.querySelector('[role="tooltip"]').hidden){card.querySelector('.block-help-toggle').dataset.pinned='false';showMetricHelp(card,false);dismissed=true;}if(dismissed){e.preventDefault();return;}for(const id of ['picker','method'])if($(id).open){e.preventDefault();$(id).close();break;}}},true);
 document.addEventListener('change',e=>{const x=e.target;
+ if(x.dataset.hunt){
+  if(!x.validity.valid)return;
+  const key=x.dataset.hunt;
+  if(key==='level'){config.levels.hunter=+x.value;changed();}
+  else{
+   config.huntPlan[key]=key==='alphas'||key==='odric'?x.value==='1':x.type==='checkbox'?x.checked:x.value;
+   if(running)cancelRun();
+   invalidateHuntResult();
+   $('run-status').textContent=huntResultStale?'Hunt changed · Previous results are out of date':'Ready to simulate';
+   refresh();
+  }
+  if(x.type!=='number')document.querySelector(`[data-hunt="${key}"]`)?.focus({preventScroll:true});
+  return;
+ }
  if(x.dataset.path==='advancedAmmo'){config.advancedAmmo=x.checked;config.infiniteAmmo=!x.checked;changed();return;}
  if(x.dataset.candyKind){const kind=x.dataset.candyKind,key=x.dataset.candyKey,row=config.candies.find(c=>R.CANDY_DEFS[c.name].kind===kind);if(key==='name'){config.candies=config.candies.filter(c=>R.CANDY_DEFS[c.name].kind!==kind);if(x.value)config.candies.push({name:x.value,minutes:R.CANDY_DEFS[x.value].duration/60000,strength:row?.strength??.5});}else if(row)row[key]=+x.value;changed();return;}
  if(x.dataset.path){const parts=x.dataset.path.split('.');let at=config;for(const p of parts.slice(0,-1))at=at[p];at[parts.at(-1)]=x.type==='checkbox'?x.checked:x.type==='number'?+x.value:x.value;changed();return;}

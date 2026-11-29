@@ -1,4 +1,4 @@
-// Generated from Realm Idle 4.1.4.1; do not edit by hand.
+// Generated from Realm Idle 4.1.5.2; do not edit by hand.
 const SkillBossSource=(()=>{
 const SKILL_BOSSES = [
   {id:'skill_boss_treant', name:'Elder Treant', level:3271, skill:'woodcutting', img:'Assets/SWB/treantboss.png', color:'#6ee7b7',
@@ -50,13 +50,19 @@ const SKILL_BOSS = {
   
   
   
+  
+  
+  
+  
+  
+  
   lowLvl:[1,40], lowLines:1,
   stackRefMs:8000, stackMaxScale:3,   
   weekDmgCap:80000000,       
   chestBands:[
     {suffix:'Minor', upTo:250000,  mult:0.5, lvl:[1,50],   lines:3, qty:[400,800],   extraChance:0.50, extraDepth:3, extraChance2:0, toolMin:8, toolChance:0.15, armorChance:0.10, petChance:0.002},
-    {suffix:'',      upTo:1500000, mult:1,   lvl:[40,100], lines:4, qty:[1500,3000], extraChance:0.60, extraDepth:5, extraChance2:0, toolMin:11, toolChance:0.08, armorChance:0.05, petChance:0.004},
-    {suffix:'Grand', upTo:2500000, mult:2.5, lvl:[70,130], lines:5, qty:[7000,14000], extraChance:0.75, extraDepth:6, extraChance2:0.25, toolMin:14, toolChance:0.006, armorChance:0.015, petChance:0.008}
+    {suffix:'',      upTo:1500000, mult:1,   lvl:[40,100], lines:4, qty:[1500,3000], extraChance:0.60, extraDepth:5, extraChance2:0, toolMin:11, toolChance:0.08, armorChance:0.05, petChance:0.004, extraSets:[{set:0, chance:0.05}]},
+    {suffix:'Grand', upTo:2500000, mult:2.5, lvl:[70,130], lines:5, qty:[7000,14000], extraChance:0.75, extraDepth:6, extraChance2:0.25, toolMin:14, toolChance:0.006, armorChance:0.015, petChance:0.008, extraSets:[{set:2, chance:0.0305}, {set:1, chance:0.05}, {set:0, chance:0.035}]}
   ],
   cacheMinChance:0.05, cacheMaxChance:0.90,   
   unlockBoss:'forest_boss'   
@@ -73,6 +79,6 @@ function swbChestFor(boss, dmg){
   const fallback = i > 0 ? {band:i-1, name:boss.chests[i-1], chance:SKILL_BOSS.cacheMaxChance} : null;
   return {band:i, name:boss.chests[i], chance, fallback};
 }
-return {bosses:SKILL_BOSSES,config:SKILL_BOSS,chest:swbChestFor,bossFor:skillBossFor,sourceHash:'e5562b291c00b66826f840666a3240eb8464ff77865881028e3fd9a7168a22cb'};
+return {bosses:SKILL_BOSSES,config:SKILL_BOSS,chest:swbChestFor,bossFor:skillBossFor,sourceHash:'6fde312580c4d27487794907da492362ab22a60d9fad8eaff937c25c000b5f41'};
 })();
 if(typeof module!=='undefined')module.exports=SkillBossSource;

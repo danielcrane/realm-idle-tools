@@ -23,7 +23,7 @@
   return pool;
  }
  function values(p,s){
-  const id=P.skillId(s.skill),record=p.skills[id],j=p.skillingGear.jewelry,k=P.kind(s.skill),out={from:record.level,currentXp:record.level===130?0:record.xp===null?0:record.xp-P.rules.getXPFor(record.level),divinityLevel:p.skills.divinity.level,vip:p.account.vip,vipPlus:p.account.vipPlus,community:String(p.account.communityTier*25)};
+  const id=P.skillId(s.skill),record=p.skills[id],j=p.skillingGear.jewelry,k=P.kind(s.skill),out={...p.account.progression,from:record.level,currentXp:record.level===130?0:record.xp===null?0:record.xp-P.rules.getXPFor(record.level),divinityLevel:p.skills.divinity.level,vip:p.account.vip,vipPlus:p.account.vipPlus,community:String(p.account.communityTier*25)};
   for(const r of ['ring1','ring2'])out[r]=j[r]?rarity(j[r].rarity):'None';
   const amulet=k==='gathering'?j.gatheringAmulet:k==='production'?j.productionAmulet:null;
   out.amulet=amulet?.name||'None';out.amuletRarity=amulet?rarity(amulet.rarity):'Common';

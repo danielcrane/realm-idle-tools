@@ -1,26 +1,123 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Realm Idle · Event Candy Planner</title>
-<link rel="icon" href="combat_simulator/Assets/realmidle.png"><link rel="stylesheet" href="maintenance/navigation.css"><link rel="stylesheet" href="xp/xp.css"><link rel="stylesheet" href="events/events.css">
-<script defer src="events/source-data.js"></script><script defer src="events/model.js"></script><script defer src="events/app.js"></script><script defer src="maintenance/navigation.js"></script>
-<script defer src="maintenance/stat-colors.js"></script>
-</head><body>
-<nav class="realm-nav" aria-label="Realm Idle tools"><div class="realm-nav-brand"><span class="realm-nav-label">Realm Idle Tools</span><span class="realm-nav-version">Game Version <b>4.1.4.1</b></span></div><div class="realm-nav-links"><a href="index.html">Home</a><details class="realm-nav-menu"><summary>Simulator</summary><div class="realm-nav-dropdown"><a href="character-profile.html">Character Setup</a><a href="xp-calculator.html">XP Calculator</a><a href="combat-simulator.html">Combat Simulator</a><a href="skill-boss-planner.html">Gathering Bosses</a></div></details><a href="weather.html">Weather</a><a href="item-catalogue.html">Item Catalogue</a><a href="forge-planner.html">Forge Planner</a><a href="rare-gathering.html">Rare Gathering</a><a href="event-planner.html" aria-current="page">Events</a><a href="update-notes.html">Update Notes</a></div></nav>
-<main><header class="hero"><div><span class="eyebrow">REALM IDLE / HALLOWEEN</span><h1>Make Your Candy Last.</h1><p>Plan months of buffs from Haunted Hollow. Set your candy goal and bonuses, then compare farming times using your kills per hour for each monster.</p></div><img src="combat_simulator/Assets/Items/Misc/candy_xp.png" width="100" height="100" alt="XP candy"></header>
-<div class="source-strip"><span><strong>10 haunted monsters · 3 candy tiers · 4 buff types</strong></span></div>
-<noscript><p class="error">Enable JavaScript to calculate candy farming times.</p></noscript>
-<section class="panel"><h2>Your Farming Plan</h2><form id="planner" novalidate><div class="plan-controls">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Winter Wonderland · Realm Idle</title>
+  <link rel="icon" href="combat_simulator/Assets/Items/Misc/snowglobe.png">
+  <link rel="stylesheet" href="maintenance/navigation.css">
+  <link rel="stylesheet" href="events/events.css">
+  <script defer src="events/source-data.js"></script>
+  <script defer src="events/model.js"></script>
+  <script defer src="events/app.js"></script>
+  <script defer src="maintenance/navigation.js"></script>
+</head>
+<body class="winter-page">
+<nav class="realm-nav" aria-label="Realm Idle tools"><div class="realm-nav-brand"><span class="realm-nav-label">Realm Idle Tools</span><span class="realm-nav-version">Game Version <b>4.1.5.2</b></span></div><div class="realm-nav-links"><a href="index.html">Home</a><details class="realm-nav-menu"><summary>Simulator</summary><div class="realm-nav-dropdown"><a href="character-profile.html">Character Setup</a><a href="xp-calculator.html">XP Calculator</a><a href="combat-simulator.html">Combat Simulator</a><a href="skill-boss-planner.html">Gathering Bosses</a></div></details><a href="weather.html">Weather</a><a href="item-catalogue.html">Item Catalogue</a><a href="forge-planner.html">Forge Planner</a><a href="rare-gathering.html">Rare Gathering</a><a href="event-planner.html" aria-current="page">Events</a><a href="update-notes.html">Update Notes</a></div></nav>
+<main class="winter-main">
+  <header class="winter-hero" id="winter-wonderland">
+    <div class="hero-copy">
+      <p class="hero-kicker">Realm Idle · Christmas Event</p>
+      <h1>Winter Wonderland</h1>
+      <p>Unlock the Snow Globe, compare Christmas treat farms and estimate loot from all ten Jolly monsters.</p>
+      <div class="hero-links"><a href="#snow-globe">Unlock the Snow Globe</a><a href="#treat-farming">Compare Treat Farming</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img class="hero-boss" src="combat_simulator/Assets/Monsters/winter/frozenoverlord.png" alt="" width="232" height="232">
+      <img class="hero-globe" src="combat_simulator/Assets/Items/Misc/snowglobe.png" alt="" width="82" height="82">
+    </div>
+  </header>
 
-<label class="plan-tile month-tile"><span>Months of Each Buff</span><input id="months" type="number" value="3" min="0" max="1200" step="any" aria-label="Months of Each Buff"></label>
+  <div class="event-calendar" aria-label="Christmas event dates">
+    <div><span class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmasgifts.png" width="23" height="23" alt=""> Gifts Open</span><strong>29 Nov · 17:00 UTC</strong></div>
+    <div><span class="winter-item"><img src="combat_simulator/Assets/Items/Misc/snowglobe.png" width="23" height="23" alt=""> Winter Wonderland Closes</span><strong>11 Jan · 00:00 UTC</strong></div>
+    <div><span class="winter-item"><img src="combat_simulator/Assets/Icons/supply_shop.png" width="23" height="23" alt=""> Event Shop Closes</span><strong>18 Jan · 00:00 UTC</strong></div>
+  </div>
+  <noscript><p class="winter-note">Enable JavaScript to calculate gift, treat and loot estimates.</p></noscript>
 
-<input id="bonus" type="hidden" value="0">
-<input id="double" type="hidden" value="0">
-<button type="button" class="plan-tile bonus-trigger" id="choose-bonuses" aria-haspopup="dialog"><span>Drop Bonuses</span><b><span id="drop-bonus-value">+0%</span> <span aria-hidden="true">＋</span></b></button></div><p id="bonus-summary" class="muted" role="status"></p><div class="presets" aria-label="Month presets"><span>Quick Goals</span><button type="button" data-months="3">3 Months</button><button type="button" data-months="6">6 Months</button><button type="button" data-months="9">9 Months</button><button type="button" data-months="12">12 Months</button></div></form></section>
-<p id="error" class="error" role="alert" hidden></p>
-<div id="results"><section class="panel"><div class="comparison-heading"><h2>Compare Monsters</h2><output id="comparison-months" for="months" aria-live="polite">3 Months</output></div><div class="table-scroll" tabindex="0" role="region" aria-label="Monster farming comparison"><table><caption>Time to stockpile your selected months of all four candy types</caption><thead><tr><th scope="col">Monster</th><th scope="col">Tier</th><th scope="col">Your KPH</th><th scope="col">Time for All Types</th><th scope="col" title="Average drops over the farming duration, before rounding the displayed time to minutes">Average Candy Received</th></tr></thead><tbody id="monster-rows"></tbody></table></div></section></div>
+  <section class="winter-panel unlock-layout" id="snow-globe">
+    <div>
+      <h2>Unlock the Snow Globe</h2>
+      <p>The Snow Globe costs 15,000 Christmas Gifts and comes with a Tinsel Blade. Gifts accrue at 1,000 per credited hour, online or offline. From zero, budget 15 hours and save your first Gifts for the Globe.</p>
+      <p class="winter-note">An equipped Reindeer or Ice Reindeer adds 25% passive Gifts. Both drop inside Winter Wonderland, so this helps with the unlock only if you already own one.</p>
+    </div>
+    <div class="unlock-calculator">
+      <label for="gift-balance" class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmasgifts.png" width="24" height="24" alt=""> Current Christmas Gifts</label>
+      <input id="gift-balance" type="number" min="0" max="1000000000" step="1" value="0">
+      <label class="check"><input id="gift-reindeer" type="checkbox"><span class="winter-item"><img src="combat_simulator/Assets/Pets/reindeer.png" width="20" height="20" alt=""><img src="combat_simulator/Assets/Pets/icereindeer.png" width="20" height="20" alt=""> Reindeer or Ice Reindeer Equipped</span></label>
+      <div class="countdown"><output id="gift-countdown" for="gift-balance gift-reindeer">15h</output><span id="gift-progress-label">0 / 15,000 Gifts</span></div>
+      <progress id="gift-progress" max="15000" value="0" aria-label="Gifts toward the Snow Globe"></progress>
+      <p id="gift-detail" role="status"></p>
+    </div>
+  </section>
 
-<dialog id="bonus-dialog" aria-labelledby="bonus-title"><div class="section-heading"><h2 id="bonus-title">Choose Drop Bonuses</h2><button type="button" id="close-bonuses" class="secondary-button" aria-label="Close bonuses">Close</button></div><p class="muted">Choose the bonuses you expect to keep active while farming.</p><form id="bonus-form">
-<section class="bonus-section community-panel"><h3>Community Centre</h3><div class="community-control"><img src="combat_simulator/Assets/Icons/communitycenter.png" width="34" height="34" alt=""><label for="community">Current Progress</label><output id="community-value" for="community">0%</output></div><input id="community" class="community-slider" type="range" min="0" max="4" step="1" value="4" aria-label="Community Centre progress" aria-valuetext="100%" style="--community-fill:100%"><div class="community-ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div class="milestones"><span>25% · Gathering</span><span>50% · Production</span><span>75% · XP</span><span>100% · Drops</span></div><p class="muted" id="community-note">Drop bonus: +0%.</p></section>
-<section class="bonus-section"><h3>VIP Membership</h3><div class="vip-cards"><label class="vip-card"><span class="star" aria-hidden="true">★</span><span><b>VIP</b><small>+25% XP and combat luck</small></span><input id="vip" type="checkbox" checked></label><label class="vip-card"><span class="star plus" aria-hidden="true">★</span><span><b>VIP+</b><small>+50% XP and combat luck</small></span><input id="vip-plus" type="checkbox" checked></label></div><p id="vip-summary" class="muted"></p></section>
-<div class="companion-pickers"><details class="companion-picker"><summary><img src="combat_simulator/Assets/Icons/divinity_skill.png" alt=""><span><small>Blessing</small><b id="blessing-name">Choose a Blessing</b></span></summary><select id="blessing" hidden aria-label="Drop blessing"></select><div id="blessing-choices" class="choice-list"></div></details>
-<details class="companion-picker"><summary><img id="pet-image" src="combat_simulator/Assets/Pets/rabbit.png" alt=""><span><small>Pets</small><b id="pet-name">Choose a Companion</b></span></summary><select id="luck-pet" hidden aria-label="Combat pet"><option value="">None</option><option value="rabbit.png">Rabbit</option></select><div id="pet-choices" class="choice-list"></div><label class="choice-row"><img src="combat_simulator/Assets/Pets/divinitypet.png" alt=""><span><b>Halo</b><small>Divinity pet · +30% blessing power</small></span><input id="halo" type="checkbox"></label></details></div>
-<section class="bonus-section"><h3>Season &amp; Weather</h3><div class="bonus-options"><label class="bonus-option"><img src="combat_simulator/Assets/Weather/summer.png" alt=""><span>Summer<small>+5% double-drop chance</small></span><input id="summer" type="checkbox"></label><label class="bonus-option"><img src="combat_simulator/Assets/Weather/heatwave.png" alt=""><span>Heatwave<small>+5% double-drop chance · Summer only</small></span><input id="heatwave" type="checkbox"></label></div></section><p id="bonus-preview" class="action-meta" role="status"></p><div class="dialog-actions"><button type="button" id="reset-bonuses" class="secondary-button">Clear Choices</button><button type="submit" class="secondary-button">Apply Bonuses</button></div></form></dialog><section class="panel"><h2>4.1.4.1 Reference</h2><p>4.1.4.1 retains the existing Wraith Essence rates and Haunted Hollow walking bonuses.</p></section><footer><span>Realm Idle · Unofficial event planner · Rules 4.1.4.1</span><span>Local calculations · No save or account access</span></footer></main></body></html>
+  <section class="winter-panel" id="treat-farming">
+    <h2>Christmas Treat Farming</h2>
+    <p>Choose a stockpile goal and enter your measured kills per hour for each monster you want to compare. For all five treats, the slowest drop sets the farming time.</p>
+    <div class="winter-fields">
+      <label>Months of Buff Time<input id="treat-months" type="number" value="3" min="0" max="1200" step="any"></label>
+      <label><span class="winter-item"><img id="treat-target-art" src="combat_simulator/Assets/Items/Misc/christmasgifts.png" width="24" height="24" alt=""> Treat</span><select id="treat-target"><option value="">All Five Treats</option></select></label>
+      <label>Drop Chance Multiplier<input id="winter-luck" type="number" min="0" max="20" step="any" value="1" aria-describedby="bonus-help"></label>
+      <label>Double-Drop Chance (%)<input id="winter-double" type="number" min="0" max="100" step="any" value="0" aria-describedby="bonus-help"></label>
+    </div>
+    <p class="winter-note" id="bonus-help">A 20% drop bonus is 1.20×. The same bonuses feed the loot table below. Treats last 30, 60 or 120 minutes by tier and retain half strength after the shop closes.</p>
+    <div class="presets" aria-label="Quick stockpile goals">
+      <button data-months="3" type="button">3 Months</button><button data-months="6" type="button">6 Months</button><button data-months="9" type="button">9 Months</button><button data-months="12" type="button">12 Months</button>
+    </div>
+    <p id="treat-summary" class="farm-summary" role="status"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Christmas treat farming comparison">
+      <table class="farm-table"><thead><tr><th scope="col">Monster</th><th scope="col">Tier and Duration</th><th scope="col">Your Kills per Hour</th><th scope="col">Expected Treats per Hour</th><th scope="col">Farming Time</th></tr></thead><tbody id="treat-rows"></tbody></table>
+    </div>
+    <ul class="winter-item-list treat-effects" aria-label="Treat effects">
+      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/candycane.png" width="24" height="24" alt=""><span><b>Candy Cane</b><small>Gathering</small></span></li>
+      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/gingerbread.png" width="24" height="24" alt=""><span><b>Gingerbread</b><small>Production</small></span></li>
+      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/hotcocoa.png" width="24" height="24" alt=""><span><b>Hot Cocoa</b><small>Damage</small></span></li>
+      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmaschocolate.png" width="24" height="24" alt=""><span><b>Christmas Chocolate</b><small>XP</small></span></li>
+      <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/christmascoal.png" width="24" height="24" alt=""><span><b>Coal</b><small>Thieving</small></span></li>
+    </ul>
+    <p class="winter-note"><span class="winter-item"><img src="combat_simulator/Assets/Icons/supply_shop.png" width="23" height="23" alt=""> Event Shop</span> · <span id="treat-prices"></span></p>
+  </section>
+
+  <section class="winter-panel" id="winter-loot">
+    <h2>Winter Wonderland Loot</h2>
+    <p>Compare direct drops, gear rolls and pet odds. Your kills per hour carry over from the treat comparison.</p>
+    <div class="winter-fields loot-fields">
+      <label><span class="winter-item"><img id="winter-target-art" src="combat_simulator/Assets/Monsters/winter/chicken.png" width="24" height="24" alt=""> Monster</span><select id="winter-target"></select></label>
+      <label>Your Kills per Hour<input id="winter-kph" type="number" min="0" max="6000" step="any" placeholder="0"></label>
+      <label><span class="winter-item"><span id="winter-pet-art" class="companion-art" aria-hidden="true"></span>Companion</span><select id="winter-pet"><option value="">None</option><option value="elf">Elf</option><option value="reindeer">Reindeer or Ice Reindeer</option></select></label>
+    </div>
+    <p id="winter-rates" class="farm-summary" role="status"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Selected monster loot">
+      <table><thead><tr><th scope="col">Reward</th><th scope="col">Chance per Kill</th><th scope="col">Expected per Hour</th></tr></thead><tbody id="winter-drops"></tbody></table>
+    </div>
+    <p class="winter-note">Pet and gear rolls use base odds. With all five gear slots filled, a gear roll awards bonus Snowflakes. Those bonus Snowflakes are separate from the direct drops shown here.</p>
+  </section>
+
+  <section class="winter-panel winter-rules">
+    <h2>Gear and Food</h2>
+    <div>
+      <article>
+        <h3>Cheer and Warmth</h3>
+        <ul class="winter-item-list" aria-label="Christmas gear tiers">
+          <li class="winter-item"><img src="combat_simulator/Assets/Items/Christmas/xmas1_weapon.png" width="30" height="30" alt=""> Tinsel</li>
+          <li class="winter-item"><img src="combat_simulator/Assets/Items/Christmas/xmas2_weapon.png" width="30" height="30" alt=""> Holly</li>
+          <li class="winter-item"><img src="combat_simulator/Assets/Items/Christmas/xmas3_weapon.png" width="30" height="30" alt=""> Starlight</li>
+        </ul>
+        <p><span class="winter-item"><img src="combat_simulator/Assets/Items/Misc/snowflakes.png" width="22" height="22" alt=""> Snowflakes</span> upgrade your gear. Bow and Staff looks need no ammo. Gear and Snowflakes reset when the shop closes.</p>
+      </article>
+      <article>
+        <h3>Christmas Food and Pets</h3>
+        <ul class="winter-item-list" aria-label="Healing in Winter Wonderland">
+          <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/sugarcookies.png" width="26" height="26" alt=""><span><b>Sugar Cookies</b><small>10% Max HP</small></span></li>
+          <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/yulelog.png" width="26" height="26" alt=""><span><b>Yule Log</b><small>20% Max HP</small></span></li>
+          <li class="winter-item"><img src="combat_simulator/Assets/Items/Misc/roastturkey.png" width="26" height="26" alt=""><span><b>Roast Turkey</b><small>35% Max HP</small></span></li>
+        </ul>
+        <p><span class="winter-item"><img src="combat_simulator/Assets/Pets/elf.png" width="22" height="22" alt=""> Elf</span> adds healing, Cheer and Snowflakes. <span class="winter-item"><img src="combat_simulator/Assets/Pets/snowman.png" width="22" height="22" alt=""> Snowman</span> adds Warmth.</p>
+      </article>
+    </div>
+  </section>
+  <footer>Realm Idle · Winter Wonderland Planner · Game Version 4.1.5.2</footer>
+</main>
+</body>
+</html>

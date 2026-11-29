@@ -1,5 +1,14 @@
-/* GENERATED from bundled Realm Idle 4.1.4.1. Run node tools/extract.cjs. */
+/* GENERATED from bundled Realm Idle 4.1.5.2. Run node tools/extract.cjs. */
 (function(root){ 'use strict';
+const TALENTS = [
+  {id:'gather', name:'Gathering Speed',  icon:'woodcutting', per:0.005,  max:30},
+  {id:'proc',   name:'Production Speed', icon:'crafting',    per:0.005,  max:20},
+  {id:'sxp',    name:'Skilling XP',      icon:'smithing',    per:0.005,  max:20},
+  {id:'div',    name:'Divinity XP',      icon:'divinity',    per:0.005,  max:30},
+  {id:'dmg',    name:'Damage',           icon:'strength',    per:0.005,  max:30},
+  {id:'dr',     name:'Damage Reduction', icon:'defense',     per:0.0025, max:20},
+  {id:'drop',   name:'Drop Rate',        icon:'gold',        per:0.0025, max:20},
+];
 const CC_TIERS = [
   {at:5000,  key:'gather', label:'+5% Gathering Speed'},
   {at:10000, key:'prod',   label:'+5% Production Speed'},
@@ -128,6 +137,16 @@ const EQUIPMENT = {
   
   
   'Wraith Sigil':{slot:'ammo',sigil:true,meleeMult:1.32,meleeScale:0.033,drPenalty:0.10},
+  
+  
+  "Hunter's Gloves":{slot:'gloves',def:106,atk:16,rng:44,magic:57,hunterLvl:15},
+  "Hunter's Boots":{slot:'boots',def:121,str:11,rng:54,magic:57,hunterLvl:35},
+  "Hunter's Cloak":{slot:'cape',def:114,atk:58,str:50,rng:126,magic:126,hunterLvl:50},
+  "Hunter's Hood":{slot:'helm',def:176,str:15,rng:82,magic:102,hunterLvl:65},
+  "Hunter's Charm":{slot:'amulet',def:50,atk:62,str:62,rng:94,magic:94,lifesteal:0.016,hunterLvl:80},
+  "Hunter's Ring":{slot:'ring1',def:34,atk:86,str:74,rng:110,magic:110,hunterLvl:95},
+  "Alpha Hunter's Cloak":{slot:'cape',def:114,atk:58,str:50,rng:126,magic:126,hunterLvl:110},
+  "Alpha Hunter's Charm":{slot:'amulet',def:50,atk:62,str:62,rng:94,magic:94,lifesteal:0.016,hunterLvl:130},
   
   
   
@@ -503,16 +522,34 @@ const MONSTERS = {
   
   
   haunted:[
-    {id:'h_chicken',name:'Haunted Chicken',level:5,hp:45,atk:6,str:7,def:3,xp:11,gold:[4,12],icon:'chicken',tint:'green',drops:[{item:'Feathers',c:1,q:[4,8]},{item:'Bones',c:1,q:[1,1]},{item:'Raw Chicken',c:1,q:[1,1]},{item:'Halloween Candy',c:0.1,q:[1,1]},{item:'Small Gathering Candy',c:0.025,q:[1,1]},{item:'Small Processing Candy',c:0.025,q:[1,1]},{item:'Small Combat Candy',c:0.025,q:[1,1]},{item:'Small XP Candy',c:0.025,q:[1,1]}]},
-    {id:'h_spider',name:'Haunted Spider',level:20,hp:130,atk:24,str:28,def:13,xp:18,gold:[24,50],icon:'spider',tint:'purple',drops:[{item:'Bowstring',c:0.65,q:[1,3]},{item:'Venom',c:0.4,q:[1,2]},{item:'Coal',c:0.25,q:[1,3]},{item:'Halloween Candy',c:0.15,q:[1,1]},{item:'Small Gathering Candy',c:0.025,q:[1,1]},{item:'Small Processing Candy',c:0.025,q:[1,1]},{item:'Small Combat Candy',c:0.025,q:[1,1]},{item:'Small XP Candy',c:0.025,q:[1,1]}]},
-    {id:'h_chieftain',name:'Haunted Chieftain',level:40,hp:430,atk:72,str:88,def:42,xp:26,gold:[85,160],icon:'boss_meadow',tint:'green',drops:[{item:'Big Bones',c:1,q:[3,5]},{item:'Iron Arrows',c:0.15,q:[10,25]},{item:'Halloween Candy',c:0.2,q:[1,2]},{item:'Small Gathering Candy',c:0.03,q:[1,1]},{item:'Small Processing Candy',c:0.03,q:[1,1]},{item:'Small Combat Candy',c:0.03,q:[1,1]},{item:'Small XP Candy',c:0.03,q:[1,1]}]},
-    {id:'h_zombie',name:'Haunted Zombie',level:60,hp:850,atk:125,str:155,def:78,xp:50,gold:[170,290],icon:'zombie',tint:'purple',drops:[{item:'Ancient Bone',c:1,q:[1,3]},{item:'Rotten Flesh',c:0.4,q:[1,2]},{item:'Halloween Candy',c:0.3,q:[1,2]},{item:'Large Gathering Candy',c:0.025,q:[1,1]},{item:'Large Processing Candy',c:0.025,q:[1,1]},{item:'Large Combat Candy',c:0.025,q:[1,1]},{item:'Large XP Candy',c:0.025,q:[1,1]}]},
-    {id:'h_demon',name:'Haunted Demon',level:80,hp:1950,atk:205,str:205,def:100,xp:95,gold:[330,600],icon:'demon',tint:'green',drops:[{item:'Demon Ash',c:0.4,q:[1,3]},{item:'Hellfire Bone',c:1,q:[1,2]},{item:'Halloween Candy',c:0.4,q:[2,3]},{item:'Large Gathering Candy',c:0.025,q:[1,1]},{item:'Large Processing Candy',c:0.025,q:[1,1]},{item:'Large Combat Candy',c:0.025,q:[1,1]},{item:'Large XP Candy',c:0.025,q:[1,1]}]},
-    {id:'h_vampire',name:'Haunted Vampire',level:100,hp:6800,atk:450,str:430,def:165,xp:400,gold:[1500,2500],icon:'vampire',tint:'purple',drops:[{item:'Vital Essence',c:0.45,q:[1,2]},{item:'Ancient Bone',c:1,q:[2,4]},{item:'Cobalt Ore',c:0.15,q:[1,2]},{item:'Halloween Candy',c:0.5,q:[2,4]},{item:'Large Gathering Candy',c:0.03,q:[1,1]},{item:'Large Processing Candy',c:0.03,q:[1,1]},{item:'Large Combat Candy',c:0.03,q:[1,1]},{item:'Large XP Candy',c:0.03,q:[1,1]}]},
-    {id:'h_tidewitch',name:'Haunted Tidewitch',level:120,hp:16500,atk:980,str:830,def:340,xp:2400,gold:[6500,10500],icon:'tidewitch',tint:'green',drops:[{item:'Abyssal Scale',c:0.8,q:[2,5]},{item:'Deep Shard',c:0.65,q:[2,4]},{item:'Halloween Candy',c:0.6,q:[3,5]},{item:'Grand Gathering Candy',c:0.02,q:[1,1]},{item:'Grand Processing Candy',c:0.02,q:[1,1]},{item:'Grand Combat Candy',c:0.02,q:[1,1]},{item:'Grand XP Candy',c:0.02,q:[1,1]}]},
-    {id:'h_lich',name:'Haunted Lich',level:140,hp:25600,atk:1460,str:915,def:580,xp:4900,gold:[14700,23700],icon:'ice_lich',tint:'purple',drops:[{item:'Frozen Essence',c:0.8,q:[3,6]},{item:'Glacial Crystal',c:0.35,q:[1,3]},{item:'Frost Bone',c:1,q:[3,5]},{item:'Frozen Core',c:0.5,q:[2,4]},{item:'Halloween Candy',c:0.7,q:[4,6]},{item:'Grand Gathering Candy',c:0.02,q:[1,1]},{item:'Grand Processing Candy',c:0.02,q:[1,1]},{item:'Grand Combat Candy',c:0.02,q:[1,1]},{item:'Grand XP Candy',c:0.02,q:[1,1]}]},
-    {id:'h_guardian',name:'Haunted Guardian',level:165,hp:98500,atk:3400,str:2120,def:1215,xp:19500,gold:[58000,93000],icon:'ruin_guardian',tint:'green',drops:[{item:'Ruin Bone',c:1,q:[2,5]},{item:'Relic Shard',c:0.35,q:[1,2]},{item:'Aeonite Ore',c:0.2,q:[1,2]},{item:'Aeon Scale',c:0.5,q:[1,3]},{item:'Halloween Candy',c:0.8,q:[5,8]},{item:'Grand Gathering Candy',c:0.025,q:[1,1]},{item:'Grand Processing Candy',c:0.025,q:[1,1]},{item:'Grand Combat Candy',c:0.025,q:[1,1]},{item:'Grand XP Candy',c:0.025,q:[1,1]}]},
-    {id:'haunted_boss',name:'Haunted Relic Wraith',level:210,hp:300000,atk:7000,str:4300,def:2300,xp:62000,gold:[180000,290000],icon:'ruins_boss',tint:'boss',boss:true,drops:[{item:'Wraith Bone',c:1,q:[10,16]},{item:'Aeon Crystal',c:0.8,q:[5,10]},{item:'Relic Shard',c:1,q:[12,20]},{item:'Aeon Scale',c:0.6,q:[6,12]},{item:'Ruin Bone',c:0.7,q:[6,12]},{item:'Vital Essence',c:0.5,q:[4,8]},{item:'Aeonite Bar',c:0.05,q:[2,5]},{item:'Wraith Essence',c:0.016,q:[1,1]},{item:'Frozen Core',c:0.6,q:[6,12]},{item:'Halloween Candy',c:1,q:[20,30]},{item:'Grand Combat Candy',c:1,q:[1,1]},{item:'Grand Gathering Candy',c:0.35,q:[1,1]},{item:'Grand Processing Candy',c:0.35,q:[1,1]},{item:'Grand XP Candy',c:0.35,q:[1,1]}]}
+    {id:'h_chicken',name:'Haunted Chicken',level:5,hp:45,atk:6,str:7,def:3,xp:11,gold:[4,12],icon:'chicken',tint:'green',drops:[{item:'Feathers',c:1,q:[4,8]},{item:'Bones',c:1,q:[1,1]},{item:'Raw Chicken',c:1,q:[1,1]},{item:'Halloween Candy',c:0.1,q:[1,1]},{item:'Small Gathering Candy',c:0.00313,q:[1,1]},{item:'Small Processing Candy',c:0.00313,q:[1,1]},{item:'Small Combat Candy',c:0.00313,q:[1,1]},{item:'Small XP Candy',c:0.00313,q:[1,1]}]},
+    {id:'h_spider',name:'Haunted Spider',level:20,hp:130,atk:24,str:28,def:13,xp:18,gold:[24,50],icon:'spider',tint:'purple',drops:[{item:'Bowstring',c:0.65,q:[1,3]},{item:'Venom',c:0.4,q:[1,2]},{item:'Coal',c:0.25,q:[1,3]},{item:'Halloween Candy',c:0.15,q:[1,1]},{item:'Small Gathering Candy',c:0.00313,q:[1,1]},{item:'Small Processing Candy',c:0.00313,q:[1,1]},{item:'Small Combat Candy',c:0.00313,q:[1,1]},{item:'Small XP Candy',c:0.00313,q:[1,1]}]},
+    {id:'h_chieftain',name:'Haunted Chieftain',level:40,hp:430,atk:72,str:88,def:42,xp:26,gold:[85,160],icon:'boss_meadow',tint:'green',drops:[{item:'Big Bones',c:1,q:[3,5]},{item:'Iron Arrows',c:0.15,q:[10,25]},{item:'Halloween Candy',c:0.2,q:[1,2]},{item:'Small Gathering Candy',c:0.00375,q:[1,1]},{item:'Small Processing Candy',c:0.00375,q:[1,1]},{item:'Small Combat Candy',c:0.00375,q:[1,1]},{item:'Small XP Candy',c:0.00375,q:[1,1]}]},
+    {id:'h_zombie',name:'Haunted Zombie',level:60,hp:850,atk:125,str:155,def:78,xp:50,gold:[170,290],icon:'zombie',tint:'purple',drops:[{item:'Ancient Bone',c:1,q:[1,3]},{item:'Rotten Flesh',c:0.4,q:[1,2]},{item:'Halloween Candy',c:0.3,q:[1,2]},{item:'Large Gathering Candy',c:0.00313,q:[1,1]},{item:'Large Processing Candy',c:0.00313,q:[1,1]},{item:'Large Combat Candy',c:0.00313,q:[1,1]},{item:'Large XP Candy',c:0.00313,q:[1,1]}]},
+    {id:'h_demon',name:'Haunted Demon',level:80,hp:1950,atk:205,str:205,def:100,xp:95,gold:[330,600],icon:'demon',tint:'green',drops:[{item:'Demon Ash',c:0.4,q:[1,3]},{item:'Hellfire Bone',c:1,q:[1,2]},{item:'Halloween Candy',c:0.4,q:[2,3]},{item:'Large Gathering Candy',c:0.00313,q:[1,1]},{item:'Large Processing Candy',c:0.00313,q:[1,1]},{item:'Large Combat Candy',c:0.00313,q:[1,1]},{item:'Large XP Candy',c:0.00313,q:[1,1]}]},
+    {id:'h_vampire',name:'Haunted Vampire',level:100,hp:6800,atk:450,str:430,def:165,xp:400,gold:[1500,2500],icon:'vampire',tint:'purple',drops:[{item:'Vital Essence',c:0.45,q:[1,2]},{item:'Ancient Bone',c:1,q:[2,4]},{item:'Cobalt Ore',c:0.15,q:[1,2]},{item:'Halloween Candy',c:0.5,q:[2,4]},{item:'Large Gathering Candy',c:0.00375,q:[1,1]},{item:'Large Processing Candy',c:0.00375,q:[1,1]},{item:'Large Combat Candy',c:0.00375,q:[1,1]},{item:'Large XP Candy',c:0.00375,q:[1,1]}]},
+    {id:'h_tidewitch',name:'Haunted Tidewitch',level:120,hp:16500,atk:980,str:830,def:340,xp:2400,gold:[6500,10500],icon:'tidewitch',tint:'green',drops:[{item:'Abyssal Scale',c:0.8,q:[2,5]},{item:'Deep Shard',c:0.65,q:[2,4]},{item:'Halloween Candy',c:0.6,q:[3,5]},{item:'Grand Gathering Candy',c:0.0025,q:[1,1]},{item:'Grand Processing Candy',c:0.0025,q:[1,1]},{item:'Grand Combat Candy',c:0.0025,q:[1,1]},{item:'Grand XP Candy',c:0.0025,q:[1,1]}]},
+    {id:'h_lich',name:'Haunted Lich',level:140,hp:25600,atk:1460,str:915,def:580,xp:4900,gold:[14700,23700],icon:'ice_lich',tint:'purple',drops:[{item:'Frozen Essence',c:0.8,q:[3,6]},{item:'Glacial Crystal',c:0.35,q:[1,3]},{item:'Frost Bone',c:1,q:[3,5]},{item:'Frozen Core',c:0.5,q:[2,4]},{item:'Halloween Candy',c:0.7,q:[4,6]},{item:'Grand Gathering Candy',c:0.0025,q:[1,1]},{item:'Grand Processing Candy',c:0.0025,q:[1,1]},{item:'Grand Combat Candy',c:0.0025,q:[1,1]},{item:'Grand XP Candy',c:0.0025,q:[1,1]}]},
+    {id:'h_guardian',name:'Haunted Guardian',level:165,hp:98500,atk:3400,str:2120,def:1215,xp:19500,gold:[58000,93000],icon:'ruin_guardian',tint:'green',drops:[{item:'Ruin Bone',c:1,q:[2,5]},{item:'Relic Shard',c:0.35,q:[1,2]},{item:'Aeonite Ore',c:0.2,q:[1,2]},{item:'Aeon Scale',c:0.5,q:[1,3]},{item:'Halloween Candy',c:0.8,q:[5,8]},{item:'Grand Gathering Candy',c:0.00313,q:[1,1]},{item:'Grand Processing Candy',c:0.00313,q:[1,1]},{item:'Grand Combat Candy',c:0.00313,q:[1,1]},{item:'Grand XP Candy',c:0.00313,q:[1,1]}]},
+    {id:'haunted_boss',name:'Haunted Relic Wraith',level:210,hp:300000,atk:7000,str:4300,def:2300,xp:62000,gold:[180000,290000],icon:'ruins_boss',tint:'boss',boss:true,drops:[{item:'Wraith Bone',c:1,q:[10,16]},{item:'Aeon Crystal',c:0.8,q:[5,10]},{item:'Relic Shard',c:1,q:[12,20]},{item:'Aeon Scale',c:0.6,q:[6,12]},{item:'Ruin Bone',c:0.7,q:[6,12]},{item:'Vital Essence',c:0.5,q:[4,8]},{item:'Aeonite Bar',c:0.05,q:[2,5]},{item:'Wraith Essence',c:0.016,q:[1,1]},{item:'Frozen Core',c:0.6,q:[6,12]},{item:'Halloween Candy',c:1,q:[20,30]},{item:'Grand Combat Candy',c:0.125,q:[1,1]},{item:'Grand Gathering Candy',c:0.04375,q:[1,1]},{item:'Grand Processing Candy',c:0.04375,q:[1,1]},{item:'Grand XP Candy',c:0.04375,q:[1,1]}]}
+  ],
+  
+  
+  
+  
+  
+  
+  winter: [
+    {id:'x_chicken',name:'Jolly Chicken',level:10,hp:40,atk:8,str:10,def:0,hitPct:0.005,cutK:10,xp:0,gold:[0,0],icon:'xmas_chicken',tint:'xgreen',drops:[{item:'Snowflake',c:1,q:[4,6]},{item:'Christmas Gift',c:0.1,q:[1,1]},{item:'Sugar Cookies',c:0.6,q:[1,1]},{item:'Small Candy Cane',c:0.00313,q:[1,1]},{item:'Small Gingerbread',c:0.00313,q:[1,1]},{item:'Small Hot Cocoa',c:0.00313,q:[1,1]},{item:'Small Christmas Chocolate',c:0.00313,q:[1,1]},{item:'Small Coal',c:0.00313,q:[1,1]}]},
+    {id:'x_goblin',name:'Jolly Goblin',level:20,hp:130,atk:46,str:100,def:0,hitPct:0.05,cutK:88.5,xp:0,gold:[0,0],icon:'xmas_goblin',tint:'xred',drops:[{item:'Snowflake',c:1,q:[6,9]},{item:'Christmas Gift',c:0.15,q:[1,1]},{item:'Sugar Cookies',c:0.9,q:[1,1]},{item:'Small Candy Cane',c:0.00313,q:[1,1]},{item:'Small Gingerbread',c:0.00313,q:[1,1]},{item:'Small Hot Cocoa',c:0.00313,q:[1,1]},{item:'Small Christmas Chocolate',c:0.00313,q:[1,1]},{item:'Small Coal',c:0.00313,q:[1,1]}]},
+    {id:'x_skeleton',name:'Jolly Skeleton',level:30,hp:260,atk:72,str:130,def:0,hitPct:0.065,cutK:80.2,xp:0,gold:[0,0],icon:'xmas_skeleton',tint:'xgreen',drops:[{item:'Snowflake',c:1,q:[9,14]},{item:'Christmas Gift',c:0.2,q:[1,2]},{item:'Sugar Cookies',c:0.9,q:[1,2]},{item:'Small Candy Cane',c:0.00375,q:[1,1]},{item:'Small Gingerbread',c:0.00375,q:[1,1]},{item:'Small Hot Cocoa',c:0.00375,q:[1,1]},{item:'Small Christmas Chocolate',c:0.00375,q:[1,1]},{item:'Small Coal',c:0.00375,q:[1,1]}]},
+    {id:'x_troll',name:'Jolly Troll',level:40,hp:480,atk:97,str:160,def:0,hitPct:0.08,cutK:76.6,xp:0,gold:[0,0],icon:'xmas_troll',tint:'xred',drops:[{item:'Snowflake',c:1,q:[15,23]},{item:'Christmas Gift',c:0.3,q:[1,2]},{item:'Yule Log',c:0.9,q:[1,1]},{item:'Large Candy Cane',c:0.00313,q:[1,1]},{item:'Large Gingerbread',c:0.00313,q:[1,1]},{item:'Large Hot Cocoa',c:0.00313,q:[1,1]},{item:'Large Christmas Chocolate',c:0.00313,q:[1,1]},{item:'Large Coal',c:0.00313,q:[1,1]}]},
+    {id:'x_wolf',name:'Jolly Frost Wolf',level:50,hp:850,atk:127,str:190,def:0,hitPct:0.095,cutK:42.4,xp:0,gold:[0,0],icon:'xmas_frostwolf',tint:'xgreen',drops:[{item:'Snowflake',c:1,q:[25,38]},{item:'Christmas Gift',c:0.4,q:[2,3]},{item:'Yule Log',c:0.9,q:[1,1]},{item:'Large Candy Cane',c:0.00313,q:[1,1]},{item:'Large Gingerbread',c:0.00313,q:[1,1]},{item:'Large Hot Cocoa',c:0.00313,q:[1,1]},{item:'Large Christmas Chocolate',c:0.00313,q:[1,1]},{item:'Large Coal',c:0.00313,q:[1,1]}]},
+    {id:'x_elemental',name:'Jolly Ice Elemental',level:60,hp:1400,atk:306,str:220,def:0,hitPct:0.11,cutK:139.7,xp:0,gold:[0,0],icon:'xmas_iceelemental',tint:'xred',drops:[{item:'Snowflake',c:1,q:[40,60]},{item:'Christmas Gift',c:0.5,q:[2,4]},{item:'Yule Log',c:0.9,q:[1,1]},{item:'Large Candy Cane',c:0.00375,q:[1,1]},{item:'Large Gingerbread',c:0.00375,q:[1,1]},{item:'Large Hot Cocoa',c:0.00375,q:[1,1]},{item:'Large Christmas Chocolate',c:0.00375,q:[1,1]},{item:'Large Coal',c:0.00375,q:[1,1]}]},
+    {id:'x_golem',name:'Jolly Glacial Golem',level:70,hp:2300,atk:484,str:260,def:0,hitPct:0.13,cutK:149.7,xp:0,gold:[0,0],icon:'xmas_glacialgolem',tint:'xgreen',drops:[{item:'Snowflake',c:1,q:[64,96]},{item:'Christmas Gift',c:0.6,q:[3,5]},{item:'Roast Turkey',c:0.51,q:[1,1]},{item:'Grand Candy Cane',c:0.0025,q:[1,1]},{item:'Grand Gingerbread',c:0.0025,q:[1,1]},{item:'Grand Hot Cocoa',c:0.0025,q:[1,1]},{item:'Grand Christmas Chocolate',c:0.0025,q:[1,1]},{item:'Grand Coal',c:0.0025,q:[1,1]}]},
+    {id:'x_giant',name:'Jolly Frost Giant',level:80,hp:3600,atk:764,str:300,def:0,hitPct:0.15,cutK:195.6,xp:0,gold:[0,0],icon:'xmas_frostgiant',tint:'xred',drops:[{item:'Snowflake',c:1,q:[98,148]},{item:'Christmas Gift',c:0.7,q:[4,6]},{item:'Roast Turkey',c:0.51,q:[1,1]},{item:'Grand Candy Cane',c:0.0025,q:[1,1]},{item:'Grand Gingerbread',c:0.0025,q:[1,1]},{item:'Grand Hot Cocoa',c:0.0025,q:[1,1]},{item:'Grand Christmas Chocolate',c:0.0025,q:[1,1]},{item:'Grand Coal',c:0.0025,q:[1,1]}]},
+    {id:'x_yeti',name:'Jolly Frozen Yeti',level:90,hp:5500,atk:1655,str:350,def:0,hitPct:0.175,cutK:555.9,xp:0,gold:[0,0],icon:'xmas_frozenyeti',tint:'xgreen',drops:[{item:'Snowflake',c:1,q:[149,223]},{item:'Christmas Gift',c:0.8,q:[5,8]},{item:'Roast Turkey',c:0.51,q:[1,1]},{item:'Grand Candy Cane',c:0.00313,q:[1,1]},{item:'Grand Gingerbread',c:0.00313,q:[1,1]},{item:'Grand Hot Cocoa',c:0.00313,q:[1,1]},{item:'Grand Christmas Chocolate',c:0.00313,q:[1,1]},{item:'Grand Coal',c:0.00313,q:[1,1]}]},
+    {id:'winter_boss',name:'Jolly Overlord',level:100,hp:12000,atk:2547,str:400,def:0,hitPct:0.2,cutK:455.2,xp:0,gold:[0,0],icon:'xmas_frozenoverlord',tint:'xboss',boss:true,drops:[{item:'Snowflake',c:1,q:[322,484]},{item:'Christmas Gift',c:1,q:[20,30]},{item:'Roast Turkey',c:0.51,q:[1,1]},{item:'Grand Hot Cocoa',c:0.125,q:[1,1]},{item:'Grand Candy Cane',c:0.04375,q:[1,1]},{item:'Grand Gingerbread',c:0.04375,q:[1,1]},{item:'Grand Christmas Chocolate',c:0.04375,q:[1,1]},{item:'Grand Coal',c:0.04375,q:[1,1]}]}
   ]
 };
 const ZONES = {
@@ -526,7 +563,9 @@ const ZONES = {
   ruins:{id:'ruins',name:'The Drowned Ruins',level:145,cost:15000000,bossId:'ruins_boss',requires:'abyssal'},
   
   
-  haunted:{id:'haunted',name:'Haunted Hollow',level:1,cost:0,event:'halloween'}
+  haunted:{id:'haunted',name:'Haunted Hollow',level:1,cost:0,event:'halloween'},
+  
+  winter:{id:'winter',name:'Winter Wonderland',level:1,cost:0,event:'christmas'}
 };
 const POTIONS = {
   'Minor Attack Potion': {stat:'atk_pct',value:0.005,flat:10,attacks:250,level:1,desc:'+0.5% ATK (min +10) for 250 attacks'},
@@ -610,6 +649,17 @@ const POTIONS = {
   'Aeon Gathering Potion': {stat:'gathering_speed',value:0.50,attacks:500,level:121,desc:'+50% Gathering Speed for 500 actions'},
   'Aeon Gathering XP Potion': {stat:'gathering_xp_boost',value:0.50,attacks:500,level:121,desc:'+50% Gathering XP for 500 actions'},
   'Aeon Combat XP Potion': {stat:'combat_xp_boost',value:0.50,attacks:500,level:122,desc:'+50% Combat XP for 500 attacks'},
+  
+  'Divinity XP Potion': {stat:'divinity_xp',value:0.10,attacks:250,level:40,desc:'+10% Divinity XP for 250 actions'},
+  'Greater Divinity XP Potion': {stat:'divinity_xp',value:0.20,attacks:250,level:75,desc:'+20% Divinity XP for 250 actions'},
+  'Supreme Divinity XP Potion': {stat:'divinity_xp',value:0.25,attacks:250,level:105,desc:'+25% Divinity XP for 250 actions'},
+  'Aeon Divinity XP Potion': {stat:'divinity_xp',value:0.30,attacks:250,level:124,desc:'+30% Divinity XP for 250 actions'},
+  "Hunter's Potion": {stat:'hunt_damage',value:0.10,attacks:250,level:50,desc:'+10% Hunt Damage for 250 attacks'},
+  "Greater Hunter's Potion": {stat:'hunt_damage',value:0.20,attacks:250,level:95,desc:'+20% Hunt Damage for 250 attacks'},
+  "Supreme Hunter's Potion": {stat:'hunt_damage',value:0.25,attacks:250,level:112,desc:'+25% Hunt Damage for 250 attacks'},
+  "Aeon Hunter's Potion": {stat:'hunt_damage',value:0.30,attacks:250,level:130,desc:'+30% Hunt Damage for 250 attacks'},
+  
+  'Drop Rate Potion': {stat:'drop_rate',value:0.05,attacks:250,level:1,desc:'+5% Drop Rate for 250 attacks'},
   'Aeon Fortune Potion': {stat:'gold_boost',value:0.90,attacks:500,level:124,desc:'+90% Gold Drops for 500 attacks'},
   
   'Easter Attack Potion': {stat:'atk_pct',value:0.02,flat:85,attacks:250,level:1,desc:'+2% ATK (min +85) for 250 attacks'},
@@ -645,8 +695,8 @@ const POTIONS = {
   'Haunted Fortune Potion': {stat:'gold_boost',value:0.20,attacks:250,level:1,desc:'+20% Gold Drops for 250 attacks'}
 };
 const POTION_MINUTES = {Minor:4, Greater:6, Supreme:7, Frost:7, Easter:7, Abyssal:8, Aeon:10};
-const POTION_KIND = {gathering_speed:'gathering', gathering_xp_boost:'gathering', production_speed:'production'};
-const FOOD_HEALS = {'Cooked Minnow':5,'Cooked Chicken':8,'Cooked Perch':8,'Cooked Salmon':11,'Cooked Carp':14,'Cooked Pike':22,'Cooked Eel':30,'Cooked Barracuda':40,'Cooked Sea Snake':55,'Cooked Anglerfish':70,'Cooked Octopus':90,'Chocolate Chunks':40,'Heart Slime Jelly':20,'Cooked Scorpion Meat':18,'Cooked Young Dragon Meat':24,'Cooked Small Dragon Meat':36,'Cooked Dragon Meat':48,'Cooked Frost Dragon Meat':115,'Cooked Frozen Tuna':125,'Cooked Deepfin':145,'Cooked Razorjaw':160,'Cooked Abyssal Angler':180,'Cooked Relicfin':250,'Cooked Gravemaw':280,'Easter Chocolate Egg':100,'Fries':30,'Hotdog':60,'Hamburger':100,'Maple Syrup':45,'Nanaimo Bar':80,'Poutine':140,'Candy Apple':40,'Pumpkin Pie':90,'Ghost Cake':140};
+const POTION_KIND = {gathering_speed:'gathering', gathering_xp_boost:'gathering', production_speed:'production', divinity_xp:'divinity'};
+const FOOD_HEALS = {'Cooked Minnow':5,'Cooked Chicken':8,'Cooked Perch':8,'Cooked Salmon':11,'Cooked Carp':14,'Cooked Pike':22,'Cooked Eel':30,'Cooked Barracuda':40,'Cooked Sea Snake':55,'Cooked Anglerfish':70,'Cooked Octopus':90,'Chocolate Chunks':40,'Heart Slime Jelly':20,'Cooked Scorpion Meat':18,'Cooked Young Dragon Meat':24,'Cooked Small Dragon Meat':36,'Cooked Dragon Meat':48,'Cooked Frost Dragon Meat':115,'Cooked Frozen Tuna':125,'Cooked Deepfin':145,'Cooked Razorjaw':160,'Cooked Abyssal Angler':180,'Cooked Relicfin':250,'Cooked Gravemaw':280,'Easter Chocolate Egg':100,'Fries':30,'Hotdog':60,'Hamburger':100,'Maple Syrup':45,'Nanaimo Bar':80,'Poutine':140,'Candy Apple':40,'Pumpkin Pie':90,'Ghost Cake':140,'Sugar Cookies':40,'Yule Log':80,'Roast Turkey':140};
 const BONE_TYPES = [
   { id: 'bones', name: 'Bones', xp: 5, time: 2500 },
   { id: 'big_bones', name: 'Big Bones', xp: 18, time: 3000 },
@@ -666,18 +716,18 @@ const BONE_TYPES = [
   { id: 'wraith_bone', name: 'Wraith Bone', xp: 720, time: 6500 },
 ];
 const EVENT_PETS = [
-  {name:'Chocolate Bear', icon:'chocolate_bear', desc:'+100 STR, RNG, MAG',
-   bonus:{str:100,rng:100,mag:100}, eventOnly:true},
-  {name:'Chocolate Turtle', icon:'chocolate_turtle', desc:'+200 DEF',
-   bonus:{def:200}, eventOnly:true},
+  {name:'Chocolate Bear', icon:'chocolate_bear', desc:'+5% STR, RNG, MAG (min +100)',
+   bonus:{str_pct:0.05,rng_pct:0.05,mag_pct:0.05,min:{str:100,rng:100,mag:100}}, eventOnly:true},
+  {name:'Chocolate Turtle', icon:'chocolate_turtle', desc:'+15% DEF (min +300)',
+   bonus:{def_pct:0.15,min:{def:300}}, eventOnly:true},
   {name:'Chocolate Rabbit', icon:'chocolate_rabbit', desc:'+10% Drop Rate',
    bonus:{luck:0.10}, eventOnly:true},
   {name:'Chocolate Horse', icon:'chocolate_horse', desc:'+10% All XP',
    bonus:{xp_boost:0.10}, eventOnly:true},
-  {name:'Bear', icon:'bear', desc:'+100 STR, RNG, MAG',
-   bonus:{str:100,rng:100,mag:100}, cost:{gold:100000000}},
-  {name:'Turtle', icon:'turtle', desc:'+200 DEF',
-   bonus:{def:200}, cost:{gold:100000000}},
+  {name:'Bear', icon:'bear', desc:'+5% STR, RNG, MAG (min +100)',
+   bonus:{str_pct:0.05,rng_pct:0.05,mag_pct:0.05,min:{str:100,rng:100,mag:100}}, cost:{gold:100000000}},
+  {name:'Turtle', icon:'turtle', desc:'+15% DEF (min +300)',
+   bonus:{def_pct:0.15,min:{def:300}}, cost:{gold:100000000}},
   {name:'Easter Bunny', icon:'easter_bunny', desc:'+10% Gathering Speed',
    bonus:{tool_speed:0.10}, eventOnly:true},
   {name:'Easter Chick', icon:'easter_chick', desc:'+25 HP per combat tick',
@@ -692,12 +742,23 @@ const EVENT_PETS = [
    bonus:{def_pct:0.10, hp_per_tick:10, lifesteal:0.01, gold_boost:-0.20}, eventOnly:true},
   {name:'Black Cat', icon:'black_cat', desc:'+10% Gathering Speed, +10% Production Speed',
    bonus:{tool_speed:0.10, production_speed:0.10}, eventOnly:true},
-  {name:'Pumpkin Slime', icon:'pumpkin_slime', desc:'+120 STR, RNG, MAG, +15 HP per tick',
-   bonus:{str:120, rng:120, mag:120, hp_per_tick:15}, eventOnly:true},
-  {name:'White Bear', icon:'bearpremium', desc:'+100 STR, RNG, MAG',
-   bonus:{str:100,rng:100,mag:100}, cost:{gold:0}, iapOnly:true},
-  {name:'Orange Turtle', icon:'turtlepremium', desc:'+200 DEF',
-   bonus:{def:200}, cost:{gold:0}, iapOnly:true},
+  {name:'Pumpkin Slime', icon:'pumpkin_slime', desc:'+6% STR, RNG, MAG (min +120), +15 HP per tick',
+   bonus:{str_pct:0.06, rng_pct:0.06, mag_pct:0.06, min:{str:120, rng:120, mag:120}, hp_per_tick:15}, eventOnly:true},
+  
+  {name:'Penguin', icon:'penguin', desc:'+10% All XP, +10% Drop Rate',
+   bonus:{xp_boost:0.10, luck:0.10}, eventOnly:true},
+  
+  {name:'Snowman', icon:'snowman', desc:'+12% DEF (min +240), +15 HP per tick, +10% Warmth',
+   bonus:{def_pct:0.12, min:{def:240}, hp_per_tick:15, xmas_warmth:0.10}, eventOnly:true},
+  
+  
+  
+  {name:'Elf', icon:'elf', desc:'+20% Snowflakes, food heals 25% more, +10% Cheer',
+   bonus:{snowflakes:0.20, food_heal:0.25, xmas_cheer:0.10}, eventOnly:true},
+  {name:'White Bear', icon:'bearpremium', desc:'+5% STR, RNG, MAG (min +100)',
+   bonus:{str_pct:0.05,rng_pct:0.05,mag_pct:0.05,min:{str:100,rng:100,mag:100}}, cost:{gold:0}, iapOnly:true},
+  {name:'Orange Turtle', icon:'turtlepremium', desc:'+15% DEF (min +300)',
+   bonus:{def_pct:0.15,min:{def:300}}, cost:{gold:0}, iapOnly:true},
   {name:'Rabbit', icon:'rabbit', desc:'+10% Drop Rate',
    bonus:{luck:0.10}, cost:{gold:100000000}},
   {name:'Horse', icon:'horse', desc:'+10% All XP',
@@ -714,6 +775,10 @@ const EVENT_PETS = [
    bonus:{walk_speed:0.25}, cost:{gold:100000000}},
   {name:'Moose', icon:'goldmoose', desc:'+10% DEF, +10 HP per tick, +1% LS, -20% Gold',
    bonus:{def_pct:0.10, hp_per_tick:10, lifesteal:0.01, gold_boost:-0.20}, cost:{gold:100000000}},
+  {name:'Snow Cat', icon:'snow_cat', desc:'+10% Gathering Speed, +10% Production Speed',
+   bonus:{tool_speed:0.10, production_speed:0.10}, cost:{gold:200000000}},
+  {name:'Frost Slime', icon:'frost_slime', desc:'+6% STR, RNG, MAG (min +120), +15 HP per tick',
+   bonus:{str_pct:0.06, rng_pct:0.06, mag_pct:0.06, min:{str:120, rng:120, mag:120}, hp_per_tick:15}, cost:{gold:200000000}},
   {name:'Black & White Horse', icon:'black_white_horse', desc:'+10% All XP',
    bonus:{xp_boost:0.10}, cost:{gold:0}, iapOnly:true},
   {name:'Orange Rabbit', icon:'orange_rabbit', desc:'+10% Drop Rate',
@@ -729,7 +794,18 @@ const EVENT_PETS = [
   {name:'Red Eagle', icon:'redeagle', desc:'-25% Walk Time in all zones',
    bonus:{walk_speed:0.25}, cost:{gold:0}, iapOnly:true},
   {name:'Purple Moose', icon:'purplemoose', desc:'+10% DEF, +10 HP per tick, +1% LS, -20% Gold',
-   bonus:{def_pct:0.10, hp_per_tick:10, lifesteal:0.01, gold_boost:-0.20}, cost:{gold:0}, iapOnly:true}
+   bonus:{def_pct:0.10, hp_per_tick:10, lifesteal:0.01, gold_boost:-0.20}, cost:{gold:0}, iapOnly:true},
+  {name:'Ember Cat', icon:'ember_cat', desc:'+10% Gathering Speed, +10% Production Speed',
+   bonus:{tool_speed:0.10, production_speed:0.10}, cost:{gold:0}, iapOnly:true},
+  {name:'Royal Slime', icon:'royal_slime', desc:'+6% STR, RNG, MAG (min +120), +15 HP per tick',
+   bonus:{str_pct:0.06, rng_pct:0.06, mag_pct:0.06, min:{str:120, rng:120, mag:120}, hp_per_tick:15}, cost:{gold:0}, iapOnly:true},
+  
+  
+  
+  {name:'Golden Polar Bear', icon:'golden_polar_bear', desc:'+8% minimum hit, +15% boss damage',
+   bonus:{min_hit:0.08, boss_dmg:0.15}, cost:{gold:200000000}, after:{ev:'christmas', y:2026}},
+  {name:'Aurora Polar Bear', icon:'aurora_polar_bear', desc:'+8% minimum hit, +15% boss damage',
+   bonus:{min_hit:0.08, boss_dmg:0.15}, cost:{gold:0}, iapOnly:true, after:{ev:'christmas', y:2026}}
 ];
 const BOSS_PETS = [
   {name:'Goblin Chieftain Pet', id:'goblin_chieftain_pet', icon:'goblin_chieftain_pet',
@@ -761,6 +837,18 @@ const BOSS_PETS = [
   {name:'Pokoli', id:'haunted_ghost', icon:'ghost_pet',
    desc:'+25% passive Halloween Candy, +2% LS, +15 HP/tick', lore:'It used to do something with trains... probably.', bonus:{halloween_candy:0.25,lifesteal:0.02,hp_per_tick:15}, bossId:'haunted_boss', dropChance:0.01},
   
+  
+  {name:'Polar Bear', id:'winter_polar_bear', icon:'polar_bear',
+   desc:'+8% minimum hit, +15% boss damage', lore:'It has never once felt the cold.', bonus:{min_hit:0.08, boss_dmg:0.15}, bossId:'winter_boss', dropChance:1/5000,
+   
+   recolor:{name:'Ice Polar Bear', icon:'ice_polar_bear', desc:'Carved from winter ice', chance:1/20000, color:'var(--tx-60a5fa,#60a5fa)'}},
+  
+  
+  
+  {name:'Reindeer', id:'winter_reindeer', icon:'reindeer',
+   desc:'+25% passive Christmas Gifts, -20% Walk Time, +15 HP/tick', lore:'It knows the way to every rooftop.', bonus:{christmas_gifts:0.25,walk_speed:0.20,hp_per_tick:15}, bossId:'winter_boss', dropChance:0,
+   recolor:{name:'Ice Reindeer', icon:'ice_reindeer', desc:'Its hooves ring like glass', chance:1/20000, color:'var(--tx-60a5fa,#60a5fa)'}},
+  
   {name:'Vampire Lord Pet', id:'vampire_lord_pet', icon:'vampire_lord_pet',
    desc:'+25% ATK & STR, +5% LS', lore:'A sliver of Ashlyn\'s power.', bonus:{atk_pct:0.25,str_pct:0.25,lifesteal:0.05}, bossId:'world_boss_ashlyn', dropChance:0},
   
@@ -782,8 +870,11 @@ const SKILL_PETS = [
   {name:'Sushi',    icon:'cookingpet',     skill:'cooking',     desc:'12% chance to Cook an extra portion for free', bonus:{cook_extra:0.12}},
   {name:'Newt',     icon:'alchemypet',     skill:'alchemy',     desc:'12% chance to Brew an extra potion for free', bonus:{alch_extra:0.12}},
   {name:'Sage',     icon:'arcaneartspet',  skill:'arcane_arts', desc:'12% chance to Imbue an extra item for free', bonus:{arcane_extra:0.12}},
-  {name:'Halo',     icon:'divinitypet',    skill:'divinity',    desc:'+30% Blessing Power', bonus:{blessing_power:0.30}},
-  {name:'Robin',    icon:'thievingpet',    skill:'thieving',    desc:'+15% Thieving Success, +10% double loot', bonus:{thieving_success:0.15, thieving_double:0.10}}
+  
+  {name:'Halo',     icon:'divinitypet',    skill:'divinity',    desc:'+30% Blessing Power', bonus:{blessing_power:0.30},
+   recolor:{name:'Blessed Halo', icon:'divinitypet_gold', desc:"Touched by the shrine's light"}},
+  {name:'Robin',    icon:'thievingpet',    skill:'thieving',    desc:'+15% Thieving Success, +10% double loot', bonus:{thieving_success:0.15, thieving_double:0.10}},
+  {name:'Scout',    icon:'scout',          skill:'hunter',      desc:'25% chance to double Mutation Shards', bonus:{hunt_shard_double:0.25}}
 ];
 const MONSTER_PETS = [
   {name:'Tracker', id:'tracker', icon:'bonedog', desc:'25% chance to double Bone drops', lore:'A loyal hound that digs an extra set of bones out of every hunt.', bonus:{bone_double:0.25}, monsterId:'wolf', dropChance:0.00001},
@@ -823,7 +914,7 @@ const PRAYERS = [
   { id: 'forge_rhythm', name: 'Forge Rhythm', level: 91, effect: { craft_speed: 0.12 }, desc: '+12% Production Speed' },
   { id: 'divination', name: 'Divination', level: 92, effect: { xp_boost: 0.15, luck: 0.12 }, desc: '+15% All XP, +12% Drop Rates' },
   
-  { id: 'berserk_fury', name: 'Berserk Fury', level: 93, effect: { str: 0.35, atk: 0.35, dmg_increase: 0.05 }, desc: '+35% ATK/STR, <span style="color:#f87171">-5%</span> DR' },
+  { id: 'berserk_fury', name: 'Berserk Fury', level: 93, effect: { str: 0.35, atk: 0.35, dmg_increase: 0.05 }, desc: '+35% ATK/STR, <span style="color:var(--tx-f87171,#f87171)">-5%</span> DR' },
   { id: 'arcane_mastery', name: 'Arcane Mastery', level: 94, effect: { mag: 0.30 }, desc: '+30% MAG' },
   { id: 'unyielding_spirit', name: 'Unyielding Spirit', level: 95, effect: { def: 0.25, dmg_reduction: 0.20 }, desc: '+25% DEF, +20% DR' },
   { id: 'ultimate_fortune', name: 'Ultimate Fortune', level: 96, effect: { luck: 0.25 }, desc: '+25% Drop Rates' },
@@ -867,7 +958,7 @@ const PRAYERS = [
   { id: 'primordial_dominion', name: 'Primordial Dominion', level: 130, effect: { atk: 0.55, str: 0.55, rng: 0.55, mag: 0.55, def: 0.45, boss_dmg: 0.60 }, desc: '+55% ATK/STR/RNG/MAG, +45% DEF, +60% Boss DMG' },
 ];
 const TOME_UNLOCKED_PRAYERS = [
-  {id:'abyssal_pact', name:'Abyssal Pact', level:1, desc:'+30% ATK/STR/RNG/MAG, +5% LS, <span style="color:#f87171">-25%</span> DR', effect:{atk:0.30, str:0.30, rng:0.30, mag:0.30, lifesteal:0.05, dmg_increase:0.25}},
+  {id:'abyssal_pact', name:'Abyssal Pact', level:1, desc:'+30% ATK/STR/RNG/MAG, +5% LS, <span style="color:var(--tx-f87171,#f87171)">-25%</span> DR', effect:{atk:0.30, str:0.30, rng:0.30, mag:0.30, lifesteal:0.05, dmg_increase:0.25}},
   {id:'knights_vow', name:"Knight's Vow", level:1, desc:'+35% DEF, +35% DR', effect:{def:0.35, dmg_reduction:0.35}},
   {id:'wraith_pact', name:'Wraith Pact', level:1, desc:'+8% LS, +30 HP/tick', effect:{lifesteal:0.08, hp_regen:30}}
 ];
@@ -958,6 +1049,7 @@ const FORGE_MATERIAL_TIER = {
   'Abyssweave Ring':8,'Abyssweave Amulet':8,'Abyssweave Cape':8,
   
   'Relic Crown':9,'Aeon Arrows':9,
+  "Hunter's":9,"Alpha Hunter's":9,   
   'Tidegrave':9,'Wraithpiercer':9,'Relicbrand Staff':9,
   
   
@@ -971,10 +1063,12 @@ const FORGE_MATERIAL_TIER = {
 };
 const ASSET_PATHS = {
   icons: 'Assets/Icons/',
+  hunter: 'Assets/Items/Hunter/',   
   armor: 'Assets/Items/Armor/',
   weapons: 'Assets/Items/Weapons/',
   tools: 'Assets/Items/Tools/',
   misc: 'Assets/Items/Misc/',
+  xmas: 'Assets/Items/Christmas/',   
   monsters: 'Assets/Monsters/',
   pets: 'Assets/Pets/',
   ranks: 'Assets/Ranks/',
@@ -1097,6 +1191,23 @@ const PNG_ICONS = {
   crafting: {path: 'icons', file: 'crafting_skill.png'},
   arcane_arts: {path: 'icons', file: 'arcane_arts_skill.png'},
   thieving: {path: 'icons', file: 'thieving_skill.png'},
+  hunter: {path: 'hunter', file: 'hunter_skill.png'},
+  
+  hunters_gloves: {path: 'hunter', file: 'hunter_gloves.png'},
+  hunters_boots: {path: 'hunter', file: 'hunter_boots.png'},
+  hunters_cloak: {path: 'hunter', file: 'hunter_cloak.png'},
+  hunters_hood: {path: 'hunter', file: 'hunter_hood.png'},
+  hunters_charm: {path: 'hunter', file: 'hunter_charm.png'},
+  hunters_ring: {path: 'hunter', file: 'hunter_ring.png'},
+  alpha_hunters_cloak: {path: 'hunter', file: 'alpha_hunter_cloak.png'},
+  alpha_hunters_charm: {path: 'hunter', file: 'alpha_hunter_charm.png'},
+  alpha_heart: {path: 'hunter', file: 'alpha_heart.png'},
+  fx_hunter_mark: {path: 'hunter', file: 'hunter_attack.png'},
+  hunters_mark: {path: 'hunter', file: 'hunter_attack.png'},   
+  scout: {path: 'hunter', file: 'scout.png'},
+  hunter_points: {path: 'icons', file: 'huntertoken.png'},
+  guild_material_crate: {path: 'icons', file: 'guild_material_crate.png'},
+  guild_talent_reset: {path: 'icons', file: 'guild_talent_reset.png'}, guild_map: {path: 'icons', file: 'map.png'},
   
   sword: {path: 'icons', file: 'attack_skill.png'},
   str: {path: 'icons', file: 'strength_skill.png'},
@@ -1197,6 +1308,7 @@ const PNG_ICONS = {
   
   tome_of_abyssal_knowledge: {path: 'misc', file: 'tome_abyssal.png'},
   gathering_pass: {path: 'misc', file: 'scroll.png'},
+  guild_charter: {path: 'misc', file: 'guild_charter.png'},   
   tome_knightstome: {path: 'misc', file: 'tome_knightstome.png'},
 
   
@@ -1698,15 +1810,58 @@ const PNG_ICONS = {
   fx_candy: {path: 'misc', file: 'candyburst.png'},
   fx_ghost: {path: 'misc', file: 'ghostwisps.png'},
   fx_cauldron: {path: 'misc', file: 'cauldronsplash.png'},
+  fx_gold_candy: {path: 'misc', file: 'goldcandy.png'},
+  fx_frost_candy: {path: 'misc', file: 'frostcandy.png'},
+  fx_gold_ghost: {path: 'misc', file: 'goldspirits.png'},
+  fx_emerald_ghost: {path: 'misc', file: 'emeraldspirits.png'},
+  fx_gold_cauldron: {path: 'misc', file: 'goldbrew.png'},
+  fx_void_cauldron: {path: 'misc', file: 'voidbrew.png'},
   pumpkin_pie: {path: 'misc', file: 'pumpkinpie.png'},
   ghost_cake: {path: 'misc', file: 'ghostcake.png'},
   black_cat: {path: 'pets', file: 'black_cat.png'},
   pumpkin_slime: {path: 'pets', file: 'pumpkin_slime.png'},
+  snow_cat: {path: 'pets', file: 'snow_cat.png'},
+  ember_cat: {path: 'pets', file: 'ember_cat.png'},
+  frost_slime: {path: 'pets', file: 'frost_slime.png'},
+  royal_slime: {path: 'pets', file: 'royal_slime.png'},
+  golden_polar_bear: {path: 'pets', file: 'golden_polar_bear.png'},
+  aurora_polar_bear: {path: 'pets', file: 'aurora_polar_bear.png'},
   ghost_pet: {path: 'pets', file: 'ghost.png'},
   candy_gather: {path: 'misc', file: 'candy_gathering.png'},
   candy_process: {path: 'misc', file: 'candy_processing.png'},
   candy_dmg: {path: 'misc', file: 'candy_combat.png'},
   candy_xp: {path: 'misc', file: 'candy_xp.png'},
+  
+  christmas_gift: {path: 'misc', file: 'christmasgifts.png'},
+  candy_cane: {path: 'misc', file: 'candycane.png'},
+  gingerbread: {path: 'misc', file: 'gingerbread.png'},
+  hot_cocoa: {path: 'misc', file: 'hotcocoa.png'},
+  xmas_chocolate: {path: 'misc', file: 'christmaschocolate.png'},
+  sugar_cookies: {path: 'misc', file: 'sugarcookies.png'},
+  yule_log: {path: 'misc', file: 'yulelog.png'},
+  roast_turkey: {path: 'misc', file: 'roastturkey.png'},
+  fx_snowburst: {path: 'misc', file: 'snowburst.png'},
+  fx_ornaments: {path: 'misc', file: 'ornaments.png'},
+  fx_giftpop: {path: 'misc', file: 'giftpop.png'},
+  snowflake: {path: 'misc', file: 'snowflakes.png'},
+  snow_globe: {path: 'misc', file: 'snowglobe.png'},
+  xmas_coal: {path: 'misc', file: 'christmascoal.png'},   
+  fx_coal: {path: 'misc', file: 'coalburst.png'},
+  
+  xmas1_weapon: {path: 'xmas', file: 'xmas1_weapon.png'}, xmas1_bow: {path: 'xmas', file: 'xmas1_bow.png'}, xmas1_staff: {path: 'xmas', file: 'xmas1_staff.png'}, xmas1_hat: {path: 'xmas', file: 'xmas1_hat.png'}, xmas1_coat: {path: 'xmas', file: 'xmas1_coat.png'}, xmas1_mittens: {path: 'xmas', file: 'xmas1_mittens.png'}, xmas1_boots: {path: 'xmas', file: 'xmas1_boots.png'},
+  xmas2_weapon: {path: 'xmas', file: 'xmas2_weapon.png'}, xmas2_bow: {path: 'xmas', file: 'xmas2_bow.png'}, xmas2_staff: {path: 'xmas', file: 'xmas2_staff.png'}, xmas2_hat: {path: 'xmas', file: 'xmas2_hat.png'}, xmas2_coat: {path: 'xmas', file: 'xmas2_coat.png'}, xmas2_mittens: {path: 'xmas', file: 'xmas2_mittens.png'}, xmas2_boots: {path: 'xmas', file: 'xmas2_boots.png'},
+  xmas3_weapon: {path: 'xmas', file: 'xmas3_weapon.png'}, xmas3_bow: {path: 'xmas', file: 'xmas3_bow.png'}, xmas3_staff: {path: 'xmas', file: 'xmas3_staff.png'}, xmas3_hat: {path: 'xmas', file: 'xmas3_hat.png'}, xmas3_coat: {path: 'xmas', file: 'xmas3_coat.png'}, xmas3_mittens: {path: 'xmas', file: 'xmas3_mittens.png'}, xmas3_boots: {path: 'xmas', file: 'xmas3_boots.png'},
+  
+  xmas_chicken: {path: 'monsters', file: 'winter/chicken.png'},
+  xmas_goblin: {path: 'monsters', file: 'winter/goblin.png'},
+  xmas_skeleton: {path: 'monsters', file: 'winter/skeleton.png'},
+  xmas_troll: {path: 'monsters', file: 'winter/troll.png'},
+  xmas_frostwolf: {path: 'monsters', file: 'winter/frostwolf.png'},
+  xmas_iceelemental: {path: 'monsters', file: 'winter/iceelemental.png'},
+  xmas_glacialgolem: {path: 'monsters', file: 'winter/glacialgolem.png'},
+  xmas_frostgiant: {path: 'monsters', file: 'winter/frostgiant.png'},
+  xmas_frozenyeti: {path: 'monsters', file: 'winter/frozenyeti.png'},
+  xmas_frozenoverlord: {path: 'monsters', file: 'winter/frozenoverlord.png'},
   
   miningpet:      {path: 'pets', file: 'miningpet.png'},
   woodcuttingpet: {path: 'pets', file: 'woodcuttingpet.png'},
@@ -1717,10 +1872,15 @@ const PNG_ICONS = {
   alchemypet:     {path: 'pets', file: 'alchemypet.png'},
   arcaneartspet:  {path: 'pets', file: 'arcaneartspet.png'},
   divinitypet:    {path: 'pets', file: 'divinitypet.png'},
+  divinitypet_gold: {path: 'pets', file: 'divinitypet_gold.png'},   
   thievingpet:    {path: 'pets', file: 'thievingpet.png'},
   
   bonedog:        {path: 'pets', file: 'bonedog.png'},
   nibbles:        {path: 'pets', file: 'nibbles.png'},
+  
+  penguin: {path: 'pets', file: 'penguin.png'}, snowman: {path: 'pets', file: 'snowman.png'}, elf: {path: 'pets', file: 'elf.png'},
+  polar_bear: {path: 'pets', file: 'polarbear.png'}, reindeer: {path: 'pets', file: 'reindeer.png'},
+  ice_polar_bear: {path: 'pets', file: 'icepolarbear.png'}, ice_reindeer: {path: 'pets', file: 'icereindeer.png'},   
 };
 const SVG = {
   
@@ -2180,6 +2340,13 @@ const SVG = {
   candy_apple: `<svg viewBox="0 0 16 16"><rect x="7.4" y="9" width="1.2" height="6" fill="#d6b27a"/><circle cx="8" cy="6.5" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7"/><ellipse cx="6.3" cy="4.8" rx="1.2" ry="0.7" fill="#fca5a5" opacity="0.8"/></svg>`,
   pumpkin_pie: `<svg viewBox="0 0 16 16"><path d="M2,12 L8,3 L14,12 Z" fill="#f59e0b" stroke="#78350f" stroke-width="0.7"/><path d="M2,12 L14,12 L14,14 L2,14 Z" fill="#d6b27a" stroke="#78350f" stroke-width="0.6"/><circle cx="8" cy="7" r="1.3" fill="#fef3c7"/></svg>`,
   ghost_cake: `<svg viewBox="0 0 16 16"><path d="M3.5,9 L12.5,9 L11.5,15 L4.5,15 Z" fill="#a855f7" stroke="#3b0764" stroke-width="0.7"/><path d="M8,1.5 C5,1.5 3.5,4 3.5,6.5 L3.5,9 L12.5,9 L12.5,6.5 C12.5,4 11,1.5 8,1.5 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6"/><circle cx="6.5" cy="5.5" r="0.8" fill="#1e1030"/><circle cx="9.5" cy="5.5" r="0.8" fill="#1e1030"/></svg>`,
+  
+  fx_coal: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M2,8h4v1h1v3h-1v1h-4v-1h-1v-3h1z" fill="#1f2937"/><path d="M9,3h4v1h1v3h-1v1h-4v-1h-1v-3h1z" fill="#374151"/><path d="M9,11h3v1h1v2h-1v1h-3v-1h-1v-2h1z" fill="#111827"/><path d="M3,9h1v1h-1zM10,4h1v1h-1z" fill="#9ca3af"/><path d="M7,5h1v1h-1zM13,10h1v1h-1z" fill="#f97316"/></svg>`,
+  polar_bear: `<svg viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="11" ry="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8"/><circle cx="9" cy="10" r="2.6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8"/><circle cx="23" cy="10" r="2.6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8"/><ellipse cx="16" cy="14" rx="7.5" ry="6.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.8"/><circle cx="13" cy="13" r="0.9" fill="#111"/><circle cx="19" cy="13" r="0.9" fill="#111"/><ellipse cx="16" cy="16.4" rx="1.6" ry="1.1" fill="#111"/><rect x="8" y="26" width="4" height="3" rx="1" fill="#e2e8f0"/><rect x="20" y="26" width="4" height="3" rx="1" fill="#e2e8f0"/></svg>`,
+  elf: `<svg viewBox="0 0 32 32"><path d="M9,12 L16,2 L24,12 Z" fill="#16a34a"/><circle cx="16" cy="2.5" r="1.6" fill="#fbbf24"/><rect x="8" y="11" width="16" height="2.4" fill="#ef4444"/><path d="M7,15 L4,12 L8,17 Z" fill="#fcd34d"/><path d="M25,15 L28,12 L24,17 Z" fill="#fcd34d"/><ellipse cx="16" cy="17" rx="7" ry="5" fill="#fde68a"/><circle cx="13.5" cy="16.5" r="0.9" fill="#111"/><circle cx="18.5" cy="16.5" r="0.9" fill="#111"/><path d="M13.5,19 Q16,21 18.5,19" stroke="#b45309" stroke-width="0.9" fill="none"/><path d="M9,22 h14 v8 h-14 z" fill="#16a34a"/><rect x="9" y="25" width="14" height="1.8" fill="#ef4444"/></svg>`,
+  reindeer: `<svg viewBox="0 0 32 32"><path d="M10,9 L8,3 M8,5 L5,3 M10,7 L12,3 M22,9 L24,3 M24,5 L27,3 M22,7 L20,3" stroke="#92400e" stroke-width="1.6" stroke-linecap="round" fill="none"/><ellipse cx="16" cy="22" rx="9" ry="7" fill="#a16207" stroke="#78350f" stroke-width="0.8"/><ellipse cx="16" cy="13" rx="6" ry="5.5" fill="#b45309" stroke="#78350f" stroke-width="0.8"/><circle cx="13.6" cy="12" r="0.9" fill="#111"/><circle cx="18.4" cy="12" r="0.9" fill="#111"/><circle cx="16" cy="16.2" r="1.9" fill="#ef4444"/><rect x="10" y="27" width="2.4" height="4" fill="#78350f"/><rect x="19.6" y="27" width="2.4" height="4" fill="#78350f"/></svg>`,
+  penguin: `<svg viewBox="0 0 32 32"><path d="M7,17 Q4,21 6,25" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M25,17 Q28,21 26,25" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="18" rx="9" ry="11" fill="#1f2937" stroke="#0f172a" stroke-width="0.8"/><ellipse cx="16" cy="20.5" rx="6" ry="7.5" fill="#f8fafc"/><circle cx="13" cy="12" r="1.4" fill="#fff"/><circle cx="19" cy="12" r="1.4" fill="#fff"/><circle cx="13.3" cy="12.2" r="0.7" fill="#111"/><circle cx="18.7" cy="12.2" r="0.7" fill="#111"/><path d="M14.4,14.4 L17.6,14.4 L16,16.6 Z" fill="#f59e0b"/><ellipse cx="12" cy="29" rx="3" ry="1.3" fill="#f59e0b"/><ellipse cx="20" cy="29" rx="3" ry="1.3" fill="#f59e0b"/><path d="M9.5,16.5 Q16,19.5 22.5,16.5 L22.5,18.4 Q16,21.4 9.5,18.4 Z" fill="#ef4444"/></svg>`,
+  snowman: `<svg viewBox="0 0 32 32"><circle cx="16" cy="23" r="7.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.8"/><circle cx="16" cy="12.5" r="5.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.8"/><rect x="11.5" y="6" width="9" height="1.6" fill="#1f2937"/><rect x="13" y="1.6" width="6" height="4.6" fill="#1f2937"/><rect x="13" y="4.6" width="6" height="1" fill="#ef4444"/><circle cx="14.2" cy="11.6" r="0.8" fill="#111"/><circle cx="17.8" cy="11.6" r="0.8" fill="#111"/><path d="M16,13 L20.5,14 L16,14.4 Z" fill="#f97316"/><path d="M10.8,17 Q16,19.6 21.2,17 L21.2,18.9 Q16,21.4 10.8,18.9 Z" fill="#22c55e"/><rect x="18.4" y="18.2" width="2" height="5" fill="#22c55e"/><circle cx="16" cy="22.2" r="0.8" fill="#111"/><circle cx="16" cy="25.4" r="0.8" fill="#111"/></svg>`,
   black_cat: `<svg viewBox="0 0 32 32"><path d="M8,12 L6,4 L12,9 Z" fill="#1e1b2e" stroke="#a855f7" stroke-width="0.8"/><path d="M24,12 L26,4 L20,9 Z" fill="#1e1b2e" stroke="#a855f7" stroke-width="0.8"/><path d="M26,24 Q31,22 29,16" fill="none" stroke="#1e1b2e" stroke-width="2.6"/><ellipse cx="16" cy="25" rx="10" ry="5" fill="#1e1b2e" stroke="#a855f7" stroke-width="0.8"/><ellipse cx="16" cy="15" rx="9" ry="7.5" fill="#1e1b2e" stroke="#a855f7" stroke-width="0.8"/><ellipse cx="12.5" cy="14" rx="1.6" ry="2" fill="#4ade80"/><ellipse cx="19.5" cy="14" rx="1.6" ry="2" fill="#4ade80"/><circle cx="12.5" cy="14" r="0.6" fill="#0f172a"/><circle cx="19.5" cy="14" r="0.6" fill="#0f172a"/><path d="M15,18 L16,19 L17,18 Z" fill="#f472b6"/></svg>`,
   poutine: `<svg viewBox="0 0 16 16"><g fill="#fbbf24"><rect x="4.4" y="2.4" width="1.3" height="5" rx="0.4"/><rect x="7.3" y="1.6" width="1.3" height="5.5" rx="0.4"/><rect x="10" y="2.6" width="1.3" height="4.8" rx="0.4"/></g><path d="M2.5,7 L13.5,7 L12.5,14 Q8,15.5 3.5,14 Z" fill="#b91c1c"/><path d="M3,7 Q8,9.4 13,7 L13,8.4 Q8,10.6 3,8.4 Z" fill="#92400e"/><circle cx="6" cy="8" r="0.9" fill="#fefce8"/><circle cx="9.6" cy="8.3" r="0.8" fill="#fefce8"/><circle cx="7.8" cy="7.3" r="0.7" fill="#fef3c7"/></svg>`,
 
@@ -2276,18 +2443,24 @@ const SVG = {
 const MONSTER_TINTS = {
   green:  'hue-rotate(95deg) saturate(0.6) brightness(1.1) contrast(1.1) drop-shadow(0 0 5px rgba(168,85,247,0.85))',
   purple: 'sepia(1) hue-rotate(225deg) saturate(2.6) brightness(0.8) contrast(1.1) drop-shadow(0 0 5px rgba(74,222,128,0.8))',
-  boss:   'hue-rotate(95deg) saturate(0.6) brightness(1.1) contrast(1.1) drop-shadow(0 0 4px rgba(239,68,68,0.95)) drop-shadow(0 0 10px rgba(168,85,247,0.7))'
+  boss:   'hue-rotate(95deg) saturate(0.6) brightness(1.1) contrast(1.1) drop-shadow(0 0 4px rgba(239,68,68,0.95)) drop-shadow(0 0 10px rgba(168,85,247,0.7))',
+  
+  xred:   'drop-shadow(0 0 5px rgba(239,68,68,0.85))',
+  xgreen: 'drop-shadow(0 0 5px rgba(74,222,128,0.8))',
+  xboss:  'drop-shadow(0 0 4px rgba(250,204,21,0.95)) drop-shadow(0 0 10px rgba(239,68,68,0.6))'
 };
 const CANDY_KINDS = {
   gather:  {label:'Gathering',  what:'Gathering Speed',  color:'#4ade80', rim:'#14532d'},
   process: {label:'Processing', what:'Production Speed', color:'#fbbf24', rim:'#78350f'},
   dmg:     {label:'Combat',     what:'Damage',           color:'#f87171', rim:'#7f1d1d'},
-  xp:      {label:'XP',         what:'All XP',           color:'#a78bfa', rim:'#3b0764'}
+  xp:      {label:'XP',         what:'All XP',           color:'#a78bfa', rim:'#3b0764'},
+  
+  thieve:  {label:'Thieving',   what:'Thieving Speed',   color:'#9ca3af', rim:'#374151'}
 };
 const CANDY_TIERS = {
-  Small: {order:1, gather:0.10, process:0.10, dmg:0.05, xp:0.10, mins:30},
-  Large: {order:2, gather:0.15, process:0.15, dmg:0.08, xp:0.15, mins:60},
-  Grand: {order:3, gather:0.20, process:0.20, dmg:0.12, xp:0.20, mins:120}
+  Small: {order:1, gather:0.10, process:0.10, dmg:0.05, xp:0.10, thieve:0.10, mins:30},
+  Large: {order:2, gather:0.15, process:0.15, dmg:0.08, xp:0.15, thieve:0.15, mins:60},
+  Grand: {order:3, gather:0.20, process:0.20, dmg:0.12, xp:0.20, thieve:0.20, mins:120}
 };
 const CANDY_TIER_AURA = {Small:'rgba(74,222,128,0.9)', Large:'rgba(249,115,22,0.9)', Grand:'rgba(168,85,247,0.95)'};
 const WEATHERS = {
@@ -2308,15 +2481,57 @@ const SEASONS = {
   summer:{name:'Summer', icon:'Assets/Weather/summer.png', color:'#fbbf24', tint:'rgba(251,191,36,0.12)', desc:'+5% Double Monster Drops', bonus:{double_drop:0.05}},
   fall:{name:'Fall', icon:'Assets/Weather/fall.png', color:'#fb923c', tint:'rgba(249,115,22,0.12)', desc:'+5% All XP', bonus:{xp:0.05}}
 };
+const XMAS_TIER_AURA = {Small:'#ef4444', Large:'var(--tx-e0f2fe,#e0f2fe)', Grand:'var(--tx-22c55e,#22c55e)'};
+const XMAS_TREATS = {gather:{name:'Candy Cane', icon:'candy_cane'}, process:{name:'Gingerbread', icon:'gingerbread'}, dmg:{name:'Hot Cocoa', icon:'hot_cocoa'}, xp:{name:'Christmas Chocolate', icon:'xmas_chocolate'}, thieve:{name:'Coal', icon:'xmas_coal'}};
 for(const [_pn, _pd] of Object.entries(POTIONS)){
   const _min = POTION_MINUTES[_pn.split(' ')[0]] || 5;
   _pd.duration = _min * 60000;
   _pd.desc = _pd.desc.replace(/ for \d+ (attacks|actions)$/, ` for ${_min}m`);
 }
+const XMAS_POTION_TIERS = [['Tinsel', 'Greater', 150], ['Holly', 'Supreme', 300], ['Starlight', 'Abyssal', 600]];
+const HALLOWEEN_POTION_TIERS = [['Haunted', null, 0], ['Cursed', 'Greater', 150], ['Phantom', 'Supreme', 300], ['Wraith', 'Abyssal', 600]];
+const EVENT_POTION_KINDS = ['Attack','Strength','Defense','Ranging','Magic','Gathering','Gathering XP','Fortune'];
+for (const [tier, sourceTier] of [...HALLOWEEN_POTION_TIERS, ...XMAS_POTION_TIERS]) {
+  if (!sourceTier) continue;
+  for (const kind of EVENT_POTION_KINDS) {
+    const base = POTIONS[sourceTier + ' ' + kind + ' Potion'];
+    if (base) POTIONS[tier + ' ' + kind + ' Potion'] = {...base, level:1};
+  }
+}
+const XMAS_SLOTS = ['weapon', 'hat', 'coat', 'mittens', 'boots'];
+const XMAS_SETS = ['Tinsel', 'Holly', 'Starlight'];
+const XMAS_PIECE = {weapon:'Blade', hat:'Hat', coat:'Coat', mittens:'Mittens', boots:'Boots'};
+const XMAS_LOOKS = ['blade', 'bow', 'staff'];
+const XMAS_LOOK_WORD = {blade:'Blade', bow:'Bow', staff:'Staff'}, XMAS_LOOK_CLS = {blade:'melee', bow:'ranged', staff:'magic'}, XMAS_LOOK_PNG = {blade:'weapon', bow:'bow', staff:'staff'};
+const XMAS_BY_NAME = {};
+const XMAS_SET_COL = [['#dc2626', '#fbbf24'], ['#15803d', '#f8fafc'], ['#3b82f6', '#e0f2fe']];
+const XMAS_SVG = {
+  weapon: '<path d="M11,2h3v3l-7,7-3-3z" fill="MAIN"/><path d="M3,9l4,4-1,1-4-4z" fill="TRIM"/><path d="M2,12l2,2-2,1-1-1z" fill="#78350f"/>',
+  hat: '<path d="M3,12L8,3L13,9L12,12Z" fill="MAIN"/><rect x="2" y="11" width="12" height="3" fill="TRIM"/><rect x="12" y="8" width="3" height="3" fill="TRIM"/>',
+  coat: '<path d="M4,3h8l2,3-2,1v7h-8v-7l-2-1z" fill="MAIN"/><rect x="7" y="3" width="2" height="11" fill="TRIM"/><rect x="4" y="12" width="8" height="2" fill="TRIM"/>',
+  mittens: '<path d="M5,3h5v8h-6v-5h1z" fill="MAIN"/><path d="M3,6h2v3h-2z" fill="MAIN"/><rect x="4" y="11" width="7" height="3" fill="TRIM"/>',
+  boots: '<path d="M5,2h5v8h3v4h-8z" fill="MAIN"/><rect x="5" y="2" width="5" height="2" fill="TRIM"/><rect x="5" y="13" width="8" height="1" fill="#374151"/>'
+};
+function xmasPieceName(slot, s, look){ return XMAS_SETS[s - 1] + ' ' + (slot === 'weapon' ? XMAS_LOOK_WORD[look || xmasLook()] : XMAS_PIECE[slot]); }
+function xmasIcon(slot, s, size, dim, look){
+  size = size || 20;
+  const key = 'xmas' + s + '_' + (slot === 'weapon' ? XMAS_LOOK_PNG[look || xmasLook()] : slot);
+  if(getPngPath(key)) return dim ? `<span style="display:inline-flex;opacity:0.35;filter:grayscale(1)">${icon(key, size)}</span>` : icon(key, size);
+  const c = XMAS_SET_COL[(s || 1) - 1];
+  return `<span style="display:inline-flex;width:${size}px;height:${size}px;${dim ? 'opacity:0.35;filter:grayscale(1)' : ''}"><svg viewBox="0 0 16 16" width="${size}" height="${size}" shape-rendering="crispEdges">${XMAS_SVG[slot].replace(/MAIN/g, c[0]).replace(/TRIM/g, c[1])}</svg></span>`;
+}
+for(const sl of XMAS_SLOTS) for(let i = 0; i < 3; i++) XMAS_BY_NAME[XMAS_SETS[i] + ' ' + XMAS_PIECE[sl]] = {slot:sl, s:i + 1};
+for(const l of XMAS_LOOKS) for(let i = 0; i < 3; i++) XMAS_BY_NAME[XMAS_SETS[i] + ' ' + XMAS_LOOK_WORD[l]] = {slot:'weapon', s:i + 1, look:l};
+function xmasLook(){return "blade";}
+
 ASHLYN_CHEST_SIZES.forEach(s => { s.name = s.suffix ? "Ashlyn's Chest".replace(' Chest', ' ' + s.suffix + ' Chest') : "Ashlyn's Chest"; });
 WORLD_BOSS.gearArmor = ["Ashlyn's Crown", ...WORLD_BOSS.gearMelee, ...WORLD_BOSS.gearRanged, ...WORLD_BOSS.gearMagic];
 const CANDY_DEFS = {};
 for(const [tier,t] of Object.entries(CANDY_TIERS)) for(const [kind,k] of Object.entries(CANDY_KINDS)) { const name=tier+' '+k.label+' Candy'; CANDY_DEFS[name]={name,tier,kind,value:t[kind],duration:t.mins*60000,icon:'candy_'+kind}; }
+for (const [tier, stats] of Object.entries(CANDY_TIERS)) for (const [kind, treat] of Object.entries(XMAS_TREATS)) {
+  const name = tier + ' ' + treat.name;
+  CANDY_DEFS[name] = {name,tier,kind,event:'christmas',value:stats[kind],duration:stats.mins*60000,icon:treat.icon};
+}
 const _matTierCache = new Map();
 const getLevel=xp=>{if(!xp||xp<=0)return 1;let l=1,t=0;while(l<130){const base=Math.floor(l+300*Math.pow(2,l/7));let mult=1;if(l<10)mult=0.3;else if(l<20)mult=0.65;else if(l<30)mult=0.85;else if(l<40)mult=0.93;else mult=1;const n=Math.floor(base*mult);if(t+n>xp)break;t+=n;l++}return l};
 const getXPFor=l=>{if(l>130)l=130;let t=0;for(let i=1;i<l;i++){const base=Math.floor(i+300*Math.pow(2,i/7));let mult=1;if(i<10)mult=0.3;else if(i<20)mult=0.65;else if(i<30)mult=0.85;else if(i<40)mult=0.93;else mult=1;t+=Math.floor(base*mult)}return Math.floor(t)};
@@ -2345,6 +2560,7 @@ function museumFamilies(name){
   if(!eq || !eq.slot) return [];
   if(name.includes('Arrow') || (eq.slot === 'ammo' && !eq.sigil && !eq.rune)) return []; 
   if(MUSEUM_EXCLUDED.has(name)) return [];
+  if(eq.hunterLvl) return [];   
   if(getItemMaterialTier(name) === null) return [];           
   
   if(name === 'Frozen Heart Pendant') return ['melee','ranged','magic'];
@@ -2385,6 +2601,14 @@ function itemIcon(itemName, size=20) {
   if (itemName === 'Candy Apple') return icon('candy_apple', size);
   if (itemName === 'Pumpkin Pie') return icon('pumpkin_pie', size);
   if (itemName === 'Ghost Cake') return icon('ghost_cake', size);
+  
+  if (itemName === 'Christmas Gift') return icon('christmas_gift', size);
+  if (itemName === 'Sugar Cookies') return icon('sugar_cookies', size);
+  if (itemName === 'Yule Log') return icon('yule_log', size);
+  if (itemName === 'Roast Turkey') return icon('roast_turkey', size);
+  if (itemName === 'Snowflake') return icon('snowflake', size);
+  if (itemName === 'Snow Globe') return icon('snow_globe', size);
+  if (XMAS_BY_NAME[itemName]) return xmasIcon(XMAS_BY_NAME[itemName].slot, XMAS_BY_NAME[itemName].s, size, false, XMAS_BY_NAME[itemName].look);
   if (itemName === "Ashlyn's Greatsword") return icon('ashlyn_greatsword', size);
   if (itemName === "Ashlyn's Longbow") return icon('ashlyn_longbow', size);
   if (itemName === "Ashlyn's Staff") return icon('ashlyn_staff', size);
@@ -2476,6 +2700,12 @@ function itemIcon(itemName, size=20) {
   if (itemName === 'Rainbow Firework') return icon('rainbow_firework', size);
   if (itemName === 'Gold Leaves') return icon('gold_leaves', size);
   if (itemName === 'Rainbow Leaves') return icon('rainbow_leaves', size);
+  if (itemName === 'Gold Candy') return icon('fx_gold_candy', size);
+  if (itemName === 'Frost Candy') return icon('fx_frost_candy', size);
+  if (itemName === 'Gold Spirits') return icon('fx_gold_ghost', size);
+  if (itemName === 'Emerald Spirits') return icon('fx_emerald_ghost', size);
+  if (itemName === 'Gold Brew') return icon('fx_gold_cauldron', size);
+  if (itemName === 'Void Brew') return icon('fx_void_cauldron', size);
   if (itemName === 'Nanaimo Bar') return icon('nanaimo_bar', size);
   if (itemName === 'Poutine') return icon('poutine', size);
 
@@ -2720,6 +2950,7 @@ function itemIcon(itemName, size=20) {
   if (itemName.startsWith('Rose ') && itemName.endsWith('Potion')) return icon(key, size);
   if (itemName.includes('Haunted') && itemName.includes('Potion')) return icon(key, size);
   if ((itemName.startsWith('Cursed ') || itemName.startsWith('Phantom ') || itemName.startsWith('Wraith ')) && itemName.endsWith('Potion')) return icon(key, size);
+  if ((itemName.startsWith('Tinsel ') || itemName.startsWith('Holly ') || itemName.startsWith('Starlight ')) && itemName.endsWith('Potion')) return icon(key, size);   
   if (itemName.includes('Tidalscale Ring')) return icon('tidalscale_ring', size);
   if (itemName.includes('Tidalscale Amulet')) return icon('tidalscale_amulet', size);
   if (itemName.includes('Tidalscale Cape')) return icon('tidalscale_cape', size);
@@ -2778,10 +3009,16 @@ function itemIcon(itemName, size=20) {
   return icon('potion', size);
 }
 function monsterIcon(m, size=20) {
-  const h = icon(m.icon || m.id, size);
+  let h = icon(m.icon || m.id, size);
+  
+  
+  if(typeof RWS_MON !== 'undefined' && typeof game !== 'undefined' && game && game.combatAnim !== false){
+    const k = /src="(Assets\/Monsters\/([a-z0-9]+)\/([a-z0-9_]+)\.png)"/.exec(h);
+    if(k && RWS_MON[k[2] + '/' + k[3]]) h = h.replace(k[0], `src="Assets/MonstersPx/${k[2]}/${k[3]}.png"`).replace(`onerror="this.style.display='none'"`, `onerror="this.onerror=null;this.src='${k[1]}'"`);
+  }
   return m.tint && MONSTER_TINTS[m.tint] ? `<span style="display:inline-flex;filter:${MONSTER_TINTS[m.tint]}">${h}</span>` : h;
 }
-function candyIcon(name, size){ const c = CANDY_DEFS[name]; const px = Math.max(2, Math.round((size||20)/8)); return `<span style="display:inline-flex;filter:drop-shadow(0 0 ${px}px ${CANDY_TIER_AURA[c.tier]})">${icon(c.icon, size)}</span>`; }
+function candyIcon(name, size){ const c = CANDY_DEFS[name]; const px = Math.max(2, Math.round((size||20)/8)); return `<span style="display:inline-flex;filter:drop-shadow(0 0 ${px}px ${(c.event === 'christmas' ? XMAS_TIER_AURA : CANDY_TIER_AURA)[c.tier]})">${icon(c.icon, size)}</span>`; }
 function wbChestFor(dmg){
   const S = ASHLYN_CHEST_SIZES, d = Math.max(0, dmg || 0);
   let i = 0; while(i < S.length - 1 && d >= S[i].upTo) i++;
@@ -2801,13 +3038,91 @@ Object.assign(PNG_ICONS,{helmet_abyssal:{path:'armor',file:'helm_abyssal.png'},p
 delete PNG_ICONS.pawnshop;
 function create(game, env={}) {
 const serverNow=()=>env.now || 1;
+// Winter Wonderland uses a separate progression model in the Event Planner.
+const _xmFight=()=>false,_xmCls=()=>null,eventZoneOpen=id=>id==='winter'&&!!env.winterOpen;
+const XMAS_WARMTH_DEF=5;
+const _XM_NAMES = new Set((MONSTERS.winter || []).map(m => m.name));
 const getWeatherBonuses=()=>env.weather || {};
 const getWeatherDmgMult=()=>1+(getWeatherBonuses()[getCombatStyle()+'_dmg'] || 0);
+const getCandyBonuses=()=>({xp:env.candyXP||0});
+const getCommunityBonuses=()=>({xp:env.communityXP||0});
 const getCandyDmgMult=()=>1+(env.candy || 0);
 const isVipValid=()=>({vip:!!env.vip,vip2:!!env.vip2});
 const console={log(){}};
 const _ejectSigilForWeapon=()=>{ if(EQUIPMENT[game.equip.ammo]?.sigil) game.equip.ammo=null; };
 const _ammoOffKept=()=>{game.equip.ammo=null; _ammoSwitch(isUsingRanged(),isUsingMagic());};
+function getXPMultiplier(skillType = 'gathering', skillName = null){
+  const vipStatus = isVipValid();
+  let mult=1;
+  if(vipStatus.vip && vipStatus.vip2)mult*=1.75; 
+  else if(vipStatus.vip2)mult*=1.5; 
+  else if(vipStatus.vip)mult*=1.25; 
+  const pb=getPrayerBonuses();
+  if(pb.xp_boost)mult*=(1+pb.xp_boost);
+  
+  if(game && game.equip && game.equip.pet){
+    const pet = getPetDef(game.equip.pet);
+    if(pet && pet.bonus){
+      if(pet.bonus.xp_boost) mult *= (1 + pet.bonus.xp_boost);
+      if(pet.bonus.divinity_xp_boost && skillName === 'divinity') mult *= (1 + pet.bonus.divinity_xp_boost);
+    }
+  }
+  if(skillName === 'divinity'){ const _dxp = potionValue('divinity_xp'); if(_dxp) mult *= (1 + _dxp); }   
+  
+  
+  if(skillType === 'combat'){
+    const combatXpBonus = potionValue('combat_xp_boost');
+    mult *= (1 + combatXpBonus);
+  } else if(skillType === 'gathering'){
+    
+    const isRealGathering = skillName === 'woodcutting' || skillName === 'mining' || skillName === 'fishing';
+    if(isRealGathering){
+      const gatheringXpBonus = potionValue('gathering_xp_boost');
+      mult *= (1 + gatheringXpBonus);
+    }
+  }
+  
+  
+  const _gearXp = getGearSkillingBonus().xp;
+  if(_gearXp && skillType !== 'combat') mult *= (1 + _gearXp);
+  const _wb = getWeatherBonuses();
+  if(_wb.xp) mult *= (1 + _wb.xp);
+  if(_wb.divinity_xp && skillName === 'divinity') mult *= (1 + _wb.divinity_xp); 
+  const _ccXp = getCommunityBonuses().xp; 
+  if(_ccXp) mult *= (1 + _ccXp);
+  const _cdXp = getCandyBonuses().xp; 
+  if(_cdXp) mult *= (1 + _cdXp);
+  
+  if(skillType !== 'combat'){ const _tx = getHallBonus('sxp'); if(_tx) mult *= (1 + _tx); }
+  if(skillName === 'divinity'){ const _td = getHallBonus('div'); if(_td) mult *= (1 + _td); }
+  
+  if(skillType === 'combat' && window.GUILD){ const _cx = GUILD.blessing('cxp'); if(_cx) mult *= (1 + _cx); }
+  if(window.GUILD){ const _gw = GUILD.weekXp(); if(_gw) mult *= (1 + _gw); }
+  return mult;
+}
+function getGearSkillingBonus(skill){
+  const out = {prod:0, gath:0, xp:0};
+  if(!game || !game.equip) return out;
+  for(const [slot, name] of Object.entries(game.equip)){
+    if(!name) continue;
+    const eq = EQUIPMENT[name];
+    if(!eq || (!eq.prodSpeed && !eq.gathSpeed && !eq.skillXp && !eq.skillSpeed)) continue;
+    const m = getRarityByTier(game.equippedRarity?.[slot] || 1).mult;
+    if(eq.prodSpeed) out.prod += eq.prodSpeed + (m-1)*(eq.prodScale||0);
+    if(eq.gathSpeed) out.gath += eq.gathSpeed + (m-1)*(eq.gathScale||0);
+    if(eq.skillXp) out.xp += eq.skillXp + (m-1)*(eq.skillXpScale||0);
+    if(eq.skillSpeed && skill && eq.skillOf === skill) out.gath += eq.skillSpeed + (m-1)*(eq.skillScale||0);
+  }
+  if(skill) out.gath += swbSetBonus(skill).speed;
+  return out;
+}
+function talentLevel(id){
+  const t = TALENT_BY_ID[id], v = game && game.talents ? +game.talents[id] : 0;
+  return t && v > 0 ? Math.min(t.max, Math.floor(v)) : 0;
+}
+function getTalentBonus(id){ const t = TALENT_BY_ID[id]; return t ? talentLevel(id) * t.per : 0; }
+function getHallBonus(id){ return getTalentBonus(id) + (window.GUILD ? GUILD.blessing(id) : 0); }
+function getHallDmgMult(){ return _xmFight() ? 1 : 1 + getHallBonus('dmg'); }
 function potionKind(stat){ return POTION_KIND[stat] || 'combat'; }
 function potionOn(e){
   if(!e || e.candy || !e.stat) return false;
@@ -2815,6 +3130,7 @@ function potionOn(e){
 }
 function getPotion(stat){
   if(!game || !game.activeEffects) return null;
+  if(potionKind(stat) === 'combat' && _xmFight()) return null;   
   return game.activeEffects.find(e => e.stat === stat && potionOn(e)) || null;
 }
 function potionValue(stat){ return getPotion(stat)?.value || 0; }
@@ -2848,8 +3164,8 @@ function getPetDef(name){
   const base = EVENT_PETS.find(p=>p.name===name) || BOSS_PETS.find(p=>p.name===name) || SKILL_PETS.find(p=>p.name===name) || MONSTER_PETS.find(p=>p.name===name);
   if(base) return base;
   
-  for(const p of BOSS_PETS){
-    if(p.recolor && p.recolor.name===name) return {...p, name:p.recolor.name, icon:p.recolor.icon, isRecolor:true, desc:p.desc+`<br><span style="color:#a855f7;font-style:italic">${p.recolor.desc||'Something altered it along the way...'}</span>`};
+  for(const p of [...BOSS_PETS, ...SKILL_PETS]){
+    if(p.recolor && p.recolor.name===name) return {...p, name:p.recolor.name, icon:p.recolor.icon, isRecolor:true, desc:p.desc+`<br><span style="color:${p.recolor.color||'#a855f7'};font-style:italic">${_recolorLine(p.recolor)}</span>`};
   }
   return null;
 }
@@ -2859,28 +3175,22 @@ function equippedSkillPetBonus(skill){
   return (pet && pet.skill === skill && pet.bonus) ? pet.bonus : null;
 }
 function getPrayerBonuses(){
-  if(!game.activePrayer)return {};
-  const prayer=[...PRAYERS,...TOME_UNLOCKED_PRAYERS].find(p=>p.id===game.activePrayer);
-  if(!prayer)return {};
-  const divinityLv=getLevel(game.skills.divinity);
-  if(divinityLv<prayer.level)return {};
-  
-  const bp = equippedSkillPetBonus('divinity')?.blessing_power || 0;
-  if(!bp) return prayer.effect;
-  const boosted = {};
-  for(const k in prayer.effect){ boosted[k] = (k === 'dmg_increase') ? prayer.effect[k] : prayer.effect[k] * (1 + bp); }
-  return boosted;
+  const pb = _prayerBonusesRaw(), bd = _xmFight() ? 0 : _petB('boss_dmg');
+  return bd ? Object.assign({}, pb, {boss_dmg: (pb.boss_dmg || 0) + bd}) : pb;
 }
 function isUsingMagic(){
+  if(_xmFight()) return false;
   const weapon=game.equip.weapon;
   return weapon && EQUIPMENT[weapon]?.magic;
 }
 function isUsingRanged(){
+  if(_xmFight()) return false;   
   const weapon=game.equip.weapon;
   return weapon && EQUIPMENT[weapon]?.ranged;
 }
 function getCombatStyle(){ return isUsingMagic() ? 'magic' : (isUsingRanged() ? 'ranged' : 'melee'); }
 function getPlayerStats(){
+  if(_xmFight()) return _xmStats();   
   const base={atk:getLevel(game.skills.attack),str:getLevel(game.skills.strength),def:getLevel(game.skills.defense),rng:getLevel(game.skills.ranged),mag:getLevel(game.skills.magic),lifesteal:0};
   for(const[slot,itemName]of Object.entries(game.equip)){
     if(!itemName)continue;
@@ -2945,11 +3255,13 @@ function getPlayerStats(){
       if(pet.bonus.mag) base.mag += pet.bonus.mag;
       if(pet.bonus.lifesteal) base.lifesteal += pet.bonus.lifesteal;
       
-      if(pet.bonus.atk_pct) base.atk = base.atk * (1 + pet.bonus.atk_pct);
-      if(pet.bonus.str_pct) base.str = base.str * (1 + pet.bonus.str_pct);
-      if(pet.bonus.def_pct) base.def = base.def * (1 + pet.bonus.def_pct);
-      if(pet.bonus.rng_pct) base.rng = base.rng * (1 + pet.bonus.rng_pct);
-      if(pet.bonus.mag_pct) base.mag = base.mag * (1 + pet.bonus.mag_pct);
+      
+      const _pm = pet.bonus.min || {};
+      if(pet.bonus.atk_pct) base.atk += Math.max(base.atk * pet.bonus.atk_pct, _pm.atk || 0);
+      if(pet.bonus.str_pct) base.str += Math.max(base.str * pet.bonus.str_pct, _pm.str || 0);
+      if(pet.bonus.def_pct) base.def += Math.max(base.def * pet.bonus.def_pct, _pm.def || 0);
+      if(pet.bonus.rng_pct) base.rng += Math.max(base.rng * pet.bonus.rng_pct, _pm.rng || 0);
+      if(pet.bonus.mag_pct) base.mag += Math.max(base.mag * pet.bonus.mag_pct, _pm.mag || 0);
     }
   }
 
@@ -2963,7 +3275,7 @@ function getPlayerStats(){
   if(_mb.rngBonus) base.rng += _mb.rngBonus;
   if(_mb.mag) base.mag = base.mag * (1 + _mb.mag);
   if(_mb.lifesteal) base.lifesteal += _mb.lifesteal;
-  base.museumDR = _mb.dr || 0;
+  base.museumDR = (_mb.dr || 0) + getTalentBonus('dr');   
 
   
   if(game.activeEffects && game.activeEffects.length > 0){
@@ -3003,6 +3315,7 @@ function getPlayerStats(){
   return base;
 }
 function getMaxHit(stats){
+  if(stats && stats._xm) return stats._xm;   
   if(isUsingMagic()){
     return Math.floor(stats.mag * 0.70);   
   }
@@ -3012,6 +3325,7 @@ function getMaxHit(stats){
   return Math.floor((stats.atk+stats.str)*0.85);   
 }
 function getMinHitFrac(){
+  if(_xmFight()) return 0.3;
   let lvl;
   if(isUsingMagic()) lvl = getLevel(game.skills.magic);
   else if(isUsingRanged()) lvl = getLevel(game.skills.ranged);
@@ -3023,10 +3337,12 @@ function getMinHitFrac(){
     const w = EQUIPMENT[game.equip && game.equip.weapon];
     if(w && w.minHit) frac += w.minHit;
   }
+  frac += _petB('min_hit');   
   return frac;
 }
 function getMinHit(cap){ return Math.max(1, Math.min(cap, Math.floor(cap * getMinHitFrac()))); }
 function getHitRangeVs(m){
+  if(_xmMon(m) && !_xmForce){ _xmForce++; try { return getHitRangeVs(m); } finally { _xmForce--; } }
   if(!m) return null;
   const stats = getPlayerStats();
   const pb = getPrayerBonuses();
@@ -3035,27 +3351,30 @@ function getHitRangeVs(m){
     let d = base;
     if(m.boss && pb.boss_dmg) d = Math.floor(d*(1+pb.boss_dmg));
     d = Math.floor(d*getBestiaryDmgMult(m.name));
-    d = Math.floor(d*getWeatherDmgMult()*getCandyDmgMult());
+    d = Math.floor(d*getWeatherDmgMult()*getCandyDmgMult()*getHallDmgMult());
     d += getPetFlatDmg();
+    const hm = window.HUNT && HUNT.dmgMultVs ? HUNT.dmgMultVs(m) : 1;   
+    if(hm !== 1) d = Math.floor(d * hm);
     return d;
   };
   return {min: roll(getMinHit(cap)), max: roll(cap)};
 }
-function _maxIncomingHit(m, stats, pb, netDR){
+function _maxIncomingHit(m, stats, pb, netDR, noHunt){
   if(!m || !stats) return 0;
-  const defEff = (stats.def * 0.25) / (stats.def * 0.25 + 100 + m.str * 0.20);
+  const defEff = _swingCut(m, stats.def);
   let d = Math.max(Math.max(1, Math.floor(m.str * 0.04)), Math.floor(Math.floor(m.str * 0.58) * (1 - defEff)));
   if(netDR === undefined){
     const pot = getPotion('damage_reduction');
     netDR = ((pb && pb.dmg_reduction)||0) + (pot?.value||0) + (stats.museumDR||0) - ((pb && pb.dmg_increase)||0) - (stats.drPenalty||0);
   }
   if(netDR !== 0) d = Math.max(0, Math.floor(d * (1 - netDR)));
+  if(window.HUNT && m === currentFight && m._hon && !noHunt) d = Math.floor(d * HUNT.swingMult());   
   const bd = getBestiaryDefMult(m.name);
   if(bd > 1) d = Math.max(0, Math.floor(d / bd));
   return d;
 }
 function getPetFlatDmg(){
-  if(!game || !game.equip || !game.equip.pet) return 0;
+  if(!game || !game.equip || !game.equip.pet || _xmFight()) return 0;
   const pet = getPetDef(game.equip.pet);
   return (pet && pet.bonus && pet.bonus.flat_dmg) ? pet.bonus.flat_dmg : 0;
 }
@@ -3087,6 +3406,8 @@ function getLuckMultiplier(){
     const pet = getPetDef(game.equip.pet);
     if(pet && pet.bonus && pet.bonus.luck) mult *= (1 + pet.bonus.luck);
   }
+  const _tl = getHallBonus('drop'); if(_tl) mult *= (1 + _tl);   
+  const _dp = potionValue('drop_rate'); if(_dp) mult *= (1 + _dp);   
   return mult;
 }
 function vampireSetCount(){
@@ -3107,6 +3428,7 @@ function lodgeUnlocked(){ return (game.bossesKilled||[]).includes('meadow_boss')
 function getBestiaryBonus(monsterName){
   const kills = (game.killLog||{})[monsterName] || 0;
   const out = {drop:0, dmg:0, def:0, walk:0, label:'', tier:null};
+  if(_XM_NAMES.has(monsterName)) return out;   
   if(!lodgeUnlocked()) return out;
   for(const t of BESTIARY_TIERS){
     if(kills >= t.kills){
@@ -3145,6 +3467,7 @@ function getZoneBossWalkReduction(zoneId){
 }
 function getZoneWalkReductionTotal(zoneId){ return Math.min(1, getZoneWalkReduction(zoneId) + getZoneBossWalkReduction(zoneId) + getPetWalkSpeed()); }
 function getZoneWalkMult(zoneId){ return 1 - getZoneWalkReductionTotal(zoneId); }
+function _fightZoneOf(m){ const id = m && m.id; return (id && Object.entries(MONSTERS).find(([z, mobs]) => Array.isArray(mobs) && mobs.some(x => x.id === id))?.[0]) || game.zone; }
 function getMuseumRarity(name){
   let r = (game.bestRarities||{})[name] || 0;
   if((game.inv||{})[name] > 0) r = Math.max(r, 1);
@@ -3179,7 +3502,7 @@ function getMuseumBonus(style){
 function _isKeptFood(name){ return !!(game && Array.isArray(game.keptFoods) && game.keptFoods.includes(name)); }
 function _autoEatFoods(){
   return Object.entries(game.inv)
-    .filter(([name, qty]) => qty > 0 && FOOD_HEALS[name] && !_isKeptFood(name))
+    .filter(([name, qty]) => qty > 0 && FOOD_HEALS[name] && !_isKeptFood(name) && _foodOk(name))
     .map(([name, qty]) => ({name, qty, heal: FOOD_HEALS[name]}))
     .sort((a, b) => game.foodWorstFirst ? a.heal - b.heal : b.heal - a.heal);
 }
@@ -3359,79 +3682,7 @@ function _ammoSwitch(usingRanged, usingMagic){
   }
   return true;
 }
-// The manual museum input is the already computed bonus shown in the game.
-const collectionMuseumBonus=getMuseumBonus;
-getMuseumBonus=()=>env.museum || collectionMuseumBonus();
-// Headless adapter: original active combat tick, original math and ammo order.
-// Only presentation, timers, persistence and reward delivery are replaced.
-let currentFight=null, currentTab='combat', isProcessingDeath=false, fightInterval=1, pending=null;
-const monsterElement={classList:{contains:()=>false,add(){}},style:{}};
-const window={};
-// Headless world-boss state is per attempt and never touches game persistence.
-const wbState=()=>env.worldBossState||(env.worldBossState={dmg:0,week:0});
-const _wbUpdateArenaDom=()=>{};
-const endWorldBossAttempt=reason=>{env.stop=reason==='died'?'death':'complete';currentFight=null;};
-const document={querySelector:s=>s==='.monster-display-icon'?monsterElement:null,querySelectorAll:()=>[],activeElement:null};
-const Math=Object.create(globalThis.Math); Math.random=()=>env.random ? env.random() : globalThis.Math.random();
-const rand=(a,b)=>globalThis.Math.floor(Math.random()*(b-a+1))+a;
-const noop=()=>{};
-const sfxCombat=noop;
-const updateCombatSessionDisplay=noop,renderTab=noop,updateEquippedAmmoSlot=noop,updateFoodCountInDOM=noop,triggerCombatEffect=noop,triggerEnemyAttackFX=noop,updateHeader=noop,updateStatusBanner=noop,render=noop,saveGame=noop,autoEatWithDelay=noop,recalcProductionSpeed=noop;
-const getItemDisplay=x=>x,tN=x=>x,_nh=x=>x;
-const showDamage=(n,kind)=>env.onDamage?.(n,kind);
-const notify=(message)=>{if(message==='Out of arrows!' || message==='Out of spells!' || message==='No arrows equipped!' || message==='No spell equipped!') env.stop='ammo';};
-const showOfflineModal=()=>{env.stop='death';};
-const endFight=()=>{env.stop=env.stop || (game.hp<=0?'death':'stopped');currentFight=null;};
-const onMonsterKill=m=>env.onKill?.(m);
-const clearInterval=noop;
-const setInterval=()=>1;
-const setTimeout=(fn,delay)=>{pending={fn,delay};return 1;};
-const tickPotionEffects=()=>{const count=game.activeEffects.length; game.activeEffects=game.activeEffects.filter(e=>potionOn(e)||(e.expiresAt>serverNow()));return count!==game.activeEffects.length;};
-function fightTick(){
-  if(!currentFight)return;
-  
-  
-  if(isProcessingDeath){
-    return;
-  }
-
-  
-  if(game.sessionLoot && game.sessionLoot.startTime){
-    game.sessionLoot.activeTicks = (game.sessionLoot.activeTicks || 0) + 1;
-  }
-
-  updateCombatSessionDisplay();
-  
-  
-  if(currentFight.currentHp <= 0){
-    if(fightInterval){
-      clearInterval(fightInterval);
-      fightInterval = null;
-    }
-    return;
-  }
-  
-  
-  const monsterIcon = document.querySelector('.monster-display-icon');
-  if(monsterIcon && monsterIcon.classList.contains('monster-death')){
-    if(fightInterval){
-      clearInterval(fightInterval);
-      fightInterval = null;
-    }
-    return; 
-  }
-  
-  
-  if(game.activeEffects && game.activeEffects.length > 0){
-    const _expired = tickPotionEffects();
-    
-    if(_expired && currentTab === 'combat') renderTab('combat');
-    else if(_expired) window._fxEnded = true;
-  }
-  
-  const pb=getPrayerBonuses();
-  
-  
+function _ammoStep(quiet){
   const usingRanged = isUsingRanged();
   const usingMagic = isUsingMagic();
   
@@ -3441,9 +3692,7 @@ function fightTick(){
   if(usingRanged){
     const ammo = game.equip.ammo;
     if(!ammo){
-      notify(tN('No arrows equipped!'),'error');
-      endFight();
-      return;
+      return tN('No arrows equipped!');
     }
     
     
@@ -3478,7 +3727,7 @@ function fightTick(){
         foundReplacement = true;
         
         
-        updateEquippedAmmoSlot(ammo, nextTier);
+        if(!quiet) updateEquippedAmmoSlot(ammo, nextTier);
       }
     }
     
@@ -3492,7 +3741,7 @@ function fightTick(){
       foundReplacement = true;
       
       
-      updateEquippedAmmoSlot(ammo, 1);
+      if(!quiet) updateEquippedAmmoSlot(ammo, 1);
     }
     
     if(!foundReplacement){
@@ -3553,14 +3802,12 @@ function fightTick(){
         foundReplacement = true;
         
         
-        updateEquippedAmmoSlot(nextArrow.name, nextArrow.tier);
+        if(!quiet) updateEquippedAmmoSlot(nextArrow.name, nextArrow.tier);
       }
     }
     
     if(!foundReplacement){
-      notify(tN('Out of arrows!'),'error');
-      endFight();
-      return;
+      return tN('Out of arrows!');
     }
   }
   
@@ -3568,9 +3815,7 @@ function fightTick(){
   if(usingMagic){
     const spell = game.equip.ammo;
     if(!spell){
-      notify(tN('No spell equipped!'),'error');
-      endFight();
-      return;
+      return tN('No spell equipped!');
     }
     
     
@@ -3599,7 +3844,7 @@ function fightTick(){
     }
     
     
-    if(currentTab === 'items'){
+    if(!quiet && currentTab === 'items'){
       render();
     }
     
@@ -3664,16 +3909,121 @@ function fightTick(){
       
       _slotRune(bestRune.name);
       foundReplacement = true;
-      updateEquippedAmmoSlot(bestRune.name, 1);
+      if(!quiet) updateEquippedAmmoSlot(bestRune.name, 1);
     }
 
     if(!foundReplacement){
-      notify(tN('Out of spells!'),'error');
-      endFight();
-      return;
+      return tN('Out of spells!');
     }
     } 
   }
+  return null;
+}
+function _recolorLine(r){ const d = r.desc || 'Something altered it along the way...'; return (r.chance != null && typeof tMisc === 'function') ? tMisc(d) : d; }
+function _prayerBonusesRaw(){
+  if(!game.activePrayer || _xmFight())return {};
+  const prayer=[...PRAYERS,...TOME_UNLOCKED_PRAYERS].find(p=>p.id===game.activePrayer);
+  if(!prayer)return {};
+  const divinityLv=getLevel(game.skills.divinity);
+  if(divinityLv<prayer.level)return {};
+  
+  const bp = equippedSkillPetBonus('divinity')?.blessing_power || 0;
+  if(!bp) return prayer.effect;
+  const boosted = {};
+  for(const k in prayer.effect){ boosted[k] = (k === 'dmg_increase') ? prayer.effect[k] : prayer.effect[k] * (1 + bp); }
+  return boosted;
+}
+function _petB(key){ if(!game || !game.equip || !game.equip.pet) return 0; const p = getPetDef(game.equip.pet); return (p && p.bonus && p.bonus[key]) || 0; }
+function _swingPen(m, def){ return m.atk / (m.atk + def * 0.43); }
+function _swingCut(m, def){ return (m.cutK && _xmMon(m)) ? 1 - m.cutK / (m.cutK + def / XMAS_WARMTH_DEF) : (def * 0.25) / (def * 0.25 + 100 + m.str * 0.20); }
+function _xmMon(m){ return !!(m && m.id && (m.id === 'winter_boss' || m.id.startsWith('x_'))); }
+function _isXmasFood(name){ return name === 'Sugar Cookies' || name === 'Yule Log' || name === 'Roast Turkey'; }
+function _foodOk(name){ return _xmFight() ? _isXmasFood(name) : !(_isXmasFood(name) && eventZoneOpen('winter')); }
+function _foodHeal(heal){ const k = 1 + _petB('food_heal'); return _xmFight() ? Math.max(1, Math.round(heal * k * ((game && game.maxHp) || 100) / 400)) : Math.round(heal * k); }
+// The manual museum input is the already computed bonus shown in the game.
+const collectionMuseumBonus=getMuseumBonus;
+getMuseumBonus=()=>env.museum || collectionMuseumBonus();
+// Headless adapter: original active combat tick, original math and ammo order.
+// Only presentation, timers, persistence and reward delivery are replaced.
+let currentFight=null, currentTab='combat', isProcessingDeath=false, fightInterval=1, pending=null;
+let _fightSerial=0, _pendingKill=null;
+const performance={now:()=>env.now||1};
+const swbSetBonus=()=>({speed:0});
+const monsterElement={classList:{contains:()=>false,add(){}},style:{}};
+const window={GUILD:{blessing:id=>env.guild?.[id]||0,weekXp:()=>env.guildXP||0}};
+const TALENT_BY_ID=Object.fromEntries(TALENTS.map(t=>[t.id,t]));
+window.HUNT={onTickStart(){},hitMult:()=>({m:(env.hunt?.().damage||1)*(env.heart&&Math.random()<.15?1.1:1),heart:false}),dmgMultVs:()=>env.hunt?.().damage||1,swingMult:()=>env.hunt?.().incoming||1,onFall:()=>env.onHuntFall?.(currentFight)};
+const HUNT=window.HUNT,GUILD=window.GUILD;
+// Headless world-boss state is per attempt and never touches game persistence.
+const wbState=()=>env.worldBossState||(env.worldBossState={dmg:0,week:0});
+const _wbUpdateArenaDom=()=>{};
+const endWorldBossAttempt=reason=>{env.stop=reason==='died'?'death':'complete';currentFight=null;};
+const document={querySelector:s=>s==='.monster-display-icon'?monsterElement:null,querySelectorAll:()=>[],activeElement:null};
+const Math=Object.create(globalThis.Math); Math.random=()=>env.random ? env.random() : globalThis.Math.random();
+const rand=(a,b)=>globalThis.Math.floor(Math.random()*(b-a+1))+a;
+const noop=()=>{};
+const _fightFoodRefresh=noop;
+const sfxCombat=noop;
+const updateCombatSessionDisplay=noop,renderTab=noop,updateEquippedAmmoSlot=noop,updateFoodCountInDOM=noop,triggerCombatEffect=noop,triggerEnemyAttackFX=noop,updateHeader=noop,updateStatusBanner=noop,render=noop,saveGame=noop,autoEatWithDelay=noop,recalcProductionSpeed=noop;
+const getItemDisplay=x=>x,tN=x=>x,_nh=x=>x;
+const showDamage=(n,kind)=>env.onDamage?.(n,kind);
+const notify=(message)=>{if(message==='Out of arrows!' || message==='Out of spells!' || message==='No arrows equipped!' || message==='No spell equipped!') env.stop='ammo';};
+const showOfflineModal=()=>{env.stop='death';};
+const endFight=()=>{env.stop=env.stop || (game.hp<=0?'death':'stopped');currentFight=null;};
+const onMonsterKill=m=>env.onKill?.(m);
+const _payPendingKill=()=>{const monster=_pendingKill;_pendingKill=null;if(monster)onMonsterKill(monster);};
+const clearInterval=noop;
+const setInterval=()=>1;
+const setTimeout=(fn,delay)=>{pending={fn,delay};return 1;};
+const tickPotionEffects=()=>{const count=game.activeEffects.length; game.activeEffects=game.activeEffects.filter(e=>potionOn(e)||(e.expiresAt>serverNow()));return count!==game.activeEffects.length;};
+function fightTick(){
+  if(!currentFight)return;
+  
+  
+  if(isProcessingDeath){
+    return;
+  }
+  if(window.HUNT) HUNT.onTickStart();
+
+  
+  if(game.sessionLoot && game.sessionLoot.startTime){
+    game.sessionLoot.activeTicks = (game.sessionLoot.activeTicks || 0) + 1;
+  }
+
+  updateCombatSessionDisplay();
+  
+  
+  if(currentFight.currentHp <= 0){
+    if(fightInterval){
+      clearInterval(fightInterval);
+      fightInterval = null;
+    }
+    return;
+  }
+  
+  
+  const monsterIcon = document.querySelector('.monster-display-icon');
+  if(monsterIcon && monsterIcon.classList.contains('monster-death')){
+    if(fightInterval){
+      clearInterval(fightInterval);
+      fightInterval = null;
+    }
+    return; 
+  }
+  
+  
+  if(game.activeEffects && game.activeEffects.length > 0){
+    const _expired = tickPotionEffects();
+    
+    if(_expired && currentTab === 'combat') renderTab('combat');
+    else if(_expired) window._fxEnded = true;
+  }
+  
+  const pb=getPrayerBonuses();
+  
+  
+  const _ammoErr = _ammoStep(false);
+  if(_ammoErr){ notify(_ammoErr,'error'); endFight(); return; }
   
   
   const bestFood = getBestFood();
@@ -3682,8 +4032,9 @@ function fightTick(){
     if(game.hp <= thresholdHp || game.hp <= _maxIncomingHit(currentFight, getPlayerStats(), pb)){
       game.inv[bestFood.name]--;
       if(game.inv[bestFood.name]<=0) delete game.inv[bestFood.name];
-      const healed = Math.min(bestFood.heal, game.maxHp - game.hp);
-      game.hp = Math.min(game.maxHp, game.hp + bestFood.heal);
+      const _heal = _foodHeal(bestFood.heal);   
+      const healed = Math.min(_heal, game.maxHp - game.hp);
+      game.hp = Math.min(game.maxHp, game.hp + _heal);
       if(healed > 0) showDamage(healed, 'heal');
       if(game.sessionLoot && game.sessionLoot.startTime) game.sessionLoot.foodEaten = (game.sessionLoot.foodEaten||0) + 1;
       
@@ -3692,6 +4043,7 @@ function fightTick(){
         updateFoodCountInDOM(bestFood.name, game.inv[bestFood.name]);
       }
       
+      _fightFoodRefresh();
       
       const foodDisplay = document.querySelector('[data-food-display]');
       if(foodDisplay){
@@ -3709,7 +4061,7 @@ function fightTick(){
           
           if(currentIcon) currentIcon.innerHTML = itemIcon(currentFood.name, 16);
           if(currentName) currentName.textContent = getItemDisplay(currentFood.name);
-          if(currentQty) currentQty.textContent = `${currentFood.qty}x · +${currentFood.heal} HP`;
+          if(currentQty) currentQty.textContent = `${currentFood.qty}x · +${_foodHeal(currentFood.heal)} HP`;
           
           const nextFoodRow = foodDisplay.querySelector('[data-next-food-row]');
           if(nextFood){
@@ -3720,7 +4072,7 @@ function fightTick(){
               
               if(nextIcon) nextIcon.innerHTML = itemIcon(nextFood.name, 16);
               if(nextName) nextName.textContent = getItemDisplay(nextFood.name);
-              if(nextQty) nextQty.textContent = `${nextFood.qty}x · +${nextFood.heal} HP`;
+              if(nextQty) nextQty.textContent = `${nextFood.qty}x · +${_foodHeal(nextFood.heal)} HP`;
             } else {
               const newRow = document.createElement('div');
               newRow.setAttribute('data-next-food-row', '');
@@ -3729,7 +4081,7 @@ function fightTick(){
                 <span style="font-size:9px;color:var(--dim);min-width:40px">${tMisc('Next:')}</span>
                 <span data-next-food-icon>${itemIcon(nextFood.name, 16)}</span>
                 <span style="font-size:10px;color:var(--muted);font-weight:600;flex:1" data-next-food-name>${getItemDisplay(nextFood.name)}</span>
-                <span style="font-size:9px;color:var(--dim)" data-next-food-qty>${nextFood.qty}x · +${nextFood.heal} HP</span>
+                <span style="font-size:9px;color:var(--dim)" data-next-food-qty>${nextFood.qty}x · +${_foodHeal(nextFood.heal)} HP</span>
               `;
               foodDisplay.appendChild(newRow);
             }
@@ -3744,7 +4096,7 @@ function fightTick(){
   
   
   let totalRegen = 0;
-  if(game.equip.pet && game.hp < game.maxHp){
+  if(game.equip.pet && game.hp < game.maxHp && !_xmFight()){
     const _pet = getPetDef(game.equip.pet);
     if(_pet && _pet.bonus && _pet.bonus.hp_per_tick) totalRegen += _pet.bonus.hp_per_tick;
   }
@@ -3785,12 +4137,15 @@ function fightTick(){
     baseDmg=Math.floor(baseDmg*(1+pb.boss_dmg));
   }
   baseDmg=Math.floor(baseDmg*getBestiaryDmgMult(currentFight.name));
-  baseDmg=Math.floor(baseDmg*getWeatherDmgMult()*getCandyDmgMult()); 
+  baseDmg=Math.floor(baseDmg*getWeatherDmgMult()*getCandyDmgMult()*getHallDmgMult()); 
   baseDmg+=getPetFlatDmg(); 
+  const _hunt = window.HUNT ? HUNT.hitMult() : null;   
+  if(_hunt && _hunt.m !== 1) baseDmg = Math.floor(baseDmg * _hunt.m);
   currentFight.currentHp-=baseDmg;
-  showDamage(baseDmg,'dealt');
-  if(game.combatEffects!==false) triggerCombatEffect(game.combatStyle||'melee', baseDmg);
-  if(currentTab==='combat') sfxCombat(game.combatStyle||'melee');   
+  showDamage(baseDmg,'dealt',_hunt && _hunt.heart ? '#a3e635' : null);
+  const _fxStyle = _xmCls() || game.combatStyle || 'melee';   
+  if(game.combatEffects!==false) triggerCombatEffect(_fxStyle, baseDmg);
+  if(currentTab==='combat') sfxCombat(_fxStyle);   
 
   
   if(lifestealPct>0&&game.hp<game.maxHp){
@@ -3816,6 +4171,9 @@ function fightTick(){
   if(currentFight.currentHp<=0 && !currentFight._worldBoss){
     
     isProcessingDeath = true;
+    
+    
+    const _killAt = performance.now();
     
     
     currentFight.currentHp = 0;
@@ -3850,27 +4208,34 @@ function fightTick(){
           _spawnKillFX(fxArena, cx, cy);
         }
       }
+      const _ser = _fightSerial;
+      _pendingKill = currentFight;
       setTimeout(() => {
         
-        onMonsterKill(currentFight);
+        _payPendingKill();
+        if(_fightSerial !== _ser) return;   
         
         if(game.autoFight){
           
-          const monsterName = document.querySelector('.monster-display-name');
-          const monsterIcon = document.querySelector('.monster-display-icon');
-          if(monsterName){
-            monsterName.textContent = tHud('Walking to next monster...');
-            monsterName.style.color = 'var(--dim)';
-          }
-          if(monsterIcon){
-            monsterIcon.style.opacity = '0.3'; 
-          }
+          const delay = (1000 + Math.random() * 1000) * getZoneWalkMult(_fightZoneOf(currentFight));
           
           
-          const delay = (1000 + Math.random() * 1000) * getZoneWalkMult(game.zone);
+          if(delay >= 250){
+            const monsterName = document.querySelector('.monster-display-name');
+            const monsterIcon = document.querySelector('.monster-display-icon');
+            if(monsterName){
+              monsterName.textContent = tHud('Walking to next monster...');
+              monsterName.style.color = 'var(--dim)';
+            }
+            if(monsterIcon){
+              monsterIcon.style.opacity = '0.3'; 
+            }
+          }
           setTimeout(() => {
+            if(_fightSerial !== _ser) return;   
             isProcessingDeath = false;
             if(!currentFight) return; 
+            if(fightInterval){ clearInterval(fightInterval); fightInterval = null; }   
             currentFight={...currentFight,currentHp:currentFight.hp};
             fightInterval=setInterval(fightTick,600);
             
@@ -3879,7 +4244,7 @@ function fightTick(){
             updateHeader();
             updateStatusBanner();
             if(currentTab==='combat')renderTab('combat');
-          }, delay);
+          }, Math.max(0, _killAt + 800 + delay - performance.now()));
         }else{
           isProcessingDeath = false;
           endFight();
@@ -3894,14 +4259,18 @@ function fightTick(){
       onMonsterKill(currentFight);
       if(game.autoFight){
         
-        const delay = 800 + (1000 + Math.random() * 1000) * getZoneWalkMult(game.zone);
+        const delay = 800 + (1000 + Math.random() * 1000) * getZoneWalkMult(_fightZoneOf(currentFight)), _ser = _fightSerial;
         setTimeout(() => {
+          if(_fightSerial !== _ser) return;   
           isProcessingDeath = false;
           if(!currentFight) return; 
           if(fightInterval){ clearInterval(fightInterval); fightInterval = null; }
           currentFight={...currentFight,currentHp:currentFight.hp};
           fightInterval=setInterval(fightTick,600);
-        }, delay);
+          
+          
+          if(currentTab==='combat') renderTab('combat');
+        }, Math.max(0, _killAt + delay - performance.now()));
       }else{
         isProcessingDeath = false;
         endFight();
@@ -3915,7 +4284,7 @@ function fightTick(){
   
   
   
-  let penetrationChance = currentFight.atk / (currentFight.atk + stats.def * 0.43);
+  let penetrationChance = _swingPen(currentFight, stats.def);
   let attackPenetrates = Math.random() < penetrationChance;
   
   let eDmg = 0;
@@ -3924,10 +4293,11 @@ function fightTick(){
     
     const rollMin = Math.floor(currentFight.str * 0.42);
     const rollMax = Math.floor(currentFight.str * 0.58);
-    let defEffectiveness = (stats.def * 0.25) / (stats.def * 0.25 + 100 + currentFight.str * 0.20);
+    let defEffectiveness = _swingCut(currentFight, stats.def);
     const floorDmg = Math.max(1, Math.floor(currentFight.str * 0.04));
     const roll = rand(rollMin, rollMax);
     eDmg = Math.max(floorDmg, Math.floor(roll * (1 - defEffectiveness)));
+    if(window.HUNT && currentFight._hon) eDmg = Math.max(1, Math.floor(eDmg * HUNT.swingMult()));   
     _rawEDmg = eDmg; 
     
     
@@ -3946,7 +4316,7 @@ function fightTick(){
   if(_shieldedAmt>0) showDamage(_shieldedAmt,'shield');
   else if(eDmg===0) showDamage(0,'shield');
   if(game.combatEffects!==false) triggerEnemyAttackFX();
-  if(currentTab==='combat' && game.combatStyle!=='magic') sfxCombat(eDmg===0 ? 'block' : _shieldedAmt>0 ? 'shield' : 'hurt', null, eDmg/game.maxHp);   
+  if(currentTab==='combat' && (_xmCls() || game.combatStyle)!=='magic') sfxCombat(eDmg===0 ? 'block' : _shieldedAmt>0 ? 'shield' : 'hurt', null, eDmg/game.maxHp);   
 
   
   
@@ -3956,6 +4326,9 @@ function fightTick(){
     render();
     return;
   }
+
+  
+  if(game.hp<=0 && window.HUNT && HUNT.onFall()) return;
 
   
   if(game.hp<=0){
@@ -4054,12 +4427,12 @@ function fightTick(){
   }
   saveGame();
 }
-function beginFight(m){currentFight={...m,currentHp:m.hp};isProcessingDeath=false;pending=null;if(m._worldBoss)window._wbTicksLeft=m.attemptTicks;}
+function beginFight(m){_fightSerial++;_pendingKill=null;currentFight={...m,currentHp:m.hp};if(env.hunt?.().enabled)currentFight._hon=true;isProcessingDeath=false;pending=null;if(m._worldBoss)window._wbTicksLeft=m.attemptTicks;}
 function activeStep(){pending=null;fightTick();return {delay:pending?.delay||0,dead:env.stop==='death',monsterHp:currentFight?.currentHp||0};}
 function resumeFight(){const p=pending;pending=null;if(p) p.fn();return {delay:pending?.delay||0,pending:!!pending};}
-return {potionKind,potionOn,getPotion,potionValue,potionMsLeft,_potionFromCharges,_potionUse,getPetDef,equippedSkillPetBonus,getPrayerBonuses,isUsingMagic,isUsingRanged,getCombatStyle,getPlayerStats,getMaxHit,getMinHitFrac,getMinHit,getHitRangeVs,_maxIncomingHit,getPetFlatDmg,getPetWalkSpeed,getPetGoldBoost,getPetBoneDouble,getLuckMultiplier,vampireSetCount,vampireSetBonus,museumUnlocked,lodgeUnlocked,getBestiaryBonus,getBestiaryDropMult,getBestiaryDmgMult,getBestiaryDefMult,getZoneWalkReduction,getZoneBossWalkReduction,getZoneWalkReductionTotal,getZoneWalkMult,getMuseumRarity,getMuseumBonus,_isKeptFood,_autoEatFoods,getBestFood,_isKeptAmmo,_isKeptAmmoTier,_ammoTiers,_ammoPickTier,_dropKeptAmmo,_offlineConsumeAmmo,_slotRune,_ammoSwitch,collectionMuseumBonus,beginFight,activeStep,resumeFight,env,game};
+return {getXPMultiplier,getGearSkillingBonus,talentLevel,getTalentBonus,getHallBonus,getHallDmgMult,potionKind,potionOn,getPotion,potionValue,potionMsLeft,_potionFromCharges,_potionUse,getPetDef,equippedSkillPetBonus,getPrayerBonuses,isUsingMagic,isUsingRanged,getCombatStyle,getPlayerStats,getMaxHit,getMinHitFrac,getMinHit,getHitRangeVs,_maxIncomingHit,getPetFlatDmg,getPetWalkSpeed,getPetGoldBoost,getPetBoneDouble,getLuckMultiplier,vampireSetCount,vampireSetBonus,museumUnlocked,lodgeUnlocked,getBestiaryBonus,getBestiaryDropMult,getBestiaryDmgMult,getBestiaryDefMult,getZoneWalkReduction,getZoneBossWalkReduction,getZoneWalkReductionTotal,getZoneWalkMult,_fightZoneOf,getMuseumRarity,getMuseumBonus,_isKeptFood,_autoEatFoods,getBestFood,_isKeptAmmo,_isKeptAmmoTier,_ammoTiers,_ammoPickTier,_dropKeptAmmo,_offlineConsumeAmmo,_slotRune,_ammoSwitch,_ammoStep,_recolorLine,_prayerBonusesRaw,_petB,_swingPen,_swingCut,_xmMon,_isXmasFood,_foodOk,_foodHeal,collectionMuseumBonus,beginFight,activeStep,resumeFight,env,game};
 }
-const API={CC_TIERS,RARITIES,EQUIPMENT,MONSTERS,ZONES,POTIONS,POTION_MINUTES,POTION_KIND,FOOD_HEALS,BONE_TYPES,EVENT_PETS,BOSS_PETS,SKILL_PETS,MONSTER_PETS,PRAYERS,TOME_UNLOCKED_PRAYERS,BESTIARY_TIERS,WORLD_BOSS,ASHLYN_CHEST_SIZES,MUSEUM_TIER_MULT,MUSEUM_BASE,MUSEUM_CAP,MUSEUM_DEF_CAP,MUSEUM_DR_CAP,FORGE_MATERIAL_TIER,ASSET_PATHS,PNG_ICONS,SVG,MONSTER_TINTS,CANDY_KINDS,CANDY_TIERS,CANDY_TIER_AURA,WEATHERS,SEASONS,CANDY_DEFS,getLevel,getXPFor,hpPerDefLvl,getMaxHpFor,getRarityByTier,getItemMaterialTier,museumRarityFactor,museumFamilies,museumWeaponMult,getPngPath,icon,itemIcon,monsterIcon,candyIcon,wbChestFor,wbCacheChance,ashlynChestSize,isAshlynChest,create};
+const API={TALENTS,CC_TIERS,RARITIES,EQUIPMENT,MONSTERS,ZONES,POTIONS,POTION_MINUTES,POTION_KIND,FOOD_HEALS,BONE_TYPES,EVENT_PETS,BOSS_PETS,SKILL_PETS,MONSTER_PETS,PRAYERS,TOME_UNLOCKED_PRAYERS,BESTIARY_TIERS,WORLD_BOSS,ASHLYN_CHEST_SIZES,MUSEUM_TIER_MULT,MUSEUM_BASE,MUSEUM_CAP,MUSEUM_DEF_CAP,MUSEUM_DR_CAP,FORGE_MATERIAL_TIER,ASSET_PATHS,PNG_ICONS,SVG,MONSTER_TINTS,CANDY_KINDS,CANDY_TIERS,CANDY_TIER_AURA,WEATHERS,SEASONS,XMAS_TIER_AURA,XMAS_TREATS,CANDY_DEFS,getLevel,getXPFor,hpPerDefLvl,getMaxHpFor,getRarityByTier,getItemMaterialTier,museumRarityFactor,museumFamilies,museumWeaponMult,getPngPath,icon,itemIcon,monsterIcon,candyIcon,wbChestFor,wbCacheChance,ashlynChestSize,isAshlynChest,create};
 if(typeof module!=='undefined') module.exports=API;
 root.RealmRules=API;
 })(globalThis);

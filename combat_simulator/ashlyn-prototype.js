@@ -30,7 +30,7 @@
  root.CombatEncounterPrototype=api;
  if(typeof module!=='undefined'){module.exports=api;return;}
  document.addEventListener('DOMContentLoaded',()=>{
- const isAshlyn=c=>c.zone===zone&&c.target===rules.WORLD_BOSS.id;
+ const isAshlyn=c=>c.encounterMode!=='hunter'&&c.zone===zone&&c.target===rules.WORLD_BOSS.id;
  const runCounts=[32,64,128,256];
  const mobileLayout=matchMedia('(max-width: 760px)');
  const defaultRuns=()=>mobileLayout.matches?64:128;

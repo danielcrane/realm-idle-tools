@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const M=XPPrototype,$=id=>document.getElementById(id),form=$('planner');
+  form.insertAdjacentHTML('beforeend','<details class="panel"><summary>Talents &amp; Guild Bonuses</summary>'+Progression.fields(M.defaults)+'</details>');
   const fmt=(v,max=2)=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:max}).format(v);
   const percent=v=>fmt(v*100,2)+'%';
   const elapsed=h=>{if(!h)return '0 min';if(h<1/60)return fmt(h*3600,1)+' sec';const mins=Math.ceil(h*60),days=Math.floor(mins/1440),hours=Math.floor(mins%1440/60),minutes=mins%60;return [days?days+'d':'',hours?hours+'h':'',minutes?minutes+'m':''].filter(Boolean).join(' ');};
@@ -28,12 +29,14 @@
   }
   function syncSkill(state={}){
     const skill=$('skill').value,id=M.skillId(skill),k=M.kind(skill);
+    const previousXp=state.xpPotion??$('xpPotion').value;fill('xpPotion',M.options.xpPotions.filter(p=>p.name==='None'||p.stat===(k==='divinity'?'divinity_xp':'gathering_xp_boost')),previousXp);
     fill('action',M.actions.filter(a=>a.skill===skill).map(a=>({value:a.id,label:a.name+' · Lv '+a.level+(k==='thieving'?' · '+a.category:'')})),state.action);
     fill('blessing',M.relevantBlessings(skill).map(p=>({value:p.name,label:p.name==='None'?'None':p.name+' · '+effectLabel(p.effect)+' · Div '+p.level})),state.blessing);
     fill('pet',M.relevantPets(skill).map(p=>({value:p.name,label:p.name==='None'?'None':p.name+' · '+(effectLabel(p.bonus)||p.desc)})),state.pet);
     fill('tool',[{name:'None'},...(M.data.tools[id]||[])],state.tool);
     for(const [field,slot]of Object.entries(M.slots))fill('armor'+field,M.armorOptions(skill,slot),state['armor'+field]);
     for(const el of document.querySelectorAll('[data-gather]'))el.hidden=k!=='gathering';
+    for(const el of document.querySelectorAll('[data-xp-potion]'))el.hidden=!['gathering','divinity'].includes(k);
     for(const el of document.querySelectorAll('[data-production]'))el.hidden=k!=='production';
     for(const el of document.querySelectorAll('[data-speed]'))el.hidden=!['gathering','production'].includes(k);
     $('divinityLevel').disabled=skill==='Divinity';
@@ -93,7 +96,7 @@
         ...(r.materials.length?['Inputs used: '+r.materials.map(m=>m.name+' × '+fmt(m.session,0)).join(' · ')]:[])
       ];
       $('coverage').replaceChildren(...coverage.map(t=>Object.assign(document.createElement('p'),{textContent:t})));
-      text('candy-info',(r.currentStrength===1?'Event active · full candy strength':'Outside event · half candy strength')+' at the selected UTC start. Starting bonuses: +'+percent(r.candyXp)+' XP, +'+percent(r.candySpeed)+' speed.');
+      text('candy-info','Starting bonuses at the selected UTC time: +'+percent(r.candyXp)+' XP, +'+percent(r.candySpeed)+' speed.');
       $('breakdown').replaceChildren();
       for(const [heading,factors]of [['XP Multipliers',r.xpFactors],['Speed Multipliers',r.speedFactors]]){const h=document.createElement('h3'),dl=document.createElement('dl');h.textContent=heading;dl.className='stats';rowList(dl,Object.entries(factors).map(([name,v])=>[name,fmt(v,5)+'×']));$('breakdown').append(h,dl);}
       $('warnings').replaceChildren(...r.warnings.map(w=>Object.assign(document.createElement('p'),{textContent:w})));

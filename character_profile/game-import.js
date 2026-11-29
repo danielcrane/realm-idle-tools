@@ -5,7 +5,7 @@
   const sections={skills:'Skill Levels & XP',pets:'Pets',museum:'Museum',skillingGear:'Skilling Gear',account:'Account & Unlocks',inventory:'Inventory',currentGear:'Current Gear Set (Add New Set)'};
   const petNames=new Set(M.petVariants.map(p=>p.name)),toolNames=new Set(Object.values(M.X.tools).flat().map(t=>t.name));
   const materialNames=new Set(M.X.actions.flatMap(a=>[...Object.keys(a.input||{}),...(typeof a.output==='string'?[a.output]:[])]));
-  const extraItems=['Gold','Castle Key','Fireworks','Halloween Candy','Gem Bag','Bird Nest','Empty Bird Nest','Underwater Chest','Old Boot','Rubber Ducky','Pet Whistle','Skilling Pet Whistle'];
+  const extraItems=['Alpha Heart',"Hunter's Horn",'Guild Charter','Expedition Map','Talent Reset','Gold','Castle Key','Fireworks','Halloween Candy','Snow Globe','Gem Bag','Bird Nest','Empty Bird Nest','Underwater Chest','Old Boot','Rubber Ducky','Pet Whistle','Skilling Pet Whistle'];
   const dropItems=M.monsters.flatMap(m=>(m.drops||[]).map(d=>d.item));
   const catalog=[...new Set([...materialNames,...Object.keys(R.EQUIPMENT),...toolNames,...petNames,...Object.keys(R.FOOD_HEALS),...Object.keys(R.BONE_TYPES),...Object.keys(R.POTIONS),...M.X.potions.map(p=>p.name),...Object.keys(R.CANDY_DEFS),...dropItems,...extraItems])].filter(n=>typeof n==='string').sort();
   const own=(obj,key)=>Object.hasOwn(obj,key);
@@ -17,7 +17,7 @@
   function category(n){if(n==='Gold')return 'Currency';if(petNames.has(n))return 'Pets';if(toolNames.has(n))return 'Tools';if(own(R.EQUIPMENT,n))return 'Equipment';if(own(R.FOOD_HEALS,n)||/Potion|Candy|Cake|Pie/.test(n))return 'Consumables';if(materialNames.has(n)||/Bone|Logs|Ore|Bar|Hide|Leather|Essence|Scale|Glyph/.test(n))return 'Materials';return 'Other';}
   function read(text){
     if(typeof text!=='string'||text.length>2e6)fail('Game saves must be smaller than 2 MB.');
-    let game;try{game=JSON.parse(text);}catch{fail('Choose the extracted game save JSON file.');}
+    let game;try{game=JSON.parse(text.replace(/^\uFEFF/,''));}catch{fail('Choose the extracted game save JSON file.');}
     object(game,'Save');if(game.format)fail('Use Import Backup for Character Profile backups.');
     object(game.skills,'Skills');object(game.inv,'Inventory');object(game.equip,'Equipment');
     const profile=M.defaults(),warnings=[],available=['skills','pets','inventory'];
@@ -30,7 +30,7 @@
       else if(row.rarities)row.rarities[1]=(row.rarities[1]||0)+count;
       row.quantity+=count;number(row.quantity,'quantity');
     };
-    for(const k of Object.keys(M.skills)){const xp=number(game.skills[k],M.skills[k]+' XP',false);profile.skills[k]={level:R.getLevel(xp),xp};}
+    for(const k of Object.keys(M.skills)){const xp=number(game.skills[k]??(k==='hunter'?0:undefined),M.skills[k]+' XP',false);profile.skills[k]={level:R.getLevel(xp),xp};}
     for(const [n,count] of Object.entries(game.inv))add(n,count);
     for(const [n,counts] of Object.entries(object(game.itemRarities||{},'Item rarities'))){
       // Firebase can serialize numeric rarity keys as arrays with null gaps.
@@ -67,7 +67,8 @@
     if(Array.isArray(game.bossesKilled)&&Array.isArray(game.unlockedTomes)&&game.killLog&&typeof game.vip==='boolean'&&typeof game.vip2==='boolean'&&game.communityCenter){
       available.push('account');const a=profile.account;
       const savedAt=Number.isFinite(game.lastSave)?game.lastSave:Date.now();
-      a.vip=game.vip&&(!game.vipExpiry||game.vipExpiry>savedAt);a.vipPlus=game.vip2&&(!game.vip2Expiry||game.vip2Expiry>savedAt);
+      const P=typeof module!=='undefined'?require('../maintenance/progression-model.js'):root.Progression;a.progression=P.imported(game,savedAt);
+      a.vip=!game.vipOff&&game.vip&&(!game.vipExpiry||game.vipExpiry>savedAt);a.vipPlus=!game.vipOff&&game.vip2&&(!game.vip2Expiry||game.vip2Expiry>savedAt);
       a.bosses=[...new Set(game.bossesKilled.filter(id=>Object.values(R.MONSTERS).flat().some(m=>m.boss&&m.id===id)))];
       a.tomes=[...new Set(game.unlockedTomes.filter(id=>R.TOME_UNLOCKED_PRAYERS.some(t=>t.id===id)))];
       for(const monster of M.monsters)if(own(game.killLog,monster.name))a.killLog[monster.name]=number(game.killLog[monster.name],'kill count');
@@ -81,13 +82,13 @@
     for(const [slot,n] of Object.entries(game.equip)){
       if(!n)continue;
       if(slot==='pet'){if(petNames.has(n))equipped.pet=M.canonicalPet(n);else unsupported.push(n);}
-      else if(Object.hasOwn(M.slots,slot)&&M.gearOptions('combat',null,slot).includes(n))equipped.equipment[slot]={name:n,rarity:R.EQUIPMENT[n]?.infinite?1:tier(game.equippedRarity?.[slot]??1)};
+      else if(Object.hasOwn(M.slots,slot)&&M.gearOptions('combat',null,slot).includes(n))equipped.equipment[slot]={name:n,rarity:M.fixedRarity(n)?1:tier(game.equippedRarity?.[slot]??1)};
       else unsupported.push(n);
     }
     if(game.activePrayer){if(M.blessings.some(b=>b.id===game.activePrayer))equipped.blessing=game.activePrayer;else unsupported.push('blessing '+game.activePrayer);}
     if(unsupported.length)warnings.push('Current gear set cannot be imported because these selections are not supported yet: '+unsupported.join(', ')+'. Existing sets are preserved.');
     else{
-      if(R.EQUIPMENT[equipped.equipment.weapon?.name]?.twoHand)delete equipped.equipment.shield;
+      if(!M.offHandAllowed(equipped.equipment.weapon?.name,equipped.equipment.shield?.name))delete equipped.equipment.shield;
       const check=structuredClone(profile);check.combatSets=[equipped];currentGear=M.validate(check).combatSets[0];available.push('currentGear');
     }
     const unknown=Object.keys(inventory.items).filter(n=>!catalog.includes(n));if(unknown.length)warnings.push('Items not yet listed in this page’s catalog (names and quantities are kept): '+unknown.join(', ')+'.');

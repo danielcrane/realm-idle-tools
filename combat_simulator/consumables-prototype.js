@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const styleOf=c=>R.EQUIPMENT[c.equip?.weapon]?.magic?'magic':R.EQUIPMENT[c.equip?.weapon]?.ranged?'ranged':'melee';
  const styleStats={melee:['atk_pct','str_pct'],ranged:['rng_pct'],magic:['mag_pct']};
- const sharedStats=['def_pct','damage_reduction','lifesteal','combat_xp_boost','gold_boost'];
- const relevant=c=>[...styleStats[styleOf(c)],...sharedStats];
+ const sharedStats=['def_pct','damage_reduction','lifesteal','combat_xp_boost','gold_boost','drop_rate'];
+ const relevant=c=>[...styleStats[styleOf(c)],...sharedStats,...(c.hunterStars>0?['hunt_damage']:[])];
  const canonicalPotions=[],potionAliases=new Map(),effectNames=new Map();
  for(const [name,p] of Object.entries(R.POTIONS)){
   const key=JSON.stringify([p.stat,p.value,p.flat||0,p.duration,p.attacks]);

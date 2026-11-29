@@ -9,7 +9,7 @@ function icon(name,type='items',size=24){const art=D.icons[type]?.[name];if(!art
 function rate(r){return r.p===undefined?esc(r.rate||'See source notes'):num(r.p*100)+'%<small>'+esc(r.basis)+'</small>';}
 function quantity(r){if(r.quantity)return esc(r.quantity);if(!r.q)return '—';return r.q[0]===r.q[1]?num(r.q[0]):num(r.q[0])+'–'+num(r.q[1]);}
 function facts(r){const minimum=D.rarities.find(x=>x.tier===r.minRarity);return '<dl class="source-facts"><div><dt>'+(r.category==='Shops'?'Cost / Availability':'Base Rate')+'</dt><dd>'+rate(r)+'</dd></div><div><dt>Quantity'+(r.q&&r.p!==undefined?' When Awarded':'')+'</dt><dd>'+quantity(r)+(r.offlineQty!=null&&r.q[0]!==r.q[1]?'<small>Offline average: '+r.offlineQty+'</small>':'')+'</dd></div></dl>'+(minimum?'<p class="minimum-rarity">Guaranteed minimum: <strong>'+esc(minimum.name)+' (Tier '+minimum.tier+')</strong> from this source.</p>':'')+(r.note?'<p class="source-note">'+esc(r.note)+'</p>':'');}
-function statValue(s){return s.format==='mult'?'×'+num(s.value):s.format==='percent'?(s.value>=0?'+':'−')+num(Math.abs(s.value)*100)+'%':'+'+num(s.value);}
+function statValue(s){return s.format==='mult'?'×'+num(s.value):s.format==='percent'?(s.value>=0?'+':'−')+num(s.key.startsWith('hunt_')?Math.round(Math.abs(s.value)*1000+1e-6)/10:Math.abs(s.value)*100)+'%':'+'+num(s.value);}
 function setBonus(b){
  const parts=[];if(b.statMult>1)parts.push('+'+num((b.statMult-1)*100)+'% active-style combat stats');if(b.lifesteal)parts.push('+'+num(b.lifesteal*100)+'% lifesteal');if(b.speed)parts.push('+'+num(b.speed*100)+'% gathering speed');
  if(b.perk?.wc_triple)parts.push(num(b.perk.wc_triple*100)+'% chance for triple logs');
@@ -45,8 +45,9 @@ function renderList(){
  $('more').hidden=matches.length<=limit;$('more').textContent='Show More ('+Math.max(0,matches.length-limit)+' remaining)';
 }
 function renderSources(){
- $('item-description').textContent=D.descriptions[selected]||'';
- $('item-description').hidden=!D.descriptions[selected];
+ const sale=D.saleValues?.[selected],gearSale=D.gearSaleValues?.[selected]||D.toolSaleValues?.[selected],saleTier=gearTiers.get(selected)||1;
+ $('item-description').textContent=(D.descriptions[selected]||'')+(sale?' Supply Shop sale value: '+num(sale)+' gold per item before transaction rounding.':gearSale?' Supply Shop sale value at '+(D.rarities.find(r=>r.tier===saleTier)?.name||'Common')+': '+num(gearSale[saleTier-1])+' gold.':'');
+ $('item-description').hidden=!$('item-description').textContent;
  renderGear();
  const rows=groups.get(selected)||[],loot=contents.get(selected);
  if(!loot)view='sources';
@@ -75,7 +76,7 @@ $('items').onclick=event=>{const btn=event.target.closest('[data-item]');if(!btn
 $('sources').onclick=event=>{const chest=event.target.closest('[data-container]');if(chest){navigate(chest.dataset.container,'contents');return;}const item=event.target.closest('[data-ingredient]');if(item)navigate(item.dataset.ingredient);};
 $('item-views').onclick=event=>{const btn=event.target.closest('[data-view]');if(!btn)return;view=btn.dataset.view;renderSources();$('item-views').querySelector('[data-view="'+view+'"]').focus({preventScroll:true});};
 $('gear-details').onclick=event=>{if(event.target.closest('#gear-rarity'))openRarity();const item=event.target.closest('[data-set-item]');if(item)navigate(item.dataset.setItem);};
-$('rarity-choices').onclick=event=>{const btn=event.target.closest('[data-rarity-choice]');if(!btn||btn.disabled)return;gearTiers.set(selected,Number(btn.dataset.rarityChoice));$('rarity-picker').close();renderGear();$('gear-rarity').focus();};
+$('rarity-choices').onclick=event=>{const btn=event.target.closest('[data-rarity-choice]');if(!btn||btn.disabled)return;gearTiers.set(selected,Number(btn.dataset.rarityChoice));$('rarity-picker').close();renderSources();$('gear-rarity').focus();};
 $('rarity-close').onclick=()=>{$('rarity-picker').close();$('gear-rarity')?.focus();};
 $('rarity-picker').addEventListener('cancel',()=>setTimeout(()=>$('gear-rarity')?.focus(),0));
 $('more').onclick=()=>{limit+=50;renderList();};$('clear').onclick=()=>{$('search').value='';$('kind').value='all';$('category').value='all';limit=50;filter();};

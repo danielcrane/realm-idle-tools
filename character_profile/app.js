@@ -95,13 +95,18 @@
     for(const [key,label] of [['atk','ATK'],['str','STR'],['def','DEF'],['rng','RNG'],['rngBonus','Flat RNG'],['magic','MAG']])if(e[key])parts.push(label+' +'+fmt(Math.floor(e[key]*mult)));
     for(const [key,label,scale] of [['magicMult','MAG','magicScale'],['rangedMult','RNG','rangedScale'],['meleeMult','Melee','meleeScale']])if(e[key])parts.push(label+' ×'+fmt(e[key]+(mult-1)*(e[scale]||0),3));
     for(const [key,label] of [['lifesteal','lifesteal'],['drPenalty','DR penalty'],['minHit','minimum hit']])if(e[key])parts.push(fmt(e[key]*100,1)+'% '+label);
+    if(e.hunterLvl){
+      const labels={dmg:'hunt damage',dr:'less hunt damage taken',xp:'Hunter XP',shards:'Mutation Shards'};
+      const bonus=Progression.hunterGearBonuses(name,mult).map(([kind,value])=>fmt(value*100,2)+'% '+labels[kind]);
+      parts.push('Hunter Lv. '+e.hunterLvl,...bonus);
+    }
     if(e.twoHand)parts.push('Two-handed');if(e.infinite)parts.push('Infinite');
     return parts.join(' · ')||'No direct combat stats';
   }
   function combatGearTile(set,slot){
     const item=set.equipment[slot],r=item?R.getRarityByTier(item.rarity):{name:'None',color:'#a0b0b0'};
     const weapon=R.EQUIPMENT[set.equipment.weapon?.name],blocked=slot==='shield'&&weapon?.twoHand&&!weapon.ranged;
-    return `<div class="skilling-gear combat-gear ${item?'':'unselected'}" style="--rarity-color:${r.color}"><button class="skilling-gear-face" data-combat-pick="${slot}" aria-label="${M.slots[slot]}: ${esc(item?.name||'None')}" aria-haspopup="dialog" ${blocked?'disabled':''}><span class="slot-label">${M.slots[slot]}</span>${item?itemArt(item.name):'<span class="empty-gear-icon" aria-hidden="true">＋</span>'}<b class="skilling-gear-name">${esc(item?.name||(blocked?'Two-Handed Weapon Equipped':'Choose Gear'))}</b></button>${item?`<button class="gear-rarity" data-combat-rarity="${slot}" aria-label="${M.slots[slot]} rarity: ${r.name}" aria-haspopup="dialog" ${R.EQUIPMENT[item.name]?.infinite?'disabled title="Infinite runes use Common rarity"':''}><span>${r.name}</span><span aria-hidden="true">⌄</span></button><small class="combat-gear-stats">${esc(combatGearDescription(item.name,item.rarity))}</small>`:''}</div>`;
+    return `<div class="skilling-gear combat-gear ${item?'':'unselected'}" style="--rarity-color:${r.color}"><button class="skilling-gear-face" data-combat-pick="${slot}" aria-label="${M.slots[slot]}: ${esc(item?.name||'None')}" aria-haspopup="dialog" ${blocked?'disabled':''}><span class="slot-label">${M.slots[slot]}</span>${item?itemArt(item.name):'<span class="empty-gear-icon" aria-hidden="true">＋</span>'}<b class="skilling-gear-name">${esc(item?.name||(blocked?'Two-Handed Weapon Equipped':'Choose Gear'))}</b></button>${item?`<button class="gear-rarity" data-combat-rarity="${slot}" aria-label="${M.slots[slot]} rarity: ${r.name}" aria-haspopup="dialog" ${M.fixedRarity(item.name)?'disabled title="Infinite runes use Common rarity"':''}><span>${r.name}</span><span aria-hidden="true">⌄</span></button><small class="combat-gear-stats">${esc(combatGearDescription(item.name,item.rarity))}</small>`:''}</div>`;
   }
   function renderSets(kind){
     if(kind==='skilling'){renderSkillingGear();return;}
@@ -117,11 +122,11 @@
   function openCombatPicker(slot,mode='gear'){
     if(!validDraft())return;const set=currentSet('combat');if(!set)return;
     const weapon=R.EQUIPMENT[set.equipment.weapon?.name];if(slot==='shield'&&weapon?.twoHand&&!weapon.ranged)return;
-    if(mode==='rarity'&&(!set.equipment[slot]||R.EQUIPMENT[set.equipment[slot].name]?.infinite))return;
+    if(mode==='rarity'&&(!set.equipment[slot]||M.fixedRarity(set.equipment[slot].name)))return;
     combatPicker={setId:set.id,slot,mode,filter:'all'};
     $('combat-picker-context').textContent=set.name+(mode==='rarity'?' · '+set.equipment[slot].name:'');
     $('combat-picker-title').textContent=mode==='rarity'?'Choose Rarity':slot==='pet'?'Choose a Companion':slot==='blessing'?'Choose a Blessing':'Choose '+M.slots[slot];
-    $('combat-picker-controls').innerHTML=mode==='rarity'?'':`<label class="picker-search">Search ${slot==='pet'?'Pets':slot==='blessing'?'Blessings':'Gear'}<input id="combat-search" type="search" placeholder="Search choices…"></label>${!['pet','blessing'].includes(slot)?'<div class="combat-filters" role="group" aria-label="Combat Style">'+['all','melee','ranged','magic'].map(f=>`<button data-combat-filter="${f}" aria-pressed="${f==='all'}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')+'</div>':''}<p class="note">${slot==='pet'?'Choose from pets marked as owned in your profile.':slot==='blessing'?'Availability uses your Divinity level and unlocked tomes.':'A–Z · Stats include the current slot rarity. Set rarity on the equipped item.'}</p>`;
+    $('combat-picker-controls').innerHTML=mode==='rarity'?'':`<label class="picker-search">Search ${slot==='pet'?'Pets':slot==='blessing'?'Blessings':'Gear'}<input id="combat-search" type="search" placeholder="Search choices…"></label>${!['pet','blessing'].includes(slot)?'<div class="combat-filters" role="group" aria-label="Gear Filter">'+['all','melee','ranged','magic','hunter'].map(f=>`<button data-combat-filter="${f}" aria-pressed="${f==='all'}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')+'</div>':''}<p class="note">${slot==='pet'?'Choose from pets marked as owned in your profile.':slot==='blessing'?'Availability uses your Divinity level and unlocked tomes.':'A–Z · Stats include the current slot rarity. Set rarity on the equipped item.'}</p>`;
     renderCombatChoices();$('combat-picker').showModal();
     ($('combat-search')||$('combat-picker-items').querySelector('[aria-pressed="true"]')||$('combat-picker-items').querySelector('button')).focus();
   }
@@ -135,8 +140,8 @@
     if(slot==='pet')rows=M.pets.map(p=>({value:p.name,name:p.name,search:p.variants.map(v=>v.name).join(' '),desc:plain(p.desc),art:'<span class="picker-pet-icons">'+p.variants.map(v=>art(v.icon,32).replace(/alt="[^"]*"/g,`alt="${esc(v.name)}"`)).join('')+'</span>',disabled:!profile.pets.includes(p.name)&&set.pet!==p.name,hint:profile.pets.includes(p.name)?'Owned':'Not marked as owned'}));
     else if(slot==='blessing')rows=M.blessings.map(b=>({value:b.id,name:'Lv. '+b.level+' · '+b.name,desc:plain(b.desc),art:art('divinity',34),disabled:!M.blessingAvailable(profile,b.id),hint:M.blessingAvailable(profile,b.id)?'':'Locked · Requires Divinity or an unlocked tome'}));
     else rows=M.gearOptions('combat',null,slot).filter(name=>slot!=='shield'||M.offHandAllowed(set.equipment.weapon?.name,name)).filter(name=>{
-      const e=R.EQUIPMENT[name];return filter==='all'||(filter==='magic'?(e.magic||e.magicMult):filter==='ranged'?(e.ranged||e.rng||e.rngBonus||e.quiver):(!e.magic&&!e.magicMult&&!e.ranged&&!e.quiver&&!e.rngBonus));
-    }).map(name=>({value:name,name,desc:combatGearDescription(name,R.EQUIPMENT[name].infinite?1:tier),art:itemArt(name)}));
+      const e=R.EQUIPMENT[name];return filter==='all'||(filter==='hunter'?!!e.hunterLvl:filter==='magic'?(e.magic||e.magicMult):filter==='ranged'?(e.ranged||e.rng||e.rngBonus||e.quiver):(!e.magic&&!e.magicMult&&!e.ranged&&!e.quiver&&!e.rngBonus));
+    }).map(name=>({value:name,name,desc:combatGearDescription(name,M.fixedRarity(name)?1:tier),art:itemArt(name)}));
     const query=($('combat-search')?.value||'').toLowerCase().trim();rows=rows.filter(r=>(r.name+' '+r.desc+' '+(r.search||'')).toLowerCase().includes(query));
     const selected=slot==='pet'?set.pet:slot==='blessing'?set.blessing:item?.name||'';
     el.innerHTML=`<button class="gear-choice" data-combat-choice="" aria-pressed="${!selected}"><span class="empty-gear-icon" aria-hidden="true">−</span><span><b>None</b><small>Leave this slot empty</small></span></button>`+rows.map(r=>`<button class="gear-choice" data-combat-choice="${esc(r.value)}" aria-pressed="${r.value===selected}" ${r.disabled?'disabled':''}>${r.art}<span><b>${esc(r.name)}</b><small>${esc(r.desc)}</small>${r.hint?`<small>${esc(r.hint)}</small>`:''}</span></button>`).join('')+(rows.length?'':'<p class="note">No matching choices.</p>');
@@ -150,6 +155,7 @@
   function renderAccount(){
     const a=profile.account,vip=(a.vip?.25:0)+(a.vipPlus?.5:0);
     $('account-fields').innerHTML=`<div class="panel"><h3>VIP Membership</h3><div class="two-col">${[['vip','VIP','+25% XP and combat luck'],['vipPlus','VIP+','+50% XP and combat luck']].map(([key,label,desc])=>`<label class="vip-card check"><span class="star" aria-hidden="true">★</span><span><b>${label}</b><small>${desc}</small></span><input data-edit="vip" data-key="${key}" type="checkbox" ${a[key]?'checked':''}></label>`).join('')}</div><p class="note">Combined VIP bonus: +${fmt(vip*100)}% XP and combat luck. Both memberships can be recorded independently.</p></div><div class="panel community-panel"><h3>Community Centre</h3><div class="community-control">${art('communitycenter',34)}<label for="community-tier">Current Progress</label><output id="community-value" for="community-tier">${a.communityTier*25}%</output></div><input id="community-tier" class="community-slider" type="range" min="0" max="4" step="1" value="${a.communityTier}" data-edit="community" aria-label="Community Centre progress" aria-valuetext="${a.communityTier*25}%" style="--community-fill:${a.communityTier*25}%"><div class="community-ticks" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span>${n}%</span>`).join('')}</div><div class="milestones">${R.CC_TIERS.map((t,i)=>`<div class="milestone ${i<a.communityTier?'active':''}"><strong>${i<a.communityTier?'✓ ':''}${(i+1)*25}%</strong>${esc(t.label)}</div>`).join('')}</div><p class="note">This records the currently active tier, not personal donations. Community progress can change; update it when the in-game tier changes.</p></div><div class="panel"><h3>Boss Clears & Unlocks</h3><div class="boss-grid">${Object.entries(R.ZONES).map(([id,z])=>({...z,bossId:(R.MONSTERS[id]||[]).find(m=>m.boss)?.id})).filter(z=>z.bossId).map(z=>`<label class="check"><input data-edit="boss" data-boss="${z.bossId}" type="checkbox" ${a.bosses.includes(z.bossId)?'checked':''}>${esc(z.name)}</label>`).join('')}</div><div class="unlock-status"><span>Hunter’s Lodge: ${a.bosses.includes('meadow_boss')?'Unlocked':'Locked · Clear the Meadow Boss'}</span><span>Museum: ${a.bosses.includes('dungeon_boss')?'Unlocked':'Locked · Clear the Dungeon Boss'}</span></div></div><div class="panel"><h3>Unlocked Blessing Tomes</h3><p class="muted">Ordinary blessings use your Divinity level. Mark additional tomes you have unlocked here.</p>${R.TOME_UNLOCKED_PRAYERS.map(t=>`<label class="check"><input data-edit="tome" data-tome="${t.id}" type="checkbox" ${a.tomes.includes(t.id)?'checked':''}>${esc(t.name)}</label>`).join('')}</div><div class="panel"><h3>Hunter’s Lodge & Bestiary</h3><p class="muted">Record kills per monster. Entries are retained while the Lodge is locked.</p><label class="inline-input">Zone<select id="lodge-zone">${options(Object.values(R.ZONES).map(z=>[z.id,z.name]),zone)}</select></label><div id="lodge-rows"></div></div>`;
+    $('account-fields').insertAdjacentHTML('afterbegin','<div class="panel"><h3>Talents &amp; Guild Bonuses</h3>'+Progression.fields(a.progression,'profile')+'</div>');
     renderLodge();
   }
   function renderSkillingGear(){
@@ -232,7 +238,7 @@
     if(['set-pet','set-blessing'].includes(type))render=()=>{$(kind+'-sets').querySelector('.set-warnings').innerHTML=M.warnings(profile,currentSet(kind)).map(w=>`<p class="warning">${esc(w)}</p>`).join('');};
     if(type==='museum-bonus')render=renderMuseumBonuses;
     if(type==='museum-rarity')render=()=>{renderMuseumBonuses();preserveFocus(renderMuseumCollection,el);};
-    if(['vip','community','boss','tome'].includes(type))render=()=>{preserveFocus(renderAccount,el);renderMuseum();renderSets('combat');renderSets('skilling');};
+    if(['vip','community','boss','tome','progression'].includes(type))render=()=>{preserveFocus(renderAccount,el);renderMuseum();renderSets('combat');renderSets('skilling');};
     if(type==='pet')render=()=>{preserveFocus(renderPets,el);renderSets('combat');renderSets('skilling');};
     if(type==='kills')render=()=>{const tier=R.BESTIARY_TIERS.filter(t=>number>=t.kills).at(-1);el.closest('.lodge-row').querySelector('.note').textContent=tier?'Tier '+tier.label:'—';};
     const ok=commit(p=>{
@@ -246,13 +252,14 @@
         case 'set-name':s.name=value;break;
         case 'set-skill':s.skill=value;s.tool=null;for(const slot of Object.keys(s.equipment))if(!M.setSlots(kind,value).includes(slot)||!M.gearOptions(kind,value,slot).includes(s.equipment[slot].name))delete s.equipment[slot];break;
         case 'gear':{
-          const item=value?{name:value,rarity:R.EQUIPMENT[value]?.infinite?1:(d.slot==='tool'?s.tool:s.equipment[d.slot])?.rarity||1}:null;
+          const item=value?{name:value,rarity:M.fixedRarity(value)?1:(d.slot==='tool'?s.tool:s.equipment[d.slot])?.rarity||1}:null;
           if(d.slot==='tool')s.tool=item;else if(item)s.equipment[d.slot]=item;else delete s.equipment[d.slot];
           if(d.slot==='weapon'&&!M.offHandAllowed(value,s.equipment.shield?.name))delete s.equipment.shield;break;
         }
         case 'rarity':(d.slot==='tool'?s.tool:s.equipment[d.slot]).rarity=number;break;
         case 'set-pet':s.pet=value;break;
         case 'set-blessing':s.blessing=value;break;
+        case 'progression':p.account.progression[d.key]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'?value:number;break;
         case 'vip':p.account[d.key]=el.checked;break;
         case 'community':p.account.communityTier=number;break;
         case 'boss':p.account.bosses=toggle(p.account.bosses,d.boss,el.checked);break;
@@ -277,7 +284,7 @@
         const name=d.combatChoice;
         if(slot==='pet'){if(name&&!p.pets.includes(name)&&set.pet!==name)throw new Error('Mark this pet as owned first.');set.pet=name;}
         else if(slot==='blessing'){if(!M.blessingAvailable(p,name))throw new Error('This blessing is locked.');set.blessing=name;}
-        else{if(name)set.equipment[slot]={name,rarity:R.EQUIPMENT[name]?.infinite?1:set.equipment[slot]?.rarity||1};else delete set.equipment[slot];if(slot==='weapon'&&!M.offHandAllowed(name,set.equipment.shield?.name))delete set.equipment.shield;}
+        else{if(name)set.equipment[slot]={name,rarity:M.fixedRarity(name)?1:set.equipment[slot]?.rarity||1};else delete set.equipment[slot];if(slot==='weapon'&&!M.offHandAllowed(name,set.equipment.shield?.name))delete set.equipment.shield;}
       },()=>renderSets('combat'));
       if(ok)$('combat-picker').close();return;
     }
