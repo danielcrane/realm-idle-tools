@@ -30,22 +30,17 @@
       item.className='treat-guide-item';
       const name=document.createElement('strong');
       name.textContent=effect.name;
-      const bonus=document.createElement('span');
-      bonus.className='treat-guide-bonus';
-      bonus.textContent='+'+effect.pct+'% '+effect.effect;
-      const copy=document.createElement('div');
-      copy.append(name,bonus);
-      if(effect.successPct){
-        const success=document.createElement('small');
-        success.textContent='+'+effect.successPct+' percentage points to thieving success';
-        copy.append(success);
+      const bonuses=['+'+effect.pct+'% '+effect.effect];
+      if(effect.successPct)bonuses.push('+'+effect.successPct+'% Thieving Success');
+      const list=document.createElement('div');
+      list.className='treat-guide-bonuses';
+      for(const text of bonuses){
+        const bonus=document.createElement('span');
+        bonus.className='treat-guide-bonus';
+        bonus.textContent=text;
+        list.append(bonus);
       }
-      if(effect.name==='Hot Cocoa'){
-        const note=document.createElement('small');
-        note.textContent='Damage bonus applies outside Winter Wonderland.';
-        copy.append(note);
-      }
-      item.append(artwork(winter.icons[effect.name],36),copy);
+      item.append(artwork(winter.icons[effect.name],36),name,list);
       return item;
     }));
   }
