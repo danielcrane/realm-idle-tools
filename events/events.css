@@ -112,6 +112,11 @@
 .winter-rules-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
 .winter-rules article{background:var(--raised);border-radius:9px;padding:15px}
 .winter-rules article p{font-size:.9rem;color:var(--muted)}
+.winter-pet-list{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--border);display:grid;gap:9px}
+.winter-pet-list li{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:9px}
+.winter-pet-list img{align-self:center}
+.winter-pet-list strong,.winter-pet-list span{display:block;font-size:.83rem;line-height:1.4}
+.winter-pet-list span{color:var(--muted)}
 .winter-main footer{padding:4px 0 24px;color:var(--muted);font-size:.82rem}
 @media(max-width:760px){.winter-hero{grid-template-columns:1fr minmax(90px,.48fr)}.hero-globe{width:54px;height:54px;right:0}.hero-art{min-height:120px}.winter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:920px){
