@@ -25,12 +25,17 @@
  }
  const huntStarCap=level=>Math.min(10,1+Math.floor(level/13));
  const typicalHuntKills=hp=>D.hunter.size*Math.max(60,Math.min(250,Math.round(1200000/hp/10)*10));
+ const huntBaseXP=(xp,stars)=>Math.max(1,Math.round(xp*D.hunter.xpShare*D.hunter.multipliers[stars]));
+ function huntPoints(master,stars,pointXP,{lengthRatio=1,trophy=false,masterPerk=false}={}){
+  const floor=(master.pts+stars)*D.hunter.size*lengthRatio;
+  return Math.floor(Math.max(floor,Math.floor(pointXP/2500))*(1+(trophy?.1:0)+(masterPerk?.1:0)));
+ }
  function hunterGearBonuses(name, rarityMultiplier=1){
   const piece=D.hunter.gear.find(g=>g.name===name);
   return piece?piece.bonus.map(([kind,value])=>[kind,value*(1+(rarityMultiplier-1)*D.hunter.gearScale)]):[];
  }
- function hunt(raw,g,m,stars=raw.hunterStars){
-  const level=raw.levels?.hunter??raw.hunterLevel??1,star=Math.floor(clamp(stars??0,0,12));
+ function hunt(raw,g,m){
+  const level=raw.levels?.hunter??raw.hunterLevel??1,star=Math.floor(clamp(raw.hunterStars??0,0,12));
   const enabled=star>0&&!m?false:star>0&&!m._worldBoss&&Object.values(D.hunter.monsters).some(rows=>rows.some(x=>x.id===m.id));
   const bonuses={dmg:0,dr:0,xp:0,shards:0};
   for(const [slot,name] of Object.entries(g.equip||{})){
@@ -42,5 +47,5 @@
   const potion=(g.activeEffects||[]).filter(e=>e.stat==='hunt_damage'&&e.msLeft>0).reduce((s,e)=>s+(e.value||0),0);
   return {enabled,stars:enabled?star:0,mult:enabled?D.hunter.multipliers[star]:1,incoming:enabled?(1+.2*star)*Math.max(0,1-bonuses.dr):1,damage:enabled?1+bonuses.dmg+potion+(raw.hunterApex?.05:0):1,xp:bonuses.xp,shards:bonuses.shards};
  }
- const api={data:D,keys,defaults,normalize,talents,guild,bonus,imported,fields,hunt,huntShards,hunterGearBonuses,huntStarCap,typicalHuntKills};if(typeof module!=='undefined')module.exports=api;else root.Progression=api;
+ const api={data:D,keys,defaults,normalize,talents,guild,bonus,imported,fields,hunt,huntShards,hunterGearBonuses,huntStarCap,typicalHuntKills,huntBaseXP,huntPoints};if(typeof module!=='undefined')module.exports=api;else root.Progression=api;
 })(globalThis);

@@ -98,7 +98,7 @@
     if(e.hunterLvl){
       const labels={dmg:'hunt damage',dr:'less hunt damage taken',xp:'Hunter XP',shards:'Mutation Shards'};
       const bonus=Progression.hunterGearBonuses(name,mult).map(([kind,value])=>fmt(value*100,2)+'% '+labels[kind]);
-      parts.push('Hunter Lv. '+e.hunterLvl,...bonus);
+      parts.push(...bonus);
     }
     if(e.twoHand)parts.push('Two-handed');if(e.infinite)parts.push('Infinite');
     return parts.join(' · ')||'No direct combat stats';

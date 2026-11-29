@@ -96,7 +96,7 @@
   connection();updateStatus();
  };
  renderWorld=function(){
-  oldWorld();const world=$('world'),conditions=world.querySelector('.conditions-panel');$('scenario-conditions').replaceChildren();if(conditions)$('scenario-conditions').append(conditions);
+  oldWorld();const world=$('world');
   const target=$('preview-bonus-controls');if(target)target.replaceChildren(...world.children);
   const stats=config.museumByStyle[E.snapshot(config).style];
   if($('preview-bonus-summary'))$('preview-bonus-summary').innerHTML=`<div class="preview-bonus-grid"><span>VIP I <b>${config.vip?'On':'Off'}</b></span><span>VIP II <b>${config.vip2?'On':'Off'}</b></span><span>Community Centre <b>${config.communityTier*25}%</b></span><span>Boss Clears <b>${config.bosses.length}</b></span><span>Kill Records <b>${Object.keys(config.killLog).length}</b></span></div><p class="note">Museum (${esc(E.snapshot(config).style)}): ${Object.entries(stats).map(([key,value])=>`${esc(statLabels[key]||key)} +${key==='rngBonus'?fmt(value):pct(value)}`).join(' · ')}</p>`;

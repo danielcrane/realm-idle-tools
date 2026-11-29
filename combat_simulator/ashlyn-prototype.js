@@ -84,25 +84,8 @@
   else if(event.target.value!==zone&&isAshlyn(config))Object.assign(config,previousSession);
  },true);
  const oldEncounter=renderEncounter,oldControls=renderControls,oldSnapshot=renderSnapshot,oldMarkup=resultMarkup,oldComparison=renderComparison,oldWorld=renderWorld;
- const conditionDialog=document.createElement('dialog');conditionDialog.id='condition-picker';
- conditionDialog.innerHTML='<div class="dialog-head"><h2 id="condition-picker-title"></h2><button type="button" class="close" aria-label="Close condition picker">×</button></div><div class="picker-items"></div>';
- document.body.append(conditionDialog);
- renderConditions=function(){return `<div class="panel conditions-panel"><h3>Season & Weather</h3><div class="companions condition-companions">${[['season','Season',rules.SEASONS],['weather','Weather',rules.WEATHERS]].map(([key,label,items])=>{
-  const current=items[config[key]];
-  return `<button type="button" class="companion condition-choice" data-condition="${key}" aria-label="Choose ${label.toLowerCase()}">${current?`<img src="${current.icon}" width="33" height="33" alt="">`:'<span class="empty-icon" aria-hidden="true">−</span>'}<span><span class="label">${label}</span><b>${esc(current?.name||'None')}</b><small>${esc(current?.desc||'No bonus')}</small></span></button>`;
- }).join('')}</div></div>`;};
  document.addEventListener('click',event=>{
-  if(event.target.closest('#ashlyn-rerun')){config.seed=(Number(config.seed)+1)>>>0;scheduleAuto();return;}
-  const button=event.target.closest('button[data-condition]');if(!button)return;
-  const key=button.dataset.condition,items=key==='season'?rules.SEASONS:rules.WEATHERS;
-  conditionDialog.dataset.condition=key;$('condition-picker-title').textContent=key==='season'?'Choose a Season':'Choose Weather';
-  conditionDialog.querySelector('.picker-items').innerHTML=[['none',{name:'None',desc:'No bonus'}],...Object.entries(items)].map(([id,item])=>`<button type="button" class="pick-item" data-condition-choice="${id}" aria-pressed="${config[key]===id}">${item.icon?`<img src="${item.icon}" width="39" height="39" alt="">`:'<span class="empty-icon" aria-hidden="true">−</span>'}<span><b>${esc(item.name)}</b><small>${esc(item.desc)}</small></span></button>`).join('');
-  conditionDialog.showModal();conditionDialog.querySelector('[aria-pressed="true"]').focus();
- });
- conditionDialog.addEventListener('click',event=>{
-  const choice=event.target.closest('[data-condition-choice]');
-  if(choice){config[conditionDialog.dataset.condition]=choice.dataset.conditionChoice;conditionDialog.close();changed();}
-  else if(event.target.closest('.close')||event.target===conditionDialog)conditionDialog.close();
+  if(event.target.closest('#ashlyn-rerun')){config.seed=(Number(config.seed)+1)>>>0;scheduleAuto();}
  });
  renderEncounter=function(){
   document.body.classList.toggle('ashlyn-encounter',isAshlyn(config));
@@ -145,9 +128,6 @@
  .ashlyn-encounter .result-side>b{font-size:14px;font-weight:500}
  .ashlyn-encounter .result-side>b>span{display:block;font-size:28px;margin-top:5px}
  .ashlyn-encounter .result-side strong{font-weight:600}
- .condition-choice small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
- .condition-choice img{flex-shrink:0}
- .condition-companions{margin-top:12px}
  body.ashlyn-encounter{background:radial-gradient(ellipse at 75% 10%,#b91c1c28,transparent 65%),var(--bg)}
  .ashlyn-encounter .monster-stage{background:linear-gradient(110deg,#991b1b18,transparent);border-color:#dc262655;border-radius:8px;padding:18px 12px}
  .ashlyn-encounter .monster-art{background:radial-gradient(ellipse,#dc262644,transparent 70%)}

@@ -31,13 +31,13 @@
     <div id="supplies" class="tab-panel" role="tabpanel" hidden></div>
     <div id="world" class="tab-panel" role="tabpanel" hidden></div>
    </section>
-   <section class="analysis" aria-label="Combat forecast">
+   <section class="analysis" aria-label="Encounter forecast">
     <div class="section-heading"><h2><span class="step">02</span> Choose Your Encounter</h2><span id="encounter-count" class="muted small">80 enemies · 9 zones</span></div>
     <div class="encounter-modes" role="group" aria-label="Encounter Type">
      <button type="button" data-encounter-mode="combat" aria-pressed="true"><img src="Assets/Icons/attack_skill.png" alt="" width="18" height="18">Combat</button>
      <button type="button" data-encounter-mode="hunter" aria-pressed="false"><img src="Assets/Icons/hunter_skill.png" alt="" width="18" height="18">Hunter</button>
     </div>
-    <div id="encounter" class="panel"></div><p id="encounter-event-note" class="note">Use the <a href="../event-planner.html#winter-wonderland">Event Planner</a> to estimate Winter Wonderland loot with your observed kills per hour.</p><div id="scenario-conditions"></div>
+    <div id="encounter" class="panel"></div><p id="encounter-event-note" class="note">Use the <a href="../event-planner.html#winter-wonderland">Event Planner</a> to estimate Winter Wonderland loot with your observed kills per hour.</p>
     <div id="snapshot" class="panel snapshot"></div>
     <section class="panel session"><div class="section-heading"><h2><span class="step">03</span> <span id="session-title">Simulate Combat</span></h2><button id="method-btn" class="text-button">How it works ↗</button></div><div id="session-controls"></div><div class="run-row"><button id="run-btn" class="primary"><b id="run-label">Simulate Combat</b> <span aria-hidden="true">→</span></button><button id="cancel-btn" hidden>Cancel</button><span id="run-status" role="status" aria-live="polite">Ready when you are</span></div><progress id="progress" max="100" value="0" hidden></progress></section>
     <div id="warnings" aria-live="polite"></div>
@@ -49,6 +49,7 @@
   <footer><span>Independent simulator · Based on the supplied Realm Idle APK.</span><button class="text-button" id="footer-method">Rules, assumptions & accuracy</button></footer>
  </main>
  <dialog id="picker" aria-labelledby="picker-title"><div class="dialog-head"><div><div class="eyebrow" id="picker-kicker">EQUIPMENT</div><h2 id="picker-title">Choose Equipment</h2></div><button data-close="picker" aria-label="Close picker" class="close">×</button></div><div id="picker-controls"></div><div id="picker-items" class="picker-items"></div></dialog>
+ <dialog id="condition-picker" aria-labelledby="condition-picker-title"><div class="dialog-head"><h2 id="condition-picker-title"></h2><button data-close="condition-picker" aria-label="Close condition picker" class="close">×</button></div><div class="picker-items"></div></dialog>
  <dialog id="method" aria-labelledby="method-title"><div class="dialog-head"><h2 id="method-title">Built from the Game’s Rules</h2><button data-close="method" aria-label="Close explanation" class="close">×</button></div><div class="method-body">
   <p>This simulator uses 396 equipment definitions, all 21 rarity tiers, 80 monsters, blessings, pets, potions, and 695 packaged images from version <b>4.1.5.2</b>. Active combat runs the original <code>fightTick</code> with presentation and real-time timers replaced.</p>
   <h3>Damage and Timing</h3><p>Gear rounding and multiplier order, minimum hits, monster defense, lifesteal, regeneration, auto-eat safety checks, and killing-hit retaliation rules come from the source. An attack takes 600 ms. Between enemies there is an 800 ms death delay, plus a random 1–2 second walk scaled by your walk bonuses. Removing all walking still leaves the death delay. The first active attack starts at 650 ms.</p>

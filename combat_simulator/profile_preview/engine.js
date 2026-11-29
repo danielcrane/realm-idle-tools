@@ -28,12 +28,13 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const num=(v,d,min,max)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):d;
 const huntTargets=Object.entries(P.data.hunter.monsters).flatMap(([zone,monsters])=>monsters.map(m=>({...m,zone})));
 const huntLimitMinutes=1440;
-const maxHuntKills=10000;
+const maxHuntKills=1000000;
 function normalizeHuntPlan(raw){
  const saved=raw.huntPlan||{};
- const target=huntTargets.find(m=>m.id===(saved.target??raw.target))||huntTargets[0];
- return {target:target.id,stars:Math.floor(num(saved.stars??(raw.hunterStars||1),1,1,10)),
-  kills:Math.floor(num(saved.kills,0,0,maxHuntKills)),alphas:saved.alphas===true,
+ const legacyStars=Math.floor(num(raw.hunterStars,0,0,12));
+ const target=huntTargets.find(m=>m.id===(saved.target??(legacyStars?raw.target:null)))||huntTargets[0];
+ return {target:target.id,stars:Math.floor(num(saved.stars??(legacyStars>10?legacyStars-2:legacyStars),1,1,10)),
+  kills:Math.floor(num(saved.kills,0,0,maxHuntKills)),alphas:(saved.alphas??(legacyStars>10))===true,
   keen:saved.keen===true,odric:(saved.odric??(raw.hunterMaster==='odric'))===true,
   mode:['active','background','offline'].includes(saved.mode)?saved.mode:'active',
   trials:[16,48,128,256].includes(Number(saved.trials))?Number(saved.trials):48,
@@ -56,11 +57,11 @@ function huntScenario(c){
   minutes:huntLimitMinutes,singleKill:false,huntGoal:true};
 }
 function rng(seed){let x=seed>>>0;return ()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
-function defaults(){return {...P.defaults,hunterStars:0,hunterMaster:'bram',hunterApex:false,hunterSeeker:false,hunterFinder:false,hunterMasterPerk:false,version:1,levels:{attack:30,strength:30,defense:30,ranged:30,magic:30,divinity:130,hunter:1},equip:Object.fromEntries(slots.map(slot=>[slot,null])),rarities:{},prayer:'',zone:'meadow',target:'guard',mode:'active',minutes:60,trials:48,seed:4136,hpPercent:100,autoEat:true,threshold:50,foodWorstFirst:false,foods:[{name:'Cooked Minnow',qty:1}],ammo:[],infiniteFood:false,advancedAmmo:false,fallbackRune:'',infiniteAmmo:true,ammoWorstFirst:false,infinitePotions:false,infiniteCandies:false,potions:[],candy:'',candyMinutes:60,candyStrength:0.5,weather:'none',season:'none',museum:{},museumMode:'manual',collection:{},killLog:{},bosses:[],vip:true,vip2:true,communityTier:4,communityXP:.05,communityDrops:.05,progression:false};}
+function defaults(){return {...P.defaults,hunterStars:0,hunterMaster:'bram',hunterApex:false,hunterSeeker:false,hunterFinder:false,hunterTrophy:false,hunterMasterPerk:false,version:1,levels:{attack:30,strength:30,defense:30,ranged:30,magic:30,divinity:130,hunter:1},equip:Object.fromEntries(slots.map(slot=>[slot,null])),rarities:{},prayer:'',zone:'meadow',target:'guard',mode:'active',minutes:60,trials:48,seed:4136,hpPercent:100,autoEat:true,threshold:50,foodWorstFirst:false,foods:[{name:'Cooked Minnow',qty:1}],ammo:[],infiniteFood:false,advancedAmmo:false,fallbackRune:'',infiniteAmmo:true,ammoWorstFirst:false,infinitePotions:false,infiniteCandies:false,potions:[],candy:'',candyMinutes:60,candyStrength:0.5,weather:'none',season:'none',museum:{},museumMode:'manual',collection:{},killLog:{},bosses:[],vip:true,vip2:true,communityTier:4,communityXP:.05,communityDrops:.05,progression:false};}
 function normalize(raw={}){
  const c={...defaults(),...clone(raw),...P.normalize(raw)};
  c.hunterStars=Math.floor(num(c.hunterStars,0,0,12));if(!P.data.hunter.masters.some(m=>m.id===c.hunterMaster))c.hunterMaster="bram";
- c.encounterMode=raw.encounterMode==='hunter'?'hunter':'combat';
+ c.encounterMode=raw.encounterMode==='hunter'||(raw.encounterMode==null&&c.hunterStars>0&&huntTargets.some(m=>m.id===c.target))?'hunter':'combat';
  c.huntPlan=normalizeHuntPlan(raw);
  c.huntGoal=raw.huntGoal===true;
  c.singleKill=raw.singleKill===true;
@@ -132,15 +133,19 @@ function makeContext(raw,seed){
  const weather={};for(const b of [R.WEATHERS[c.weather]?.bonus,R.SEASONS[c.season]?.bonus])for(const [k,v] of Object.entries(b||{}))weather[k]=(weather[k]||0)+v;
  g.talents=P.talents(c);
  const env={now:1,weather,vip:c.vip,vip2:c.vip2,candy:0,random:rng(seed??c.seed),guild:P.guild(c),guildXP:c.guildXP/100,communityXP:c.communityXP,heart:c.alphaHeart&&(c.mode==='active'||c.hunterStars>0)};
- env.huntStars=c.hunterStars;
  const huntConfig={...c,rarityMultiplier:t=>R.getRarityByTier(t).mult};
- const hunt=()=>P.hunt(huntConfig,g,m,env.huntStars);env.hunt=hunt;env.heart=c.alphaHeart&&(c.mode==='active'||hunt().enabled);
+ const hunt=()=>P.hunt(huntConfig,g,m);env.hunt=hunt;env.heart=c.alphaHeart&&(c.mode==='active'||hunt().enabled);
  const baseHp=m.hp;
  m.hp=Math.round(baseHp*hunt().mult);
+ const setHuntStars=stars=>{
+  huntConfig.hunterStars=stars;
+  m.hp=Math.round(baseHp*P.data.hunter.multipliers[stars]);
+  return m.hp;
+ };
  env.museum=clone(c.museum);
  const r=R.create(g,env);
  m.prepare?.(g,r,m);
- return {c,m,g,env,r,baseHp};
+ return {c,m,g,env,r,setHuntStars};
 }
 function candyAt(c,kind,time){const row=c.candies.find(x=>R.CANDY_DEFS[x.name].kind===kind);return row&&(c.infiniteCandies||time<row.minutes*60000)?R.CANDY_DEFS[row.name].value*row.strength:0;}
 // Expected attacks from independent damage rolls, including overkill and zero rolls.
@@ -186,14 +191,12 @@ function snapshot(raw){
  return {estimatedKph,expectedAttacks:attacks,stats,hp:g.maxHp,pb,defense,range:{min:Math.floor(transform(min)*env.hunt().damage),max:Math.floor(transform(cap)*env.hunt().damage*(env.heart?1.1:1))},average:avg,dps:avg/.6,walk,walkSeconds:1.5*walk,delay:.8+1.5*walk,walkParts:{lodge:r.getZoneWalkReduction(c.zone),boss:r.getZoneBossWalkReduction(c.zone),pet:r.getPetWalkSpeed()},incomingMax:Math.floor(r._maxIncomingHit(m,stats,pb)*env.hunt().incoming),enemyHitChance:penetration,bestiary:r.getBestiaryBonus(m.name),style:r.getCombatStyle(),warnings,museum:r.getMuseumBonus(),vampire:r.vampireSetBonus()};
 }
 function simulate(raw,seed){
- const {c,m,g,env,r,baseHp}=makeContext(raw,seed),random=env.random,roll=(a,b)=>Math.floor(random()*(b-a+1))+a;
+ const {c,m,g,env,r,setHuntStars}=makeContext(raw,seed),random=env.random,roll=(a,b)=>Math.floor(random()*(b-a+1))+a;
  const goal=c.huntGoal?huntDetails(c):null;
- let alpha=false,alphaKills=0,alphaFalls=0;
+ let alpha=false,alphaKills=0,alphaFalls=0,earnedPointXP=0;
  function nextTarget(isAlpha){
   alpha=isAlpha;
-  env.huntStars=alpha?goal.alphaStars:goal.stars;
-  m.hp=Math.round(baseHp*P.data.hunter.multipliers[env.huntStars]);
-  return m.hp;
+  return setHuntStars(alpha?goal.alphaStars:goal.stars);
  }
  const duration=c.minutes*60000,out={kills:0,food:0,ammo:0,damage:0,taken:0,gold:0,xp:0,hunterXP:0,mutationShards:0,defenseXP:0,attacks:0,walkMs:0,deathMs:0,stop:'complete',stopAt:duration,endingHp:g.hp,loot:{},trace:[]};
  let time=0,monHp=m.hp,carry=0,cached=null;
@@ -210,7 +213,15 @@ function simulate(raw,seed){
  function award(){
   out.kills++;
   const hunt=env.hunt(),hm=hunt.mult,base=P.data.hunter.monsters[c.zone]?.find(x=>x.id===m.id);
-  if(hunt.enabled){const hunterBaseXP=Math.round(Math.max(1,Math.round(base.xp*P.data.hunter.xpShare*hm))*(1+hunt.xp));env.candyXP=c.mode==='active'||goal?candyAt(c,'xp',time):(spanCandy.xp||0);out.hunterXP+=Math.round(hunterBaseXP*r.getXPMultiplier('hunter','hunter'));out.mutationShards+=P.huntShards(base.hp,hunt.stars,hunt.shards+(c.hunterFinder?.25:0)+(c.hunterMasterPerk?.1:0),g.equip.pet==='Scout',goal?alpha:hunt.stars>10);for(const piece of P.data.hunter.gear.filter(x=>x.ms===c.hunterMaster))out.loot[piece.name]=(out.loot[piece.name]||0)+Math.min(1,hm/1500*(c.hunterSeeker?1.25:1));if(c.mode==='active'&&c.progression)g.killLog[m.name]=(g.killLog[m.name]||0)+hm-1;}
+  if(hunt.enabled){
+   const pointXP=Math.round(P.huntBaseXP(base.xp,hunt.stars)*(1+hunt.xp));
+   if(goal)earnedPointXP+=pointXP;
+   env.candyXP=c.mode==='active'||goal?candyAt(c,'xp',time):(spanCandy.xp||0);
+   out.hunterXP+=Math.round(pointXP*r.getXPMultiplier('hunter','hunter'));
+   out.mutationShards+=P.huntShards(base.hp,hunt.stars,hunt.shards+(c.hunterFinder?.25:0)+(c.hunterMasterPerk?.1:0),g.equip.pet==='Scout',goal?alpha:hunt.stars>10);
+   for(const piece of P.data.hunter.gear.filter(x=>x.ms===c.hunterMaster))out.loot[piece.name]=(out.loot[piece.name]||0)+Math.min(1,hm/P.data.hunter.gearOdds*(c.hunterSeeker?1.25:1));
+   if(c.mode==='active'&&c.progression)g.killLog[m.name]=(g.killLog[m.name]||0)+hm-1;
+  }
   if(c.mode==='active'&&c.progression)g.killLog[m.name]=(g.killLog[m.name]||0)+1;
   const luck=r.getLuckMultiplier(),goldBoost=(g.activeEffects.find(e=>e.stat==='gold_boost')?.value||0)+r.getPetGoldBoost()+(env.weather.gold||0);
   out.gold+=Math.floor((c.mode==='offline'?(m.gold[0]+m.gold[1])/2:roll(...m.gold))*luck*(1+goldBoost)*hm);
@@ -285,26 +296,40 @@ function simulate(raw,seed){
   if(out.trace.length<100 && time>=out.trace.length*duration/100)out.trace.push({seconds:time/1000,hp:g.hp,kills:out.kills});
  }
  if(c.mode==='active'&&out.stop==='complete')activeClock(duration);
- if(goal)Object.assign(out,{alphaKills,alphaFalls});
+ if(goal){
+  let hunterPoints=0;
+  if(out.stop==='hunt-complete'||out.stop==='death'){
+   // For a regular fall, the game prices remaining kills at their base Hunter XP.
+   const remainingXP=(goal.kills-out.kills)*P.huntBaseXP(goal.target.xp,goal.stars);
+   const fullPoints=P.huntPoints(goal.master,goal.stars,earnedPointXP+remainingXP,{trophy:c.hunterTrophy,masterPerk:c.hunterMasterPerk});
+   hunterPoints=out.stop==='hunt-complete'?fullPoints:Math.floor(fullPoints*out.kills/goal.kills);
+  }
+  Object.assign(out,{alphaKills,alphaFalls,hunterPoints});
+ }
  out.endingHp=out.stop==='death'?0:g.hp;out.finalLevels=Object.fromEntries(skillNames.map(s=>[s,R.getLevel(g.skills[s])]));out.kph=out.kills*60/c.minutes;out.foodPerHour=out.food*60/c.minutes;out.ammoPerHour=out.ammo*60/c.minutes;out.potionsRemaining=g.activeEffects.map(e=>({name:e.name,minutes:e.msLeft/60000}));
  return out;
 }
 function aggregate(runs,c){
  if(R.MONSTERS[c.zone].find(m=>m.id===c.target)._worldBoss&&root.CombatEncounterPrototype)return root.CombatEncounterPrototype.aggregate(runs,c);
  const mean=k=>runs.reduce((s,r)=>s+r[k],0)/runs.length,percentile=(k,p)=>{const a=runs.map(x=>x[k]).sort((a,b)=>a-b);return a[Math.min(a.length-1,Math.floor(p*a.length))];};
+ const loot={};for(const r of runs)for(const [n,q]of Object.entries(r.loot))loot[n]=(loot[n]||0)+q/runs.length;
  if(c.huntGoal){
   const n=runs.length,completed=runs.filter(r=>r.stop==='hunt-complete');
   const times=completed.map(r=>r.stopAt).sort((a,b)=>a-b);
+  const hunterGear=P.data.hunter.gear.filter(piece=>piece.ms===c.hunterMaster).reduce((sum,piece)=>sum+(loot[piece.name]||0),0);
+  const gearDrops=Object.fromEntries(Object.entries(loot).filter(([name,qty])=>{
+   const item=R.EQUIPMENT[name];
+   return qty>0&&item&&(item.slot!=='ammo'||item.infinite||item.sigil);
+  }));
   return {n,completed:completed.length,completionTime:times.length?times.reduce((sum,t)=>sum+t,0)/times.length:null,
    timeLow:times[Math.floor(times.length*.05)],timeHigh:times[Math.floor(times.length*.95)],
    deathChance:runs.filter(r=>r.stop==='death'||r.alphaFalls>0).length/n,
    huntFailureChance:runs.filter(r=>r.stop==='death').length/n,
    ammoChance:runs.filter(r=>r.stop==='ammo').length/n,timeoutChance:runs.filter(r=>r.stop==='complete').length/n,
    kills:mean('kills'),alphaKills:mean('alphaKills'),alphaFalls:mean('alphaFalls'),food:mean('food'),ammo:mean('ammo'),
-   hunterXP:mean('hunterXP'),mutationShards:mean('mutationShards'),gold:mean('gold')};
+   hunterXP:mean('hunterXP'),hunterPoints:mean('hunterPoints'),mutationShards:mean('mutationShards'),gold:mean('gold'),hunterGear,gearDrops};
  }
  const sd=Math.sqrt(runs.reduce((s,r)=>s+(r.kph-mean('kph'))**2,0)/Math.max(1,runs.length-1));
- const loot={};for(const r of runs)for(const [n,q]of Object.entries(r.loot))loot[n]=(loot[n]||0)+q/runs.length;
  if(c.singleKill){
   const successful=runs.filter(r=>r.stop==='kill'),meanSuccess=k=>successful.length?successful.reduce((sum,r)=>sum+r[k],0)/successful.length:null;
   const n=runs.length,p=successful.length/n,z=1.96,denom=1+z*z/n,center=(p+z*z/(2*n))/denom,margin=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/denom;
@@ -314,6 +339,6 @@ function aggregate(runs,c){
  return {n:runs.length,kph:mean('kph'),kphLow:percentile('kph',.05),kphHigh:percentile('kph',.95),meanError:1.96*sd/Math.sqrt(runs.length),kills:mean('kills'),food:mean('food'),ammo:mean('ammo'),gold:mean('gold'),xp:mean('xp'),hunterXP:mean('hunterXP'),mutationShards:mean('mutationShards'),defenseXP:mean('defenseXP'),damage:mean('damage'),taken:mean('taken'),attacks:mean('attacks'),walkMs:mean('walkMs'),deathMs:mean('deathMs'),endingHp:mean('endingHp'),deathChance:runs.filter(r=>r.stop==='death').length/runs.length,ammoChance:runs.filter(r=>r.stop==='ammo').length/runs.length,stopAt:mean('stopAt'),loot,example:runs[Math.floor(runs.length/2)]};
 }
 async function run(raw,onProgress=()=>{},cancel=()=>false){const c=normalize(raw),runs=[];for(let i=0;i<c.trials;i++){if(cancel())return null;runs.push(simulate(c,(c.seed+Math.imul(i,2654435761))>>>0));onProgress(i+1,c.trials);await new Promise(resolve=>setTimeout(resolve,0));}return aggregate(runs,c);}
- root.CombatSim={expectedAttacks,defaults,normalize,snapshot,simulate,aggregate,run,makeContext,rng,slots,skillNames,petGroups,combatBlessings,huntTargets,huntDetails,huntScenario,maxHuntKills};
+ root.CombatSim={expectedAttacks,defaults,normalize,snapshot,simulate,aggregate,run,makeContext,rng,slots,skillNames,petGroups,combatBlessings,huntDetails,huntScenario,maxHuntKills};
 if(typeof module!=='undefined')module.exports=root.CombatSim;
 })(globalThis);

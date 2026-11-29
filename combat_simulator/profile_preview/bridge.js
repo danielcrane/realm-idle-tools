@@ -25,10 +25,13 @@
   const c=clone(current),inv=p.inventory,known=n=>Object.hasOwn(inv.items,n)?inv.items[n].quantity:inv.complete?0:null,warnings=[];
   c.foods=Object.keys(R.FOOD_HEALS).flatMap(name=>{const qty=known(name);return qty===null?current.foods.filter(f=>f.name===name):qty>0?[{name,qty}]:[];});c.ammo=[];
   for(const [name,item] of Object.entries(R.EQUIPMENT))if(item.slot==='ammo'&&!item.infinite&&!item.sigil){
-   const row=inv.items[name],qty=known(name);
+   const qty=known(name);
    if(qty===null){c.ammo.push(...current.ammo.filter(a=>a.name===name));continue;}if(!qty)continue;
-   if(!row?.rarities){warnings.push(name+' has no rarity breakdown; existing spare quantities were retained.');c.ammo.push(...current.ammo.filter(a=>a.name===name));continue;}
-   for(const [tier,count] of Object.entries(row.rarities)){const spare=Math.max(0,count-(c.equip.ammo===name&&c.rarities.ammo===Number(tier)?1:0));if(spare)c.ammo.push({name,tier:Number(tier),qty:spare});}
+   // Finite spells are always Common, including totals from older profiles.
+   const counts=item.magicMult?{1:qty}:inv.items[name]?.rarities;
+   if(!counts){warnings.push(name+' has no rarity breakdown; existing spare quantities were retained.');c.ammo.push(...current.ammo.filter(a=>a.name===name));continue;}
+   const equippedTier=c.equip.ammo===name?(item.magicMult?1:c.rarities.ammo):null;
+   for(const [tier,count] of Object.entries(counts)){const spare=Math.max(0,count-Number(equippedTier===Number(tier)));if(spare)c.ammo.push({name,tier:Number(tier),qty:spare});}
   }
   c.infiniteFood=false;c.advancedAmmo=true;c.infiniteAmmo=false;if(!inv.complete)warnings.push('Unrecorded quantities are unknown; existing values for those items were retained.');return {config:E.normalize(c),warnings};
  }
