@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  const styleOf=c=>R.EQUIPMENT[c.equip?.weapon]?.magic?'magic':R.EQUIPMENT[c.equip?.weapon]?.ranged?'ranged':'melee';
  const styleStats={melee:['atk_pct','str_pct'],ranged:['rng_pct'],magic:['mag_pct']};
  const sharedStats=['def_pct','damage_reduction','lifesteal','combat_xp_boost','gold_boost','drop_rate'];
- const relevant=c=>[...styleStats[styleOf(c)],...sharedStats,...(c.hunterStars>0?['hunt_damage']:[])];
+ const huntPotionsApply=c=>c.encounterMode==='hunter'||(c.encounterMode==null&&c.hunterStars>0);
+ const relevant=c=>[...styleStats[styleOf(c)],...sharedStats,...(huntPotionsApply(c)?['hunt_damage']:[])];
  const canonicalPotions=[],potionAliases=new Map(),effectNames=new Map();
  for(const [name,p] of Object.entries(R.POTIONS)){
   const key=JSON.stringify([p.stat,p.value,p.flat||0,p.duration,p.attacks]);
@@ -18,9 +19,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  function prepare(raw){
   const c=cloneConfig(raw),stats=relevant(c),style=styleOf(c),saved={...(c.localPotionSelections||{})};
   for(const [stat,row] of Object.entries(saved))saved[stat]={...row,name:potionAliases.get(row.name)||row.name};
-  if(!c.localPotionStyle||c.localPotionStyle===style)for(const stat of stats)delete saved[stat];
+  if(!c.localPotionStyle||c.localPotionStyle===style){
+   // A hunt potion can be absent from the active rows while Combat mode is selected.
+   for(const stat of stats)if(stat!=='hunt_damage'||c.localPotionHunt===true)delete saved[stat];
+  }
   for(const row of c.potions||[])if(R.POTIONS[row.name]&&Object.hasOwn(potionGroups,R.POTIONS[row.name].stat))saved[R.POTIONS[row.name].stat]={...row,name:potionAliases.get(row.name)};
-  c.localPotionSelections=saved;c.localPotionStyle=style;
+  c.localPotionSelections=saved;c.localPotionStyle=style;c.localPotionHunt=huntPotionsApply(c);
   c.potions=stats.flatMap(stat=>saved[stat]?[saved[stat]]:[]);
   c.advancedConsumables=c.advancedConsumables===true;
   if(c.localCandyPhase!==eventPhase()){c.localCandyPhase=eventPhase();c.localCandyStrengthOverride=null;}

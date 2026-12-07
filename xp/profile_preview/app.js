@@ -38,6 +38,7 @@
     for(const el of document.querySelectorAll('[data-gather]'))el.hidden=k!=='gathering';
     for(const el of document.querySelectorAll('[data-xp-potion]'))el.hidden=!['gathering','divinity'].includes(k);
     for(const el of document.querySelectorAll('[data-production]'))el.hidden=k!=='production';
+    for(const el of document.querySelectorAll('[data-potions]'))el.hidden=!['gathering','production','divinity'].includes(k);
     for(const el of document.querySelectorAll('[data-speed]'))el.hidden=!['gathering','production'].includes(k);
     $('divinityLevel').disabled=skill==='Divinity';
     $('amulet').disabled=$('amuletRarity').disabled=!['gathering','production'].includes(k);
@@ -91,7 +92,7 @@
         'XP candy: '+(s.xpCandy==='None'?'none':duration(s.xpCandy,s.xpCandyCount)+' supplied')+' · +'+percent(r.avgXp)+' average XP.',
         ...(['gathering','production'].includes(k)?['Speed candy: '+(s.speedCandy==='None'?'none':duration(s.speedCandy,s.speedCandyCount)+' supplied')+' · +'+percent(r.avgSpeed)+' average speed.']:[]),
         ...(k==='gathering'&&s.gatheringPotion!=='None'||k==='production'&&s.productionPotion!=='None'?['Speed potion: '+fmt(r.session.usedMinutes,2)+' minutes used · '+(s.infinitePotions?'unlimited':fmt(r.session.remainingSpeedMinutes,2))+' left.']:[]),
-        ...(k==='gathering'&&s.xpPotion!=='None'?['XP potion: '+fmt(r.session.boosted,0)+' actions boosted · '+(s.infinitePotions?'unlimited':fmt(r.session.remainingXpMinutes,2))+' minutes left.']:[]),
+        ...(['gathering','divinity'].includes(k)&&s.xpPotion!=='None'?['XP potion: '+fmt(r.session.boosted,0)+' actions boosted · '+(s.infinitePotions?'unlimited':fmt(r.session.remainingXpMinutes,2))+' minutes left.']:[]),
         ...(k==='thieving'?['Successful attempts: '+fmt(r.session.successful,0)+' expected.']:[]),
         ...(r.materials.length?['Inputs used: '+r.materials.map(m=>m.name+' × '+fmt(m.session,0)).join(' · ')]:[])
       ];
