@@ -128,3 +128,9 @@
 }
 @media(max-width:460px){.winter-main{width:calc(100% - 24px);gap:15px;margin-top:16px}.winter-hero{padding:21px;grid-template-columns:1fr}.hero-art{display:none}.winter-fields.loot-fields,.winter-rules-cards{grid-template-columns:1fr}}
 
+
+.winter-toggles{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}
+.winter-toggles label{display:flex;align-items:center;gap:7px}
+.winter-toggles input{min-height:0;width:auto;accent-color:var(--ice)}
+.winter-requirement{display:block;color:var(--muted);font-weight:400;padding-left:30px}
+#winter-lodge-status:empty{display:none}

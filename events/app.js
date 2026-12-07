@@ -5,7 +5,10 @@
   const $=id=>document.getElementById(id);
   const format=(value,digits=2)=>value.toLocaleString('en-GB',{maximumFractionDigits:digits});
   const number=id=>{const el=$(id);return el.checkValidity()?el.valueAsNumber||0:0;};
-  const conditions=()=>({luck:number('winter-luck'),doubleChance:number('winter-double')});
+  const lodgeKills=new Map();
+  const conditions=monster=>({luck:number('winter-luck'),doubleChance:number('winter-double'),lodgeKills:lodgeKills.get(monster.id)||0,
+    grace:$('winter-grace').checked,community:$('winter-community').checked,whistle:$('winter-whistle').checked,
+    pet:$('winter-pet').value,highestZone:$('winter-unlocked').value});
   const pct=x=>format(x*100,4)+'%';
   function artwork(src,size=24){
     const image=document.createElement('img');
@@ -20,6 +23,7 @@
   }
 
   for(const monster of winter.monsters)$('winter-target').add(new Option(monster.name,monster.id));
+  for(const [id,name] of Object.entries(winter.zones))$('winter-unlocked').add(new Option(name,id));
   for(const name of winter.treats)$('treat-target').add(new Option(name,name));
 
   function renderTreatGuide(){
@@ -31,6 +35,7 @@
       const name=document.createElement('strong');
       name.textContent=effect.name;
       const bonuses=['+'+effect.pct+'% '+effect.effect];
+      if(effect.winterEffect)bonuses.push('+'+effect.winterPct+'% '+effect.winterEffect+' in Winter Wonderland');
       if(effect.successPct)bonuses.push('+'+effect.successPct+'% Thieving Success');
       const list=document.createElement('div');
       list.className='treat-guide-bonuses';
@@ -117,9 +122,13 @@
   function renderFarm(){
     const months=number('treat-months'),treat=$('treat-target').value;
     $('treat-target-art').src=winter.icons[treat||'Christmas Gift'];
-    const plans=comparisons.map(view=>({...view,plan:EventModel.treats(winter,view.monster,{
-      months,treat,kills:view.kph.checkValidity()?view.kph.valueAsNumber||0:0,...conditions()
-    })}));
+    const plans=comparisons.map(view=>{
+      const settings=conditions(view.monster);
+      const luck=EventModel.dropLuck(winter,settings)*(settings.community?1.05:1);
+      return {...view,plan:EventModel.treats(winter,view.monster,{
+        months,treat,kills:view.kph.checkValidity()?view.kph.valueAsNumber||0:0,doubleChance:settings.doubleChance,luck
+      })};
+    });
     const best=Math.min(...plans.map(p=>p.plan.hours));
     for(const {row,tier,avg,time,plan} of plans){
       tier.textContent=plan.tier+' · '+plan.minutes+' min';
@@ -138,22 +147,27 @@
 
   function renderLoot(){
     const monster=winter.monsters.find(m=>m.id===$('winter-target').value);
-    const kills=number('winter-kph'),{luck,doubleChance}=conditions(),pet=$('winter-pet').value;
+    const settings=conditions(monster),{pet}=settings,kills=number('winter-kph');
     const perHour=EventModel.passiveGiftRate(winter,pet==='reindeer');
     $('winter-target-art').src=monster.image;
     $('winter-pet-art').replaceChildren(...(pet==='elf'?[artwork(winter.icons.Elf)]:pet==='reindeer'?
-      [artwork(winter.icons.Reindeer),artwork(winter.icons['Ice Reindeer'])]:[]));
+      [artwork(winter.icons.Reindeer),artwork(winter.icons['Ice Reindeer'])]:pet==='penguin'?[artwork(winter.icons.Penguin)]:[]));
     $('winter-rates').replaceChildren(itemLabel('Christmas Gift',format(perHour)+' passive Gifts per credited hour, plus Gifts from kills.'));
-    const drops=monster.drops.map(drop=>[drop.item,EventModel.rate(drop,kills,luck,doubleChance,pet==='elf')]);
-    for(const {name,chance} of [{name:'Christmas Gear Roll',chance:monster.gearChance},...monster.pets])drops.push([name,{chance,perHour:chance*kills}]);
-    $('winter-drops').replaceChildren(...drops.map(([name,{chance,perHour}])=>{
+    const lodge=EventModel.lodgeBonus(winter,settings.lodgeKills);
+    $('winter-lodge-status').textContent=lodge.drop||lodge.cheer||lodge.warmth||lodge.walk?
+      `${monster.name} milestones give +${pct(lodge.drop)} drop chance, +${pct(lodge.cheer)} Cheer, +${pct(lodge.warmth)} Warmth and ${pct(lodge.walk)} toward zone walk reduction.`:'';
+    const drops=EventModel.loot(winter,monster,{...settings,kills});
+    $('winter-drops').replaceChildren(...drops.map(({name,chance,perHour,requires})=>{
       const row=document.createElement('tr');
       const label=document.createElement('th');
       label.scope='row';
       label.append(itemLabel(name));
+      if(requires){
+        const lock=document.createElement('small');lock.className='winter-requirement';lock.textContent='Requires '+requires;label.append(lock);
+      }
       row.append(label);
-      row.insertCell().textContent=pct(chance);
-      row.insertCell().textContent=format(perHour,4);
+      row.insertCell().textContent=requires?'—':pct(chance);
+      row.insertCell().textContent=requires?'—':format(perHour,4);
       return row;
     }));
   }
@@ -164,9 +178,11 @@
     $('treat-months').value=button.dataset.months;
     renderFarm();
   });
-  for(const id of ['winter-luck','winter-double'])$(id).addEventListener('input',()=>{renderFarm();renderLoot();});
+  for(const id of ['winter-luck','winter-double','winter-grace','winter-community','winter-pet'])$(id).addEventListener('input',()=>{renderFarm();renderLoot();});
+  for(const id of ['winter-unlocked','winter-whistle'])$(id).addEventListener('input',renderLoot);
   $('winter-target').addEventListener('input',()=>{
     $('winter-kph').value=comparisons.find(v=>v.monster.id===$('winter-target').value).kph.value;
+    $('winter-lodge-kills').value=lodgeKills.get($('winter-target').value)||0;
     renderLoot();
   });
   $('winter-kph').addEventListener('input',()=>{
@@ -174,7 +190,9 @@
     renderFarm();
     renderLoot();
   });
-  $('winter-pet').addEventListener('input',renderLoot);
+  $('winter-lodge-kills').addEventListener('input',()=>{
+    lodgeKills.set($('winter-target').value,number('winter-lodge-kills'));renderFarm();renderLoot();
+  });
   renderTreatGuide();
   renderBossGuide();
   renderFarm();

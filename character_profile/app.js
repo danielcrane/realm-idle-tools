@@ -79,10 +79,10 @@
     const uncapped=M.museumCollectionBonuses(profile),bonuses=M.museumBonuses(profile,uncapped);
     const value=(stat,amount)=>stat==='rngBonus'?`+${fmt(amount,3)}`:`+${fmt(amount*100,3)}%`;
     const status=unlocked?'Bonuses use your selected source.':'Bonuses activate after you clear the Ancient Dungeon boss.';
-    $('museum-unlock').textContent=status+' Parentheses show uncapped totals from your recorded collection.';
-    $('museum-bonuses').innerHTML=Object.entries(bonuses).map(([style,stats])=>`<div class="panel"><h3>${styles[style]}</h3><dl>${Object.entries(stats).map(([stat,amount])=>
-      `<div><dt>${statNames[stat]}</dt><dd>${value(stat,amount)} <small class="museum-uncapped"><span class="sr-only">Uncapped collection bonus </span>(${value(stat,uncapped[style][stat])})</small></dd></div>`
-    ).join('')}</dl></div>`).join('');
+    $('museum-unlock').textContent=status+' Uncapped totals come from your recorded collection.';
+    $('museum-bonuses').innerHTML=Object.entries(bonuses).map(([style,stats])=>`<div class="panel"><h3>${styles[style]}</h3><table class="museum-bonus-table" aria-label="${styles[style]} Museum bonuses"><thead><tr><th scope="col">Stat</th><th scope="col">Active</th><th scope="col">Uncapped</th></tr></thead><tbody>${Object.entries(stats).map(([stat,amount])=>
+      `<tr><th scope="row">${statNames[stat]}</th><td>${value(stat,amount)}</td><td class="museum-uncapped">(${value(stat,uncapped[style][stat])})</td></tr>`
+    ).join('')}</tbody></table></div>`).join('');
   }
   function renderMuseum(){
     renderMuseumBonuses();$('museum-mode').value=profile.museum.mode;
