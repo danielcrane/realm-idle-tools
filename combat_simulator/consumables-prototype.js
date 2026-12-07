@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  setInterval(updateEvent,60000);addEventListener('focus',updateEvent);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateEvent();});
  const style=document.createElement('style');style.textContent=`
  #active-consumables>summary{font-size:13px}#active-consumables>summary>.mini-badge{float:right;font-size:10px}.consumable-detail-content{margin-top:14px}
- .gear-grid .gear-select{flex:1}.gear-grid .gear-stats{min-height:36px;align-content:flex-end}.fixed-gear-rarity{cursor:default}
+ .fixed-gear-rarity{cursor:default}
  .consumable-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
  .consumable-box{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:13px;min-width:0}
  .consumable-box h4{font-size:13px;font-weight:600}.consumable-empty{width:100%;margin-top:12px;padding:13px 8px;background:transparent;border-style:dashed;font-size:12px;color:var(--muted)}

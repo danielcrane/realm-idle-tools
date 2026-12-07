@@ -40,7 +40,7 @@
   const bonuses={dmg:0,dr:0,xp:0,shards:0};
   for(const [slot,name] of Object.entries(g.equip||{})){
    const piece=D.hunter.gear.find(p=>p.name===name);
-   if(!piece||piece.wear>level)continue;
+   if(!piece||(!raw.allowAboveLevelHunterGear&&piece.wear>level))continue;
    const multiplier=raw.rarityMultiplier?.(g.equippedRarity?.[slot]||1)??1;
    for(const [kind,value] of hunterGearBonuses(name,multiplier))bonuses[kind]+=value;
   }

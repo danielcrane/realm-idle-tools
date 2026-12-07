@@ -29,6 +29,8 @@ const num=(v,d,min,max)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Nu
 const huntTargets=Object.entries(P.data.hunter.monsters).flatMap(([zone,monsters])=>monsters.map(m=>({...m,zone})));
 const huntLimitMinutes=1440;
 const maxHuntKills=1000000;
+const playModes=['offline','active','background'];
+const normalizePlayMode=mode=>playModes.includes(mode)?mode:playModes[0];
 function normalizeHuntPlan(raw){
  const saved=raw.huntPlan||{};
  const legacyStars=Math.floor(num(raw.hunterStars,0,0,12));
@@ -36,7 +38,7 @@ function normalizeHuntPlan(raw){
  return {target:target.id,stars:Math.floor(num(saved.stars??(legacyStars>10?legacyStars-2:legacyStars),1,1,10)),
   kills:Math.floor(num(saved.kills,0,0,maxHuntKills)),alphas:(saved.alphas??(legacyStars>10))===true,
   keen:saved.keen===true,odric:(saved.odric??(raw.hunterMaster==='odric'))===true,
-  mode:['active','background','offline'].includes(saved.mode)?saved.mode:'active',
+  mode:normalizePlayMode(saved.mode),
   trials:[16,48,128,256].includes(Number(saved.trials))?Number(saved.trials):48,
   seed:Math.floor(num(saved.seed,4136,0,4294967295)),progression:saved.progression===true};
 }
@@ -57,7 +59,7 @@ function huntScenario(c){
   minutes:huntLimitMinutes,singleKill:false,huntGoal:true};
 }
 function rng(seed){let x=seed>>>0;return ()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
-function defaults(){return {...P.defaults,hunterStars:0,hunterMaster:'bram',hunterApex:false,hunterSeeker:false,hunterFinder:false,hunterTrophy:false,hunterMasterPerk:false,version:1,levels:{attack:30,strength:30,defense:30,ranged:30,magic:30,divinity:130,hunter:1},equip:Object.fromEntries(slots.map(slot=>[slot,null])),rarities:{},prayer:'',zone:'meadow',target:'guard',mode:'active',minutes:60,trials:48,seed:4136,hpPercent:100,autoEat:true,threshold:50,foodWorstFirst:false,foods:[{name:'Cooked Minnow',qty:1}],ammo:[],infiniteFood:false,advancedAmmo:false,fallbackRune:'',infiniteAmmo:true,ammoWorstFirst:false,infinitePotions:false,infiniteCandies:false,potions:[],candy:'',candyMinutes:60,candyStrength:0.5,weather:'none',season:'none',museum:{},museumMode:'manual',collection:{},killLog:{},bosses:[],vip:true,vip2:true,communityTier:4,communityXP:.05,communityDrops:.05,progression:false};}
+function defaults(){return {...P.defaults,hunterStars:0,hunterMaster:'bram',hunterApex:false,hunterSeeker:false,hunterFinder:false,hunterTrophy:false,hunterMasterPerk:false,version:1,levels:{attack:30,strength:30,defense:30,ranged:30,magic:30,divinity:130,hunter:1},equip:Object.fromEntries(slots.map(slot=>[slot,null])),rarities:{},prayer:'',zone:'meadow',target:'guard',mode:playModes[0],minutes:60,trials:48,seed:4136,hpPercent:100,autoEat:true,threshold:50,foodWorstFirst:false,foods:[{name:'Cooked Minnow',qty:1}],ammo:[],infiniteFood:false,advancedAmmo:false,fallbackRune:'',infiniteAmmo:true,ammoWorstFirst:false,infinitePotions:false,infiniteCandies:false,potions:[],candy:'',candyMinutes:60,candyStrength:0.5,weather:'none',season:'none',museum:{},museumMode:'manual',collection:{},killLog:{},bosses:[],vip:true,vip2:true,communityTier:4,communityXP:.05,communityDrops:.05,progression:false};}
 function normalize(raw={}){
  const c={...defaults(),...clone(raw),...P.normalize(raw)};
  c.hunterStars=Math.floor(num(c.hunterStars,0,0,12));if(!P.data.hunter.masters.some(m=>m.id===c.hunterMaster))c.hunterMaster="bram";
@@ -74,7 +76,6 @@ function normalize(raw={}){
  c.equip=Object.fromEntries(slots.map(s=>[s,c.equip?.[s]||null]));
  c.equip.pet=canonicalPets.get(c.equip.pet)||null;
  for(const s of slots){const n=c.equip[s];if(!n||s==='pet')continue;if(!R.EQUIPMENT[n] || R.EQUIPMENT[n].slot!==(s==='ring2'?'ring1':s))c.equip[s]=null;}
- for(const slot of slots)if(R.EQUIPMENT[c.equip[slot]]?.hunterLvl>c.levels.hunter)c.equip[slot]=null;
  const w=R.EQUIPMENT[c.equip.weapon]||{},off=R.EQUIPMENT[c.equip.shield]||{};
  if((w.twoHand && !(w.ranged&&off.quiver)) || (off.quiver&&!w.ranged))c.equip.shield=null;
  const a=R.EQUIPMENT[c.equip.ammo]||{};
@@ -82,7 +83,7 @@ function normalize(raw={}){
  c.rarities=Object.fromEntries(slots.map(s=>[s,(R.EQUIPMENT[c.equip[s]]?.magicMult||R.EQUIPMENT[c.equip[s]]?.infinite)&&c.equip[s]!=='Wraith Rune'?1:Math.floor(num(c.rarities?.[s],1,1,21))]));
  if(!R.ZONES[c.zone]||c.zone==='winter')c.zone='meadow';
  if(!R.MONSTERS[c.zone].some(m=>m.id===c.target))c.target=R.MONSTERS[c.zone][0].id;
- if(!['active','background','offline'].includes(c.mode))c.mode='active';
+ c.mode=normalizePlayMode(c.mode);
  if(R.MONSTERS[c.zone].find(m=>m.id===c.target)._worldBoss){c.mode='active';c.hunterStars=0;c.minutes=2;c.singleKill=false;c.progression=false;}
  c.minutes=num(c.minutes,60,1,1440);c.trials=Math.floor(num(c.trials,48,8,c.singleKill?5000:256));c.seed=Math.floor(num(c.seed,4136,0,4294967295));
  c.hpPercent=num(c.hpPercent,100,1,100);c.threshold=num(c.threshold,50,1,100);
@@ -133,7 +134,7 @@ function makeContext(raw,seed){
  const weather={};for(const b of [R.WEATHERS[c.weather]?.bonus,R.SEASONS[c.season]?.bonus])for(const [k,v] of Object.entries(b||{}))weather[k]=(weather[k]||0)+v;
  g.talents=P.talents(c);
  const env={now:1,weather,vip:c.vip,vip2:c.vip2,candy:0,random:rng(seed??c.seed),guild:P.guild(c),guildXP:c.guildXP/100,communityXP:c.communityXP,heart:c.alphaHeart&&(c.mode==='active'||c.hunterStars>0)};
- const huntConfig={...c,rarityMultiplier:t=>R.getRarityByTier(t).mult};
+ const huntConfig={...c,allowAboveLevelHunterGear:true,rarityMultiplier:t=>R.getRarityByTier(t).mult};
  const hunt=()=>P.hunt(huntConfig,g,m);env.hunt=hunt;env.heart=c.alphaHeart&&(c.mode==='active'||hunt().enabled);
  const baseHp=m.hp;
  m.hp=Math.round(baseHp*hunt().mult);
@@ -179,13 +180,18 @@ function snapshot(raw){
  const hitAverage=incomingTotal/(rollMax-rollMin+1);
  const defense={netDR,drSources,armorReduction,bestiaryReduction:1-1/bestiaryDef,blockChance:1-penetration,incoming:{min:incomingRoll(rollMin),max:incomingRoll(rollMax),hitAverage,attackAverage:hitAverage*penetration},regen:Math.floor(pb.hp_regen||0)+(r.getPetDef(g.equip.pet)?.bonus.hp_per_tick||0)};
  const warnings=[];
+ const hunterGear=[...new Set(Object.values(c.equip))].filter(name=>R.EQUIPMENT[name]?.hunterLvl>c.levels.hunter);
+ if(hunterGear.length){
+  const requirements=hunterGear.map(name=>`${name} (level ${R.EQUIPMENT[name].hunterLvl})`).join(', ');
+  warnings.push(`This setup simulates gear above Hunter level ${c.levels.hunter}. In-game Hunter requirements are ${requirements}.`);
+ }
  if(c.hunterStars&&!c.huntGoal){if(!env.hunt().enabled)warnings.push('Hunter difficulty does not apply to this target.');else warnings.push('Fixed Hunt scenario: selected stars and perks stay active throughout. Offer generation, random Alpha appearances, hunt completion and Standing Hunt transitions are not simulated.');if((c.hunterStars>10?c.hunterStars-2:c.hunterStars)>P.huntStarCap(c.levels.hunter))warnings.push('This difficulty exceeds the Alpha cap for the selected Hunter level.');}
  if(c.alphaHeart&&c.mode!=='active'&&!c.hunterStars)warnings.push('This build omits Alpha Heart outside hunts in away combat; this scenario follows that behavior.');
  if((r.isUsingRanged()||r.isUsingMagic())&&!g.equip.ammo)warnings.push('Equip compatible arrows, a spell, or a rune before simulating.');
  if(c.zone==='haunted')warnings.push('Haunted Hollow is a hypothetical open-portal encounter here; seasonal access and portal expiry are not simulated.');
  if(c.progression&&c.mode!=='active')warnings.push('Away modes apply combat level-ups; maximum HP, walking and bestiary bonuses remain fixed during this simulation.');
  if(c.mode!=='active'&&c.candies.length&&!c.singleKill)warnings.push('Away combat uses each candy’s session-weighted bonus throughout, matching the game’s span handling.');
- if(c.mode==='offline'&&c.hpPercent!==100)warnings.push('Cold offline starts at full HP, as the game’s offline calculation does. The starting HP setting applies to active and background play.');
+ if(c.mode==='offline'&&c.hpPercent!==100)warnings.push('Offline starts at full HP. Active and Background use the starting HP setting.');
  if(c.infiniteFood||(c.advancedAmmo&&c.infiniteAmmo)||c.infinitePotions||c.infiniteCandies)warnings.push('Unlimited supplies enabled: this is a sustained-farming scenario.');
  const attacks=m._worldBoss?Infinity:expectedAttacks(m.hp,damageRolls),estimatedKph=(r.isUsingRanged()||r.isUsingMagic())&&!g.equip.ammo?0:3600/(attacks*.6+.8+1.5*walk);
  return {estimatedKph,expectedAttacks:attacks,stats,hp:g.maxHp,pb,defense,range:{min:Math.floor(transform(min)*env.hunt().damage),max:Math.floor(transform(cap)*env.hunt().damage*(env.heart?1.1:1))},average:avg,dps:avg/.6,walk,walkSeconds:1.5*walk,delay:.8+1.5*walk,walkParts:{lodge:r.getZoneWalkReduction(c.zone),boss:r.getZoneBossWalkReduction(c.zone),pet:r.getPetWalkSpeed()},incomingMax:Math.floor(r._maxIncomingHit(m,stats,pb)*env.hunt().incoming),enemyHitChance:penetration,bestiary:r.getBestiaryBonus(m.name),style:r.getCombatStyle(),warnings,museum:r.getMuseumBonus(),vampire:r.vampireSetBonus()};
