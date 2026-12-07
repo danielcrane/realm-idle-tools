@@ -49,7 +49,6 @@ function renderEncounterMode(){
  document.body.classList.toggle('hunter-encounter',hunter);
  for(const button of document.querySelectorAll('[data-encounter-mode]'))button.setAttribute('aria-pressed',button.dataset.encounterMode===config.encounterMode);
  $('encounter-count').hidden=hunter;
- $('encounter-event-note').hidden=hunter;
  $('results').hidden=hunter;
  $('comparison').hidden=hunter;
  $('hunt-results').hidden=!hunter;
