@@ -23,6 +23,10 @@
     const profile=M.defaults(),warnings=[],available=['skills','pets','inventory'];
     let currentGear=null;
     const inventory=profile.inventory;inventory.complete=true;
+    if([game.autoEquipWeights,game.ammoWorstFirst,game.alwaysBestRune,game.keptAmmo,game.keptAmmoTiers].some(value=>value!==undefined)){
+      inventory.autoEquip=M.autoEquipSettings({weights:game.autoEquipWeights,ammoWorstFirst:game.ammoWorstFirst,
+        alwaysBestRune:game.alwaysBestRune,keptAmmo:game.keptAmmo,keptAmmoTiers:game.keptAmmoTiers});
+    }
     const add=(n,count,rarity=null)=>{
       name(n);number(count,'quantity');if(!count)return;
       const row=inventory.items[n]||(inventory.items[n]={quantity:0,rarities:null});

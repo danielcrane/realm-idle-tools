@@ -4458,7 +4458,628 @@ function fightTick(){
 function beginFight(m){_fightSerial++;_pendingKill=null;currentFight={...m,currentHp:m.hp};if(env.hunt?.().enabled)currentFight._hon=true;isProcessingDeath=false;pending=null;if(m._worldBoss)window._wbTicksLeft=m.attemptTicks;}
 function activeStep(){pending=null;fightTick();return {delay:pending?.delay||0,dead:env.stop==='death',monsterHp:currentFight?.currentHp||0};}
 function resumeFight(){const p=pending;pending=null;if(p) p.fn();return {delay:pending?.delay||0,pending:!!pending};}
-return {getXPMultiplier,getGearSkillingBonus,talentLevel,getTalentBonus,getHallBonus,getHallDmgMult,potionKind,potionOn,getPotion,potionValue,potionMsLeft,_potionFromCharges,_potionUse,getPetDef,equippedSkillPetBonus,getPrayerBonuses,isUsingMagic,isUsingRanged,getCombatStyle,getPlayerStats,getMaxHit,getMinHitFrac,getMinHit,getHitRangeVs,_maxIncomingHit,getPetFlatDmg,getPetWalkSpeed,getPetGoldBoost,getPetBoneDouble,getLuckMultiplier,vampireSetCount,vampireSetBonus,museumUnlocked,lodgeUnlocked,getBestiaryBonus,getBestiaryDropMult,getBestiaryDmgMult,getBestiaryDefMult,getZoneWalkReduction,getZoneBossWalkReduction,getZoneWalkReductionTotal,getZoneWalkMult,_fightZoneOf,getMuseumRarity,getMuseumBonus,_isKeptFood,_autoEatFoods,getBestFood,_isKeptAmmo,_isKeptAmmoTier,_ammoTiers,_ammoPickTier,_dropKeptAmmo,_offlineConsumeAmmo,_slotRune,_ammoSwitch,_ammoStep,_recolorLine,_prayerBonusesRaw,_petB,_swingPen,_swingCut,_xmMon,_isXmasFood,_foodOk,_foodHeal,_petWorksVs,_xmPetRegen,_petRegen,collectionMuseumBonus,beginFight,activeStep,resumeFight,env,game};
+// Apply the original gear selection to a caller-supplied, in-memory inventory.
+function autoEquip(style){
+  const window={},tMisc=x=>x,tSkill=x=>x,notify=noop;
+function equipBestGear(style){
+  game.combatStyle = style;
+  if(style==='melee') window._tutMeleePressed = true; 
+
+  
+  const savedPet = game.equip.pet;
+
+  
+  for(const slot of Object.keys(game.equip)){
+    if(slot === 'pet') continue; 
+    if(game.equip[slot]){
+      const item = game.equip[slot];
+      const tier = game.equippedRarity[slot] || 1;
+      
+      
+      if(itemHasRarity(item)){
+        if(!game.itemRarities[item]) game.itemRarities[item] = {};
+        game.itemRarities[item][tier] = (game.itemRarities[item][tier]||0)+1;
+      } else {
+        game.inv[item]=(game.inv[item]||0)+1;
+      }
+      
+      game.equip[slot]=null;
+      delete game.equippedRarity[slot];
+    }
+  }
+  
+  
+  const available = [];
+  
+  
+  if(game.itemRarities){
+    for(const[name, tiers] of Object.entries(game.itemRarities)){
+      if(EQUIPMENT[name] && !_hunterLocked(name)){
+        const totalQty = Object.values(tiers).reduce((sum, tierQty) => sum + tierQty, 0);
+        if(totalQty > 0){
+          available.push({name, ...EQUIPMENT[name]});
+        }
+      }
+    }
+  }
+  
+  
+  for(const[name,qty]of Object.entries(game.inv)){
+    if(EQUIPMENT[name] && qty > 0 && !itemHasRarity(name)){
+      available.push({name, ...EQUIPMENT[name]});
+    }
+  }
+  
+  const _ammoUsable = (n) => itemHasRarity(n) ? _ammoTiers(n).length > 0 : !_isKeptAmmoTier(n, 1);
+  for(let i = available.length - 1; i >= 0; i--) if(_isLockableAmmo(available[i].name) && !_ammoUsable(available[i].name)) available.splice(i, 1);
+  
+  if(style === 'melee'){
+    
+    const findBest = (slot, scoreFn) => {
+      const items = available.filter(i => i.slot === slot && !i.ranged);
+      if(items.length === 0) return null;
+      
+      items.sort((a,b) => {
+        const aTier = getBestRarityTier(a.name);
+        const bTier = getBestRarityTier(b.name);
+        const aMult = getRarityByTier(aTier).mult;
+        const bMult = getRarityByTier(bTier).mult;
+        return ((scoreFn(b) * bMult) - (scoreFn(a) * aMult)) || (bMult - aMult)
+          || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      });
+      return items[0];
+    };
+    
+    
+    const weapons = available.filter(i => i.slot === 'weapon' && !i.ranged);
+    const shields = available.filter(i => i.slot === 'shield');
+    
+    let best1h = null, best1hTier = 1, best1hMult = 1;
+    let bestShield = null, bestShieldTier = 1, bestShieldMult = 1;
+    let best2h = null, best2hTier = 1, best2hMult = 1;
+    
+    
+    const oneHanders = weapons.filter(w => !w.twoHand);
+    if(oneHanders.length > 0){
+      oneHanders.forEach(w => {
+        const tier = getBestRarityTier(w.name);
+        const mult = getRarityByTier(tier).mult;
+        const score = ((w.atk||0) + (w.str||0) + (w.lifesteal||0)*1000) * mult;
+        const bestScore = best1h ? ((best1h.atk||0) + (best1h.str||0) + (best1h.lifesteal||0)*1000) * best1hMult : 0;
+        if(score > bestScore){
+          best1h = w;
+          best1hTier = tier;
+          best1hMult = mult;
+        }
+      });
+    }
+    
+    
+    if(shields.length > 0){
+      shields.forEach(s => {
+        const tier = getBestRarityTier(s.name);
+        const mult = getRarityByTier(tier).mult;
+        const score = ((s.def||0) + (s.str||0) + (s.atk||0)) * mult;
+        const bestScore = bestShield ? ((bestShield.def||0) + (bestShield.str||0) + (bestShield.atk||0)) * bestShieldMult : 0;
+        if(score > bestScore){
+          bestShield = s;
+          bestShieldTier = tier;
+          bestShieldMult = mult;
+        }
+      });
+    }
+    
+    
+    const twoHanders = weapons.filter(w => w.twoHand);
+    if(twoHanders.length > 0){
+      twoHanders.forEach(w => {
+        const tier = getBestRarityTier(w.name);
+        const mult = getRarityByTier(tier).mult;
+        const score = ((w.atk||0) + (w.str||0) + (w.lifesteal||0)*1000) * mult;
+        const bestScore = best2h ? ((best2h.atk||0) + (best2h.str||0) + (best2h.lifesteal||0)*1000) * best2hMult : 0;
+        if(score > bestScore){
+          best2h = w;
+          best2hTier = tier;
+          best2hMult = mult;
+        }
+      });
+    }
+    
+    
+    const _aewWpn = _getAutoEquipWeights();
+    const _wScore = (it, mult) => it ? (((it.atk||0)+(it.str||0))*_aewWpn.O + (it.def||0)*_aewWpn.D + (it.lifesteal||0)*1000*_aewWpn.L) * mult : 0;
+    const combo1hScore = _wScore(best1h, best1hMult) + _wScore(bestShield, bestShieldMult);
+    const combo2hScore = _wScore(best2h, best2hMult);
+
+    
+    if(best2h && (!best1h || combo2hScore > combo1hScore)){
+      equipItemSilent(best2h.name);
+    } else if(best1h){
+      equipItemSilent(best1h.name);
+      if(bestShield) equipItemSilent(bestShield.name);
+    }
+    
+    
+    
+    const _aewMelee = _getAutoEquipWeights();
+    for(const slot of ['helm','body','legs','boots','gloves','cape','amulet']){
+      const best = findBest(slot, i => ((i.atk||0)+(i.str||0))*_aewMelee.O + (i.def||0)*_aewMelee.D + (i.lifesteal||0)*1000*_aewMelee.L);
+      if(best) equipItemSilent(best.name);
+    }
+    
+    
+    const _sigils = available.filter(i => i.sigil);
+    if(_sigils.length){
+      _sigils.sort((a,b) => ((b.meleeMult||0) + (getRarityByTier(getBestRarityTier(b.name)).mult-1)*(b.meleeScale||0)) - ((a.meleeMult||0) + (getRarityByTier(getBestRarityTier(a.name)).mult-1)*(a.meleeScale||0)));
+      equipItemSilent(_sigils[0].name);
+    }
+
+    
+    equipBestRings('melee');
+  } else if(style === 'ranged'){
+    
+    const findBest = (slot, scoreFn) => {
+      const items = available.filter(i => i.slot === slot);
+      if(items.length === 0) return null;
+      
+      items.sort((a,b) => {
+        const aTier = getBestRarityTier(a.name);
+        const bTier = getBestRarityTier(b.name);
+        const aMult = getRarityByTier(aTier).mult;
+        const bMult = getRarityByTier(bTier).mult;
+        return ((scoreFn(b) * bMult) - (scoreFn(a) * aMult)) || (bMult - aMult)
+          || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      });
+      return items[0].name;
+    };
+    
+    
+    const rangedWeapons = available.filter(i => i.slot === 'weapon' && i.ranged);
+    if(rangedWeapons.length > 0){
+      rangedWeapons.sort((a,b) => {
+        const aTier = getBestRarityTier(a.name);
+        const bTier = getBestRarityTier(b.name);
+        const aMult = getRarityByTier(aTier).mult;
+        const bMult = getRarityByTier(bTier).mult;
+        return ((b.rng||0) * bMult) - ((a.rng||0) * aMult);
+      });
+      equipItemSilent(rangedWeapons[0].name);
+    }
+    
+    
+    if(game.ammoWorstFirst){
+      const arrows = available.filter(i => i.slot === 'ammo' && i.rngBonus);
+      if(arrows.length > 0){
+        arrows.sort((a, b) => {
+          if(a.rngBonus !== b.rngBonus) return a.rngBonus - b.rngBonus;
+          return (_ammoPickTier(a.name, true) || 1) - (_ammoPickTier(b.name, true) || 1);
+        });
+        const worstArrow = arrows[0];
+        equipItemSilent(worstArrow.name, _ammoPickTier(worstArrow.name, true));   
+      }
+    } else {
+      const bestAmmo = findBest('ammo', i => i.rngBonus ? i.rngBonus : -Infinity);
+      if(bestAmmo && EQUIPMENT[bestAmmo]?.rngBonus) equipItemSilent(bestAmmo, _ammoPickTier(bestAmmo, false));   
+    }
+    
+    const _aewRanged = _getAutoEquipWeights();
+    for(const slot of ['helm','body','legs','boots','gloves','cape','amulet']){
+      const best = findBest(slot, i => (i.rng||0)*_aewRanged.O + (i.def||0)*_aewRanged.D + (i.lifesteal||0)*1000*_aewRanged.L);
+      if(best) equipItemSilent(best);
+    }
+    
+    
+    const _quivers = available.filter(i => i.quiver);
+    if(_quivers.length){
+      _quivers.sort((a,b) => ((b.rangedMult||0) + (getRarityByTier(getBestRarityTier(b.name)).mult-1)*(b.rangedScale||0)) - ((a.rangedMult||0) + (getRarityByTier(getBestRarityTier(a.name)).mult-1)*(a.rangedScale||0)));
+      equipItemSilent(_quivers[0].name);
+    }
+
+    
+    equipBestRings('ranged');
+  } else if(style === 'magic'){
+    
+    const findBest = (slot, scoreFn) => {
+      const items = available.filter(i => i.slot === slot);
+      if(items.length === 0) return null;
+      
+      items.sort((a,b) => {
+        const aTier = getBestRarityTier(a.name);
+        const bTier = getBestRarityTier(b.name);
+        const aMult = getRarityByTier(aTier).mult;
+        const bMult = getRarityByTier(bTier).mult;
+        return ((scoreFn(b) * bMult) - (scoreFn(a) * aMult)) || (bMult - aMult)
+          || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      });
+      return items[0].name;
+    };
+    
+    
+    const magicWeapons = available.filter(i => i.slot === 'weapon' && i.magic);
+    const magicShields = available.filter(i => i.slot === 'shield');
+    
+    let best1hWand = null, best1hTier = 1, best1hMult = 1;
+    let bestTome = null, bestTomeTier = 1, bestTomeMult = 1;
+    let best2hStaff = null, best2hTier = 1, best2hMult = 1;
+    
+    
+    const oneHandMagic = magicWeapons.filter(w => !w.twoHand);
+    if(oneHandMagic.length > 0){
+      oneHandMagic.forEach(w => {
+        const tier = getBestRarityTier(w.name);
+        const mult = getRarityByTier(tier).mult;
+        const score = (w.magic||0) * mult;
+        const bestScore = best1hWand ? (best1hWand.magic||0) * best1hMult : 0;
+        if(score > bestScore){
+          best1hWand = w;
+          best1hTier = tier;
+          best1hMult = mult;
+        }
+      });
+    }
+    
+    
+    if(magicShields.length > 0){
+      magicShields.forEach(s => {
+        const tier = getBestRarityTier(s.name);
+        const mult = getRarityByTier(tier).mult;
+        const score = ((s.magic||0)*2 + (s.def||0)) * mult;
+        const bestScore = bestTome ? ((bestTome.magic||0)*2 + (bestTome.def||0)) * bestTomeMult : 0;
+        if(score > bestScore){
+          bestTome = s;
+          bestTomeTier = tier;
+          bestTomeMult = mult;
+        }
+      });
+    }
+    
+    
+    const twoHandMagic = magicWeapons.filter(w => w.twoHand);
+    if(twoHandMagic.length > 0){
+      twoHandMagic.forEach(w => {
+        const tier = getBestRarityTier(w.name);
+        const mult = getRarityByTier(tier).mult;
+        const score = (w.magic||0) * mult;
+        const bestScore = best2hStaff ? (best2hStaff.magic||0) * best2hMult : 0;
+        if(score > bestScore){
+          best2hStaff = w;
+          best2hTier = tier;
+          best2hMult = mult;
+        }
+      });
+    }
+    
+    
+    const _aewMag = _getAutoEquipWeights();
+    const _wScoreM = (it, mult) => it ? ((it.magic||0)*_aewMag.O + (it.def||0)*_aewMag.D + (it.lifesteal||0)*1000*_aewMag.L) * mult : 0;
+    const combo1hScore = _wScoreM(best1hWand, best1hMult) + _wScoreM(bestTome, bestTomeMult);
+    const combo2hScore = _wScoreM(best2hStaff, best2hMult);
+
+    
+    if(best2hStaff && ((!best1hWand && !bestTome) || combo2hScore > combo1hScore)){
+      equipItemSilent(best2hStaff.name);
+    } else {
+      if(best1hWand) equipItemSilent(best1hWand.name);
+      if(bestTome) equipItemSilent(bestTome.name);
+    }
+    
+    
+    const magicAmmo = available.filter(i => i.slot === 'ammo' && i.magicMult);
+    
+    const _runeEff = (i) => (i.magicMult||0) + (getRarityByTier(getBestRarityTier(i.name)).mult - 1) * (EQUIPMENT[i.name]?.magicScale || 0);
+    if(magicAmmo.length > 0){
+      if(game.alwaysBestRune){
+        const runes = magicAmmo.filter(i => EQUIPMENT[i.name]?.infinite);
+        if(runes.length > 0){
+          runes.sort((a,b) => _runeEff(b) - _runeEff(a));
+          equipItemSilent(runes[0].name);
+        } else {
+          
+          magicAmmo.sort((a,b) => game.ammoWorstFirst
+            ? (a.magicMult||0) - (b.magicMult||0)
+            : (b.magicMult||0) - (a.magicMult||0)
+          );
+          equipItemSilent(magicAmmo[0].name, _ammoPickTier(magicAmmo[0].name, false));
+        }
+      } else {
+        const runesOnly = magicAmmo.filter(i => EQUIPMENT[i.name]?.infinite);
+        const spellsOnly = magicAmmo.filter(i => !EQUIPMENT[i.name]?.infinite);
+        runesOnly.sort((a,b) => _runeEff(b) - _runeEff(a));
+        const bestRune = runesOnly[0] || null;
+        const bestRuneMult = bestRune ? _runeEff(bestRune) : 0;
+
+        if(game.ammoWorstFirst && bestRune){
+          
+          equipItemSilent(bestRune.name);
+        } else {
+          
+          const candidateSpells = bestRune ? spellsOnly.filter(s => (s.magicMult||0) > bestRuneMult) : spellsOnly;
+          if(candidateSpells.length > 0){
+            candidateSpells.sort((a,b) => (b.magicMult||0) - (a.magicMult||0));
+            equipItemSilent(candidateSpells[0].name, _ammoPickTier(candidateSpells[0].name, false));
+          } else if(bestRune){
+            equipItemSilent(bestRune.name);
+          } else if(spellsOnly.length > 0){
+            spellsOnly.sort((a,b) => (b.magicMult||0) - (a.magicMult||0));
+            equipItemSilent(spellsOnly[0].name, _ammoPickTier(spellsOnly[0].name, false));
+          }
+        }
+      }
+    }
+    
+    const _aewMagic = _getAutoEquipWeights();
+    for(const slot of ['helm','body','legs','boots','gloves','cape','amulet']){
+      const best = findBest(slot, i => (i.magic||0)*_aewMagic.O + (i.def||0)*_aewMagic.D + (i.lifesteal||0)*1000*_aewMagic.L);
+      if(best) equipItemSilent(best);
+    }
+    
+    
+    equipBestRings('magic');
+  }
+
+  _autoEquipAshlynSet(style);
+  recalcProductionSpeed();   
+  saveGame();
+  render();
+  notify(tN('Equipped best {0} gear!', _nh(style==='melee' ? tMisc('Melee') : tSkill(style))), 'success');
+}
+function equipBestRings(style){
+  
+  const buildAvailable = () => {
+    const available = [];
+    
+    
+    if(game.itemRarities){
+      for(const[name, tiers] of Object.entries(game.itemRarities)){
+        if(EQUIPMENT[name] && EQUIPMENT[name].slot === 'ring1' && !_hunterLocked(name)){
+          const eq = EQUIPMENT[name];
+          for(const[tier, count] of Object.entries(tiers)){
+            if(count > 0){
+              
+              available.push({name, ...eq, tier: parseInt(tier), qty: count});
+            }
+          }
+        }
+      }
+    }
+    
+    
+    for(const[name,qty]of Object.entries(game.inv)){
+      if(EQUIPMENT[name] && EQUIPMENT[name].slot === 'ring1' && qty > 0){
+        
+        if(!itemHasRarity(name)){
+          const eq = EQUIPMENT[name];
+          available.push({name, ...eq, tier: 1, qty: qty});
+        }
+      }
+    }
+    
+    return available;
+  };
+  
+  
+  const _aewRing = _getAutoEquipWeights();
+  const scoreRing = (ring) => {
+    let baseStat;
+    if(style === 'magic'){
+      baseStat = (ring.magic||0)*_aewRing.O + (ring.def||0)*_aewRing.D + (ring.lifesteal||0)*1000*_aewRing.L;
+    } else if(style === 'ranged'){
+      baseStat = (ring.rng||0)*_aewRing.O + (ring.def||0)*_aewRing.D + (ring.lifesteal||0)*1000*_aewRing.L;
+    } else {
+      baseStat = ((ring.atk||0)+(ring.str||0))*_aewRing.O + (ring.def||0)*_aewRing.D + (ring.lifesteal||0)*1000*_aewRing.L;
+    }
+    const rarityMult = getRarityByTier(ring.tier).mult;
+    return baseStat * rarityMult;
+  };
+  
+  
+  const equipRingToSlot = (slot) => {
+    const available = buildAvailable();
+    if(available.length === 0) return;
+    
+    
+    const scored = available.map(r => ({...r, score: scoreRing(r)}));
+    
+    
+    scored.sort((a, b) => (b.score - a.score) || (b.tier - a.tier));
+    
+    const ring = scored[0];
+    
+    
+    if(ring.qty <= 0) return;
+    
+    game.equip[slot] = ring.name;
+    game.equippedRarity[slot] = ring.tier;
+    
+    
+    if(itemHasRarity(ring.name) && game.itemRarities[ring.name]){
+      game.itemRarities[ring.name][ring.tier]--;
+      if(game.itemRarities[ring.name][ring.tier] <= 0) delete game.itemRarities[ring.name][ring.tier];
+      if(Object.keys(game.itemRarities[ring.name]).length === 0) delete game.itemRarities[ring.name];
+      
+      if(game.inv[ring.name]) delete game.inv[ring.name];
+    } else {
+      game.inv[ring.name]--;
+      if(game.inv[ring.name] <= 0) delete game.inv[ring.name];
+    }
+  };
+  
+  
+  equipRingToSlot('ring1');
+  equipRingToSlot('ring2');
+}
+function _autoEquipAshlynSet(style){
+  const worn = Object.values(game.equip);
+  const own = n => EQUIPMENT[n] && (worn.includes(n) || Object.values((game.itemRarities || {})[n] || {}).some(q => q > 0));
+  const bySlot = {};
+  for(const n of [...WORLD_BOSS.gearWeapons.filter(g => _gearStyle(g) === style), ...WORLD_BOSS.gearArmor]){
+    const s = EQUIPMENT[n] && EQUIPMENT[n].slot;
+    if(own(n) && game.equip[s] !== n) (bySlot[s] = bySlot[s] || []).push(n);
+  }
+  const slots = Object.keys(bySlot);
+  if(!slots.length) return;
+  const opts = slots.map(s => [null, ...bySlot[s]]);   
+  const w = _getAutoEquipWeights();
+  const score = st => (style === 'melee' ? st.atk + st.str : style === 'ranged' ? st.rng : st.mag) * w.O + st.def * w.D + (st.lifesteal || 0) * 1000 * w.L;
+  const statsOf = (eq, rr) => { const e0 = game.equip, r0 = game.equippedRarity; game.equip = eq; game.equippedRarity = rr; try { return getPlayerStats(); } finally { game.equip = e0; game.equippedRarity = r0; } };
+  let best = score(getPlayerStats()), pick = null;
+  const at = slots.map(() => 0);
+  for(;;){
+    let k = 0;
+    while(k < at.length && ++at[k] === opts[k].length) at[k++] = 0;
+    if(k === at.length) break;   
+    const eq = {...game.equip}, rr = {...game.equippedRarity};
+    for(let i = 0; i < slots.length; i++){
+      const n = opts[i][at[i]];
+      if(!n) continue;
+      const e = EQUIPMENT[n];
+      eq[e.slot] = n; rr[e.slot] = getBestRarityTier(n);
+      if(e.twoHand && e.slot === 'weapon' && eq.shield && !(EQUIPMENT[eq.shield]?.quiver && e.ranged)){ eq.shield = null; delete rr.shield; }
+    }
+    const sc = score(statsOf(eq, rr));
+    if(sc > best + 1e-9){ best = sc; pick = at.slice(); }
+  }
+  if(pick) pick.forEach((j, i) => { if(opts[i][j]) equipItemSilent(opts[i][j]); });
+}
+function equipItemSilent(name, forceTier, slotOverride){
+  const eq=EQUIPMENT[name];
+  if(!eq)return;
+  
+  const slot = slotOverride || eq.slot;
+
+  
+  const hasInInv = (game.inv[name] || 0) > 0;
+  const hasInRarities = game.itemRarities && game.itemRarities[name] && Object.keys(game.itemRarities[name]).length > 0;
+
+  if(!hasInInv && !hasInRarities) return;
+
+  
+  if(itemHasRarity(name) && game.inv[name] && game.inv[name] > 0 && (!game.itemRarities[name] || Object.keys(game.itemRarities[name]).length === 0)){
+    console.log('LEGACY MIGRATION:', name, 'from game.inv qty:', game.inv[name]);
+    if(!game.itemRarities[name]) game.itemRarities[name] = {};
+    game.itemRarities[name][1] = game.inv[name];
+    delete game.inv[name]; 
+  }
+
+  const bestTier = forceTier || getBestRarityTier(name);
+  console.log('equipItemSilent:', name, 'bestTier:', bestTier, 'available tiers:', game.itemRarities[name] ? Object.keys(game.itemRarities[name]) : 'none');
+  if(itemHasRarity(name) && (!game.itemRarities[name] || !game.itemRarities[name][bestTier])) return;
+  
+  if(eq.slot === 'weapon') _ejectSigilForWeapon(eq);
+  
+  if(eq.twoHand && eq.slot==='weapon' && game.equip.shield && !(EQUIPMENT[game.equip.shield]?.quiver && eq.ranged)){
+    const oldShield = game.equip.shield;
+    const oldTier = game.equippedRarity.shield || 1;
+    
+    if(itemHasRarity(oldShield)){
+      if(!game.itemRarities[oldShield]) game.itemRarities[oldShield] = {};
+      game.itemRarities[oldShield][oldTier] = (game.itemRarities[oldShield][oldTier]||0)+1;
+    } else {
+      game.inv[oldShield]=(game.inv[oldShield]||0)+1;
+    }
+    
+    game.equip.shield=null;
+    delete game.equippedRarity.shield;
+  }
+  
+  if(eq.slot==='shield' && game.equip.weapon){
+    const currentWeapon = EQUIPMENT[game.equip.weapon];
+    if(currentWeapon && currentWeapon.twoHand && !(eq.quiver && currentWeapon.ranged)){
+      const oldWeapon = game.equip.weapon;
+      const oldTier = game.equippedRarity.weapon || 1;
+      
+      if(itemHasRarity(oldWeapon)){
+        if(!game.itemRarities[oldWeapon]) game.itemRarities[oldWeapon] = {};
+        game.itemRarities[oldWeapon][oldTier] = (game.itemRarities[oldWeapon][oldTier]||0)+1;
+      } else {
+        game.inv[oldWeapon]=(game.inv[oldWeapon]||0)+1;
+      }
+      
+      game.equip.weapon=null;
+      delete game.equippedRarity.weapon;
+    }
+  }
+  
+  if(game.equip[slot]){
+    const oldItem = game.equip[slot];
+    const oldTier = game.equippedRarity[slot] || 1;
+
+    
+    if(itemHasRarity(oldItem)){
+      if(!game.itemRarities[oldItem]) game.itemRarities[oldItem] = {};
+      game.itemRarities[oldItem][oldTier] = (game.itemRarities[oldItem][oldTier]||0)+1;
+    } else {
+      game.inv[oldItem]=(game.inv[oldItem]||0)+1;
+    }
+  }
+
+  game.equip[slot]=name;
+  game.equippedRarity[slot]=bestTier;
+  
+  
+  if(itemHasRarity(name)){
+    if(game.itemRarities[name] && game.itemRarities[name][bestTier]){
+      game.itemRarities[name][bestTier]--;
+      if(game.itemRarities[name][bestTier]<=0) delete game.itemRarities[name][bestTier];
+      if(Object.keys(game.itemRarities[name]).length===0) delete game.itemRarities[name];
+    }
+  } else {
+    if(game.inv[name] && game.inv[name] > 0){
+      game.inv[name]--;
+      if(game.inv[name]<=0)delete game.inv[name];
+    }
+  }
+}
+function _ejectSigilForWeapon(weaponDef){
+  if(!weaponDef || (!weaponDef.ranged && !weaponDef.magic)) return;
+  const ammoName = game.equip.ammo;
+  if(!ammoName || !EQUIPMENT[ammoName]?.sigil) return;
+  const t = game.equippedRarity?.ammo || 1;
+  if(itemHasRarity(ammoName)){
+    if(!game.itemRarities[ammoName]) game.itemRarities[ammoName] = {};
+    game.itemRarities[ammoName][t] = (game.itemRarities[ammoName][t]||0)+1;
+  } else {
+    game.inv[ammoName] = (game.inv[ammoName]||0)+1;
+  }
+  game.equip.ammo = null;
+  delete game.equippedRarity.ammo;
+}
+function _getAutoEquipWeights(){
+  const w = game.autoEquipWeights || {offense:2,defense:1,lifesteal:0};
+  return {O: w.offense||0, D: w.defense||0, L: w.lifesteal||0};
+}
+function _hunterLocked(name){ const e = EQUIPMENT[name]; return !!(e && e.hunterLvl && getLevel((game.skills && game.skills.hunter) || 0) < e.hunterLvl); }
+function _gearStyle(name){
+  const eq = EQUIPMENT[name];
+  if(!eq) return 'melee';
+  
+  
+  if(eq.magic || eq.magicMult) return 'magic';
+  if(eq.ranged || eq.rng || eq.rngBonus || eq.rangedMult || eq.quiver) return 'ranged';
+  return 'melee';
+}
+function itemHasRarity(itemName){
+  
+  if(itemName === 'Arrow Shafts') return false;
+  if(itemName === 'Bowstring') return false;
+  
+  
+  const eq = EQUIPMENT[itemName];
+  if(eq && eq.slot === 'ammo' && eq.magicMult && !eq.rune) return false;   
+  
+  return EQUIPMENT[itemName] || 
+         itemName.includes('Axe') || itemName.includes('Pick') || itemName.includes('Rod') ||
+         itemName.includes('Bow') || itemName.includes('Arrows'); 
+}
+function getBestRarityTier(itemName){
+  if(!game.itemRarities[itemName]) return 1;
+  const tiers = Object.keys(game.itemRarities[itemName]).map(Number).filter(t => game.itemRarities[itemName][t] > 0);
+  return tiers.length > 0 ? Math.max(...tiers) : 1;
+}
+function _isLockableAmmo(name){ const eq = EQUIPMENT[name]; return !!(eq && eq.slot === 'ammo' && !eq.infinite && !eq.sigil && (eq.rngBonus || eq.magicMult)); }
+  equipBestGear(style);
+}
+return {getXPMultiplier,getGearSkillingBonus,talentLevel,getTalentBonus,getHallBonus,getHallDmgMult,potionKind,potionOn,getPotion,potionValue,potionMsLeft,_potionFromCharges,_potionUse,getPetDef,equippedSkillPetBonus,getPrayerBonuses,isUsingMagic,isUsingRanged,getCombatStyle,getPlayerStats,getMaxHit,getMinHitFrac,getMinHit,getHitRangeVs,_maxIncomingHit,getPetFlatDmg,getPetWalkSpeed,getPetGoldBoost,getPetBoneDouble,getLuckMultiplier,vampireSetCount,vampireSetBonus,museumUnlocked,lodgeUnlocked,getBestiaryBonus,getBestiaryDropMult,getBestiaryDmgMult,getBestiaryDefMult,getZoneWalkReduction,getZoneBossWalkReduction,getZoneWalkReductionTotal,getZoneWalkMult,_fightZoneOf,getMuseumRarity,getMuseumBonus,_isKeptFood,_autoEatFoods,getBestFood,_isKeptAmmo,_isKeptAmmoTier,_ammoTiers,_ammoPickTier,_dropKeptAmmo,_offlineConsumeAmmo,_slotRune,_ammoSwitch,_ammoStep,_recolorLine,_prayerBonusesRaw,_petB,_swingPen,_swingCut,_xmMon,_isXmasFood,_foodOk,_foodHeal,_petWorksVs,_xmPetRegen,_petRegen,collectionMuseumBonus,beginFight,activeStep,resumeFight,autoEquip,env,game};
 }
 const API={version:'4.1.6.0',TALENTS,CC_TIERS,RARITIES,EQUIPMENT,MONSTERS,ZONES,POTIONS,POTION_MINUTES,POTION_KIND,FOOD_HEALS,BONE_TYPES,EVENT_PETS,BOSS_PETS,SKILL_PETS,MONSTER_PETS,PRAYERS,TOME_UNLOCKED_PRAYERS,BESTIARY_TIERS,WORLD_BOSS,ASHLYN_CHEST_SIZES,MUSEUM_TIER_MULT,MUSEUM_BASE,MUSEUM_CAP,MUSEUM_DEF_CAP,MUSEUM_DR_CAP,FORGE_MATERIAL_TIER,ASSET_PATHS,PNG_ICONS,SVG,MONSTER_TINTS,CANDY_KINDS,CANDY_TIERS,CANDY_TIER_AURA,WEATHERS,SEASONS,XMAS_TIER_AURA,XMAS_TREATS,CANDY_DEFS,getLevel,getXPFor,hpPerDefLvl,getMaxHpFor,getRarityByTier,getItemMaterialTier,museumRarityFactor,museumFamilies,museumWeaponMult,getPngPath,icon,itemIcon,monsterIcon,candyIcon,wbChestFor,wbCacheChance,ashlynChestSize,isAshlynChest,create};
 if(typeof module!=='undefined') module.exports=API;

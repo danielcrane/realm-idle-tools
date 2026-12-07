@@ -51,7 +51,7 @@
       <section id="section-skills" aria-labelledby="heading-skills"><div class="section-heading"><div><span class="eyebrow">01 / The Foundations</span><h2 id="heading-skills">Skill Levels</h2><p>Enter your current levels. Exact total XP is optional and sets the matching level automatically.</p></div></div><div id="skill-groups"></div></section>
       <section id="section-pets" aria-labelledby="heading-pets" hidden><div class="section-heading"><div><span class="eyebrow">02 / Your Companions</span><h2 id="heading-pets">Pets</h2><p>Mark the pets you own, then choose a companion for each gear set.</p></div></div><div class="filters"><label>Find a Pet<input id="pet-search" type="search" placeholder="Search names or bonuses…"></label><label>Category<select id="pet-category"><option value="">All Pets</option><option>Skilling</option><option>Boss</option><option>Monster</option><option>Event</option></select></label><label class="check"><input id="pets-owned-only" type="checkbox">Owned only</label></div><p id="pet-results" class="muted"></p><div id="pet-grid" class="pet-grid"></div></section>
       <section id="section-museum" aria-labelledby="heading-museum" hidden><div class="section-heading"><div><span class="eyebrow">03 / The Collection</span><h2 id="heading-museum">Museum</h2><p>Record the highest rarity you have collected for each item, even if you no longer own it.</p></div><label>Bonus Source<select id="museum-mode"><option value="collection">Recorded Collection</option><option value="manual">Displayed In-Game Bonuses</option></select></label></div><p id="museum-unlock" class="notice"></p><div id="museum-bonuses" class="bonus-grid"></div><div id="museum-manual" class="panel" hidden></div><div class="panel"><h3>Item Collection</h3><p class="muted">Choose a combat style and expand a tier. Record each item’s highest collected rarity, or choose Unowned.</p><div class="museum-toolbar"><div id="museum-filter" class="museum-style-selector" role="group" aria-label="Combat Style"></div><div class="filters museum-search-row"><label>Find an Item<input id="museum-search" type="search" placeholder="Try Mythril, staff, or shield…"></label></div></div><div id="museum-list"></div></div></section>
-      <section id="section-combat" aria-labelledby="heading-combat" hidden><div class="section-heading"><div><span class="eyebrow">04 / Ready for Battle</span><h2 id="heading-combat">Combat Gear Sets</h2><p>Save equipment, rarities, a pet, and a blessing under a name you recognise.</p></div><button type="button" class="primary" data-new-set="combat">＋ New Combat Set</button></div><div id="combat-sets"></div></section>
+      <section id="section-combat" aria-labelledby="heading-combat" hidden><div class="section-heading"><div><span class="eyebrow">04 / Ready for Battle</span><h2 id="heading-combat">Combat Gear Sets</h2><p>Save equipment, rarities, a pet, and a blessing under a name you recognise.</p></div><div class="actions"><button type="button" id="auto-equip">Auto-Equip from Inventory</button><button type="button" class="primary" data-new-set="combat">＋ New Combat Set</button></div></div><div id="combat-sets"></div></section>
       <section id="section-skilling" aria-labelledby="heading-skilling" hidden><div class="section-heading"><div><span class="eyebrow">05 / Tools of the Trade</span><h2 id="heading-skilling">Skilling Gear</h2><p>Record your best skilling items: one piece per slot for each gathering skill, plus shared amulets and two Pearl Rings.</p></div></div><div id="skilling-sets"></div></section>
       <section id="section-account" aria-labelledby="heading-account" hidden><div class="section-heading"><div><span class="eyebrow">06 / Beyond Your Equipment</span><h2 id="heading-account">Account &amp; Unlocks</h2><p>Record account bonuses and progression shared by your character’s setups.</p></div></div><div id="account-fields"></div></section>
       <section id="section-inventory" aria-labelledby="heading-inventory" hidden>
@@ -69,6 +69,22 @@
 <dialog id="skilling-picker" aria-labelledby="skilling-picker-title">
   <div class="share-heading"><div><span id="skilling-picker-context" class="eyebrow"></span><h2 id="skilling-picker-title">Choose Gear</h2></div><button type="button" id="skilling-picker-close" aria-label="Close Gear Picker">×</button></div>
   <div id="skilling-picker-controls"></div><div id="skilling-picker-items"></div>
+</dialog>
+<dialog id="auto-equip-dialog" aria-labelledby="auto-equip-title">
+  <h2 id="auto-equip-title">Auto-Equip a Combat Set</h2>
+  <p class="note">Choose a style and priorities to create a new set from your recorded inventory. Items without a rarity breakdown use Common.</p>
+  <form id="auto-equip-form">
+    <label>Combat Style<select name="style"><option value="melee">Melee</option><option value="ranged">Ranged</option><option value="magic">Magic</option></select></label>
+    <fieldset><legend>Stat Weights</legend><div class="three-col">
+      <label>Offense<input name="offense" type="number" min="0" max="3" step="0.5" required></label>
+      <label>Defense<input name="defense" type="number" min="0" max="3" step="0.5" required></label>
+      <label>Lifesteal<input name="lifesteal" type="number" min="0" max="3" step="0.5" required></label>
+    </div></fieldset>
+    <label class="check"><input name="ammoWorstFirst" type="checkbox">Use Weakest Ammo First</label>
+    <label class="check"><input name="alwaysBestRune" type="checkbox">Always Auto-Equip Best Rune</label>
+    <p id="auto-equip-error" class="warning" role="alert"></p>
+    <div class="actions"><button type="button" id="auto-equip-cancel">Cancel</button><button type="submit" class="primary">Generate Combat Set</button></div>
+  </form>
 </dialog>
 <dialog id="combat-picker" aria-labelledby="combat-picker-title">
   <div class="share-heading"><div><span id="combat-picker-context" class="eyebrow"></span><h2 id="combat-picker-title">Choose Gear</h2></div><button type="button" id="combat-picker-close" aria-label="Close Combat Picker">×</button></div>

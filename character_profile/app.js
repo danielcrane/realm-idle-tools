@@ -75,9 +75,14 @@
     $('museum-list').querySelectorAll('details').forEach(el=>el.addEventListener('toggle',()=>{if(!el.isConnected||search)return;if(el.open)museumOpen.add(el.dataset.museumTier);else museumOpen.delete(el.dataset.museumTier);}));
   }
   function renderMuseumBonuses(){
-    const unlocked=profile.account.bosses.includes('dungeon_boss'),bonuses=M.museumBonuses(profile);
-    $('museum-unlock').textContent=unlocked?'Museum unlocked · Bonuses below use your selected bonus source.':'Museum locked · Record your collection now. Bonuses activate when you mark the Ancient Dungeon boss as cleared in Account & Unlocks.';
-    $('museum-bonuses').innerHTML=Object.entries(bonuses).map(([style,stats])=>`<div class="panel"><h3>${styles[style]}</h3><dl>${Object.entries(stats).map(([k,v])=>`<div><dt>${statNames[k]}</dt><dd>+${fmt(k==='rngBonus'?v:v*100,3)}${k==='rngBonus'?'':'%'}</dd></div>`).join('')}</dl></div>`).join('');
+    const unlocked=profile.account.bosses.includes('dungeon_boss');
+    const uncapped=M.museumCollectionBonuses(profile),bonuses=M.museumBonuses(profile,uncapped);
+    const value=(stat,amount)=>stat==='rngBonus'?`+${fmt(amount,3)}`:`+${fmt(amount*100,3)}%`;
+    const status=unlocked?'Bonuses use your selected source.':'Bonuses activate after you clear the Ancient Dungeon boss.';
+    $('museum-unlock').textContent=status+' Parentheses show uncapped totals from your recorded collection.';
+    $('museum-bonuses').innerHTML=Object.entries(bonuses).map(([style,stats])=>`<div class="panel"><h3>${styles[style]}</h3><dl>${Object.entries(stats).map(([stat,amount])=>
+      `<div><dt>${statNames[stat]}</dt><dd>${value(stat,amount)} <small class="museum-uncapped"><span class="sr-only">Uncapped collection bonus </span>(${value(stat,uncapped[style][stat])})</small></dd></div>`
+    ).join('')}</dl></div>`).join('');
   }
   function renderMuseum(){
     renderMuseumBonuses();$('museum-mode').value=profile.museum.mode;
@@ -87,6 +92,34 @@
   }
   function currentSet(kind){const rows=profile[kind+'Sets'];return rows.find(s=>s.id===selections[kind])||rows[0];}
   function uniqueName(kind,base){const names=profile[kind+'Sets'].map(s=>s.name.toLowerCase());let name=base,i=2;while(names.includes(name.toLowerCase()))name=base+' '+i++;return name;}
+  const autoEquipDialog=$('auto-equip-dialog'),autoEquipForm=$('auto-equip-form');
+  const equipWeights=['offense','defense','lifesteal'];
+  $('auto-equip').addEventListener('click',()=>{
+    if(!validDraft())return;
+    const weapon=R.EQUIPMENT[currentSet('combat')?.equipment.weapon?.name];
+    const settings=M.autoEquipSettings(profile.inventory.autoEquip);
+    autoEquipForm.elements.style.value=weapon?.magic?'magic':weapon?.ranged?'ranged':'melee';
+    for(const key of equipWeights)autoEquipForm.elements[key].value=settings.weights[key];
+    autoEquipForm.elements.ammoWorstFirst.checked=settings.ammoWorstFirst;
+    autoEquipForm.elements.alwaysBestRune.checked=settings.alwaysBestRune;
+    $('auto-equip-error').textContent='';autoEquipDialog.showModal();
+  });
+  $('auto-equip-cancel').addEventListener('click',()=>autoEquipDialog.close());
+  autoEquipForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    const values=autoEquipForm.elements,style=values.style.value,id=crypto.randomUUID();
+    const name=uniqueName('combat',styles[style]+' Auto-Equip');
+    const options={weights:Object.fromEntries(equipWeights.map(key=>[key,values[key].valueAsNumber])),
+      ammoWorstFirst:values.ammoWorstFirst.checked,alwaysBestRune:values.alwaysBestRune.checked};
+    try{
+      if(storageBlocked)throw Error('Reload the profile before saving a new combat set.');
+      const set=M.autoEquipCombatSet(profile,style,id,name,options,currentSet('combat'));
+      if(!commit(p=>p.combatSets.push(set),()=>{selections.combat=id;renderSets('combat');}))throw Error($('message').textContent);
+      autoEquipDialog.close();
+      const nameInput=$('combat-sets').querySelector('[data-edit="set-name"]');nameInput.focus();nameInput.select();
+      message(`${set.name} added to your combat gear sets.`);
+    }catch(error){$('auto-equip-error').textContent=error.message;}
+  });
   const combatOrder=['cape','helm','ammo','weapon','body','shield','gloves','legs','boots','ring1','amulet','ring2'];
   let combatPicker=null;
   const plain=s=>String(s||'').replace(/<[^>]*>/g,'');

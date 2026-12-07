@@ -29,3 +29,9 @@ main{padding-top:20px}.topbar{padding-bottom:14px}.hero{margin:18px 0 12px}.hero
 #skill-groups .panel{padding:14px;margin-bottom:12px}#skill-groups h3{margin-bottom:10px}#skill-groups .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}#skill-groups .skill-card{display:grid;grid-template-columns:minmax(105px,1fr) minmax(185px,1.5fr);gap:10px;align-items:center;padding:6px 8px;border-radius:6px}#skill-groups .skill-title{margin:0;font-size:.8rem;gap:7px}#skill-groups .skill-inputs{grid-template-columns:60px minmax(0,1fr);gap:7px}#skill-groups .skill-inputs label{gap:2px;font-size:.65rem}#skill-groups .skill-inputs input{padding:5px 7px;min-height:36px;font-size:.8rem;font-variant-numeric:tabular-nums}
 @media(max-width:1200px){#skill-groups .skill-grid{grid-template-columns:1fr}}@media(max-width:600px){#skill-groups .skill-card{grid-template-columns:minmax(85px,1fr) minmax(170px,1.5fr);gap:6px;padding:6px}#skill-groups .skill-title{font-size:.75rem}#skill-groups .skill-inputs input{min-height:40px}#skill-groups .panel{padding:10px}}
 #skill-groups .skill-grid{grid-template-columns:repeat(auto-fit,minmax(310px,350px));gap:6px 12px}#skill-groups .skill-card{grid-template-columns:110px minmax(0,1fr);gap:8px}#skill-groups .skill-inputs{grid-template-columns:64px minmax(0,1fr)}#skill-groups .skill-inputs input[data-edit=xp]{width:100%;max-width:155px}@media(max-width:600px){#skill-groups .skill-grid{grid-template-columns:minmax(0,350px)}#skill-groups .skill-card{grid-template-columns:90px minmax(0,1fr);gap:6px}}
+
+#auto-equip-form{display:grid;gap:12px}
+#auto-equip-form fieldset{min-width:0;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+#auto-equip-form legend{padding:0 4px;font-weight:600}
+#auto-equip-error:empty{display:none}
+.museum-uncapped{display:inline-block;color:var(--muted);font-weight:400;white-space:nowrap}
