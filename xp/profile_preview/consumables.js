@@ -2,7 +2,7 @@
 (() => {
  const P=XPPrototype,R=CharacterProfile.R,$=id=>document.getElementById(id),tiles=new Map();
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const art=name=>name==='None'?'<span>−</span>':R.itemIcon(name,32).replaceAll('src="Assets/','src="combat_simulator/Assets/');
+ const art=name=>name==='None'?'<span class="empty-choice" aria-hidden="true">−</span>':R.itemIcon(name,32).replaceAll('src="Assets/','src="combat_simulator/Assets/');
  const isDivinity=()=>$('skill').value==='Divinity';
  const potionTitle=(id,title)=>id==='xpPotion'&&isDivinity()?'Divinity XP Potion':title;
  for(const [id,kind,title]of [['gatheringPotion','gatheringPotions','Gathering Speed Potion'],['productionPotion','productionPotions','Production Speed Potion'],['xpPotion','xpPotions','Gathering XP Potion']]){
