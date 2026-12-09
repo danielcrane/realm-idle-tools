@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Live World Boss Damage Tracker · Realm Idle Tools</title>
+  <link rel="icon" href="combat_simulator/Assets/realmidle.png">
+  <link rel="stylesheet" href="maintenance/landing.css">
+  <link rel="stylesheet" href="maintenance/navigation.css">
+  <script defer src="maintenance/navigation.js"></script>
+  <style>
+    .boss-intro { max-width: 55rem; padding-bottom: 1rem; }
+    .boss-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; padding: .9rem 1.2rem; margin: 0 0 1.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+    .boss-status[data-stale] { border-color: #d98c34; box-shadow: inset 3px 0 #d98c34; }
+    .boss-status time { color: var(--muted); font-size: .9rem; }
+    .boss-status strong { color: var(--accent); }
+    .boss-status[data-stale] strong { color: var(--ink); }
+    .boss-damage { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.1; font-weight: 700; margin-bottom: .15rem; font-variant-numeric: tabular-nums; }
+    .boss-label { color: var(--muted); font-size: .9rem; }
+    .boss-progress { width: 100%; height: 12px; margin-top: 1.2rem; accent-color: var(--accent); }
+    .boss-chests { list-style: none; padding: 0; margin: .4rem 0 0; }
+    .boss-chests li { display: grid; grid-template-columns: minmax(4rem, 1fr) minmax(4rem, 1fr) minmax(6rem, 1.5fr); gap: .35rem; font-size: .9rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+    .boss-chests span:last-child { text-align: right; color: var(--muted); }
+    .boss-chests .unlocked { color: var(--accent); font-weight: 650; }
+    #watch-cards { margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+<nav class="realm-nav" aria-label="Realm Idle tools"><div class="realm-nav-brand"><span class="realm-nav-label">Realm Idle Tools</span><span class="realm-nav-version">Game Version <b>4.1.6.0</b></span></div><div class="realm-nav-links"><a href="index.html">Home</a><!-- live-world-boss-watch --><a data-boss-watch-link style="display:none" href="live-world-boss-damage-tracker.html" aria-current="page">Live World Boss Damage Tracker</a><!-- /live-world-boss-watch --><details class="realm-nav-menu"><summary>Simulator</summary><div class="realm-nav-dropdown"><a href="character-profile.html">Character Setup</a><a href="xp-calculator.html">XP Calculator</a><a href="combat-simulator.html">Combat Simulator</a><a href="skill-boss-planner.html">Gathering Bosses</a></div></details><a href="weather.html">Weather</a><a href="item-catalogue.html">Item Catalogue</a><a href="forge-planner.html">Forge Planner</a><a href="rare-gathering.html">Rare Gathering</a><a href="event-planner.html">Events</a><a href="update-notes.html">Update Notes</a></div></nav>
+<main id="boss-watch" data-feed="https://stocks-routine-thumbs-conduct.trycloudflare.com/world-boss-progress.json" data-expiry="2026-12-10T01:00:00Z">
+  <header class="intro boss-intro">
+    <h1>Live World Boss Damage Tracker</h1>
+    <p>Follow community damage and see how much is left for each chest.</p>
+  </header>
+  <div class="boss-status" id="watch-status" role="status">
+    <strong id="watch-state">Connecting to Live Totals</strong>
+    <time id="watch-updated"></time>
+    <span id="watch-reset" class="boss-label"></span>
+  </div>
+  <section class="cards" id="watch-cards" aria-label="Community Chest Progress"></section>
+</main>
+<script>
+(() => {
+  const watch = document.getElementById('boss-watch');
+  const status = document.getElementById('watch-status');
+  const statusLabel = document.getElementById('watch-state');
+  const updated = document.getElementById('watch-updated');
+  const reset = document.getElementById('watch-reset');
+  const cards = document.getElementById('watch-cards');
+  const expiry = Date.parse(watch.dataset.expiry);
+  const number = new Intl.NumberFormat('en-GB');
+  const compact = new Intl.NumberFormat('en-GB', {notation: 'compact', maximumFractionDigits: 2});
+  const time = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', second: '2-digit'});
+  let snapshot;
+  let paused = false;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function bossCard(boss) {
+    const unlocked = boss.targets.filter(target => boss.damage >= target).length;
+    const next = boss.targets[unlocked];
+    const card = element('article', '', 'card');
+    card.append(element('h2', boss.name), element('div', number.format(boss.damage), 'boss-damage'),
+      element('span', 'Community damage', 'boss-label'));
+    const progress = element('progress', '', 'boss-progress');
+    progress.max = next ?? boss.targets.at(-1);
+    progress.value = Math.min(boss.damage, progress.max);
+    progress.setAttribute('aria-label', next ? 'Damage toward chest ' + (unlocked + 1) : 'All chests reached');
+    card.append(progress, element('p', next
+      ? compact.format(next - boss.damage) + ' damage left for chest ' + (unlocked + 1)
+      : 'All community chests reached.'));
+    const chests = element('ol', '', 'boss-chests');
+    chests.setAttribute('aria-label', unlocked + ' of ' + boss.targets.length + ' chests reached');
+    boss.targets.forEach((target, index) => {
+      const item = element('li');
+      item.append(element('span', 'Chest ' + (index + 1)), element('span', compact.format(target)),
+        element('span', boss.damage >= target ? '✓ Reached' : compact.format(target - boss.damage) + ' left', boss.damage >= target ? 'unlocked' : ''));
+      chests.append(item);
+    });
+    card.append(chests);
+    return card;
+  }
+
+  function showStatus() {
+    const now = Date.now();
+    if (now >= expiry) {
+      watch.hidden = true;
+      location.replace('index.html');
+      return;
+    }
+    const current = snapshot && now < Date.parse(snapshot.resetAt);
+    if (snapshot && !current) cards.replaceChildren();
+    const stale = Boolean(current && now - Date.parse(snapshot.observedAt) > 300000);
+    status.toggleAttribute('data-stale', stale);
+    const label = stale ? 'Stale Data · No Update in Over 5 Minutes' : paused ? 'Updates Paused' : current ? 'Following Live' : 'Waiting for Live Totals';
+    if (statusLabel.textContent !== label) statusLabel.textContent = label;
+    updated.dateTime = current ? snapshot.observedAt : '';
+    const timestamp = current ? 'Last update ' + time.format(new Date(snapshot.observedAt)) + ' UK time' : '';
+    if (updated.textContent !== timestamp) updated.textContent = timestamp;
+    reset.textContent = current ? 'Weekly reset ' + time.format(new Date(snapshot.resetAt)) + ' UK time' : '';
+  }
+
+  async function refresh() {
+    if (Date.now() >= expiry) { showStatus(); return; }
+    try {
+      const response = await fetch(watch.dataset.feed, {cache: 'no-store', signal: AbortSignal.timeout(6000)});
+      if (!response.ok) throw new Error('Feed unavailable');
+      const next = await response.json();
+      if (next.bosses.length !== 2 || !Number.isFinite(Date.parse(next.observedAt)) ||
+          !Number.isFinite(Date.parse(next.resetAt)) || next.bosses.some(boss =>
+            !Number.isFinite(boss.damage) || !Array.isArray(boss.targets) || boss.targets.length !== 6 ||
+            boss.targets.some(target => !Number.isFinite(target) || target <= 0))) throw new Error('Invalid feed');
+      if (!snapshot || snapshot.observedAt !== next.observedAt || snapshot.resetAt !== next.resetAt) {
+        cards.replaceChildren(...next.bosses.map(bossCard));
+      }
+      snapshot = next;
+      paused = !next.live;
+    } catch {
+      paused = true;
+    }
+    showStatus();
+  }
+  setInterval(refresh, 15000);
+  setInterval(showStatus, 1000);
+  refresh();
+})();
+</script>
+</body>
+</html>
