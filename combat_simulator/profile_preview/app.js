@@ -313,18 +313,29 @@ function gearDesc(name,tier,style){
  if(e.twoHand)parts.push('Two-handed');if(e.infinite)parts.push('Infinite');return parts.join(' · ')||(style?'No '+style+' combat bonuses':'No direct combat stats');
 }
 const equipmentForPicker=slot=>Object.entries(R.EQUIPMENT).filter(([,gear])=>gear.slot===(slot==='ring2'?'ring1':slot));
-function matchesEquipmentFilter(gear,filter){
- if(filter==='all')return true;
- if(gear.hunterLvl||filter==='hunter')return Boolean(gear.hunterLvl)&&filter==='hunter';
- if(filter==='magic')return gear.magic||gear.magicMult;
- if(filter==='ranged')return gear.ranged||gear.rng||gear.rngBonus||gear.quiver;
- return !gear.magic&&!gear.magicMult&&!gear.ranged&&!gear.quiver&&!gear.rngBonus;
+const combatEquipmentFilters=[
+ ['melee','Melee',['atk','str','meleeMult','sigil']],
+ ['ranged','Ranged',['rng','rngBonus','ranged','rangedMult','quiver']],
+ ['magic','Magic',['magic','magicMult','rune']]
+];
+const specialEquipmentFilters=[['hunter','Hunter'],['skilling','Skilling']];
+const oneHandedStyles=new Set(Object.values(R.EQUIPMENT).filter(gear=>gear.slot==='weapon'&&!gear.twoHand)
+ .map(gear=>gear.magic?'magic':gear.ranged?'ranged':'melee'));
+function equipmentFilters(gear){
+ if(gear.hunterLvl)return ['hunter'];
+ const filters=combatEquipmentFilters.filter(([, ,stats])=>stats.some(stat=>gear[stat])).map(([id])=>id);
+ // Style-neutral defensive gear works with every compatible weapon style.
+ if(!filters.length&&(gear.def||gear.lifesteal)){
+  for(const [id] of combatEquipmentFilters)if(gear.slot!=='shield'||oneHandedStyles.has(id))filters.push(id);
+ }
+ if(gear.skillOf||gear.skillSpeed||gear.treasureFind||gear.gathSpeed||gear.prodSpeed||gear.skillXp)filters.push('skilling');
+ return filters;
 }
 function openPicker(slot){
  pickerState={slot,query:'',tier:config.rarities[slot]||1,filter:'all'};
  const equipment=slot!=='pet'&&slot!=='prayer';
- const filters=[['all','All'],['melee','Melee'],['ranged','Ranged'],['magic','Magic']];
- if(equipment&&equipmentForPicker(slot).some(([,gear])=>gear.hunterLvl))filters.push(['hunter','Hunter']);
+ const available=new Set(equipmentForPicker(slot).flatMap(([,gear])=>equipmentFilters(gear)));
+ const filters=[['all','All'],...combatEquipmentFilters,...specialEquipmentFilters.filter(([id])=>available.has(id))];
  $('picker-title').textContent=slot==='pet'?'Choose a Companion':slot==='prayer'?'Choose a Blessing':'Choose '+labels[slot].replace(/\b(hand|sigil)\b/g,w=>w[0].toUpperCase()+w.slice(1));
  $('picker-kicker').textContent=slot==='pet'?'ONE PET · ONE BONUS':slot==='prayer'?'DIVINITY':'YOUR LOADOUT';
  $('picker-controls').innerHTML=`<div class="picker-toolbar"><input id="item-search" type="search" placeholder="Search ${slot==='pet'?'pets':slot==='prayer'?'blessings':'equipment'}…" aria-label="Search choices">${equipment?`<div class="filter-row" role="group" aria-label="Equipment Filter">${filters.map(([id,label])=>`<button type="button" data-filter="${id}" class="${id==='all'?'active':''}" aria-pressed="${id==='all'}">${label}</button>`).join('')}</div><p class="picker-note">${slot==='ammo'?'RNG / MAG · Low to high':'A–Z'} · Stats at ${R.getRarityByTier(pickerState.tier).name} rarity. Set rarity on the equipped item.</p>`:''}</div>`;
@@ -335,20 +346,24 @@ function renderPickerItems(){const p=pickerState;let items=[];$('picker-items').
  else if(p.slot==='prayer'){items=E.combatBlessings.map(x=>({value:x.id,name:blessingLabel(x),desc:x.desc.replace(/<[^>]*>/g,''),aboveLevel:x.level>config.levels.divinity,art:R.icon('divinity',32)}));}
  else {
   const style=E.makeContext(config).r.getCombatStyle();
-  items=equipmentForPicker(p.slot).filter(([,e])=>matchesEquipmentFilter(e,p.filter)).map(([n,e])=>{
-   const hunterGear=Boolean(e.hunterLvl);
-   const stats=gearDesc(n,p.tier,hunterGear?style:undefined);
-   const desc=hunterGear?`${stats} · Requires Hunter level ${e.hunterLvl} in game`:stats;
-   return {value:n,name:n,desc,art:itemImage(n,38),hunterGear};
-  });
+  for(const [name,gear] of equipmentForPicker(p.slot)){
+   const filters=equipmentFilters(gear);
+   if(p.filter!=='all'&&!filters.includes(p.filter))continue;
+   const stats=gearDesc(name,p.tier,gear.hunterLvl?style:undefined);
+   const desc=gear.hunterLvl?`${stats} · Requires Hunter level ${gear.hunterLvl} in game`:stats;
+   const group=specialEquipmentFilters.find(([id])=>filters.includes(id)&&(p.filter==='all'||p.filter===id))?.[0];
+   items.push({value:name,name,desc,art:itemImage(name,38),group});
+  }
  }
  if(p.slot!=='pet'&&p.slot!=='prayer')items.sort((a,b)=>{if(p.slot==='ammo'){const av=ammoOrder(a.name,p.tier),bv=ammoOrder(b.name,p.tier),delta=av[0]-bv[0]||av[1]-bv[1];if(delta)return delta;}return a.name.localeCompare(b.name,'en',{sensitivity:'base',numeric:true});});
  items=items.filter(x=>(x.name+' '+x.desc).toLowerCase().includes(p.query.toLowerCase()));
  const itemMarkup=x=>`<button class="pick-item${x.aboveLevel?' above-level':''}" data-choice="${esc(x.value)}">${x.art}<span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small>${x.aboveLevel?'<small class="level-hint">Above your Divinity level · selectable</small>':''}</span></button>`;
- const hunterGear=items.filter(x=>x.hunterGear);
+ const groups=specialEquipmentFilters.map(([id,label])=>{
+  const gear=items.filter(x=>x.group===id);
+  return gear.length?`<section class="picker-gear-group" aria-labelledby="picker-${id}-gear"><h3 id="picker-${id}-gear">${label} Gear</h3>${gear.map(itemMarkup).join('')}</section>`:'';
+ });
  $('picker-items').innerHTML=`<button class="pick-item" data-choice=""><span class="empty-icon">−</span><span><b>None</b><small>Leave this slot empty</small></span></button>`
-  +items.filter(x=>!x.hunterGear).map(itemMarkup).join('')
-  +(hunterGear.length?`<section class="picker-gear-group" aria-labelledby="picker-hunter-gear"><h3 id="picker-hunter-gear">Hunter Gear</h3>${hunterGear.map(itemMarkup).join('')}</section>`:'')
+  +items.filter(x=>!x.group).map(itemMarkup).join('')+groups.join('')
   +(!items.length?'<p class="no-matches">No matches. Try a different name or filter.</p>':'');
 }
 function removePin(){baseline=null;try{localStorage.removeItem(CharacterProfile.scopedKey('realm-public-combat-profile-preview-baseline'));}catch{}renderComparison();updateResultState();}
