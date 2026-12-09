@@ -12,7 +12,7 @@
 </head>
 <body>
 <nav class="realm-nav" aria-label="Realm Idle tools"><div class="realm-nav-brand"><span class="realm-nav-label">Realm Idle Tools</span><span class="realm-nav-version">Game Version <b>4.1.6.0</b></span></div><div class="realm-nav-links"><a href="index.html">Home</a><!-- live-world-boss-watch --><a data-boss-watch-link style="display:none" href="live-world-boss-damage-tracker.html" aria-current="page">Live World Boss Damage Tracker</a><!-- /live-world-boss-watch --><details class="realm-nav-menu"><summary>Simulator</summary><div class="realm-nav-dropdown"><a href="character-profile.html">Character Setup</a><a href="xp-calculator.html">XP Calculator</a><a href="combat-simulator.html">Combat Simulator</a><a href="skill-boss-planner.html">Gathering Bosses</a></div></details><a href="weather.html">Weather</a><a href="item-catalogue.html">Item Catalogue</a><a href="forge-planner.html">Forge Planner</a><a href="rare-gathering.html">Rare Gathering</a><a href="event-planner.html">Events</a><a href="update-notes.html">Update Notes</a></div></nav>
-<main id="boss-watch" data-feed="https://stocks-routine-thumbs-conduct.trycloudflare.com/world-boss-progress.json" data-expiry="2026-12-10T01:00:00Z">
+<main id="boss-watch" data-feed="https://excluded-colleague-envelope-mix.trycloudflare.com/world-boss-progress.json" data-expiry="2026-12-10T01:00:00Z">
   <header><div class="brand"><span class="crest">RI</span><span>REALM IDLE <span class="brand-muted">/ COMMUNITY</span></span></div></header>
   <section class="intro"><h1>Live World Boss Damage Tracker<span class="title-dot" aria-hidden="true">.</span></h1><p>Follow community damage and see how much is left for each chest.</p></section>
   <section class="toolbar"><div role="status"><span class="signal" id="signal"></span><strong id="connection">Connecting to Live Totals</strong><time id="updated" class="updated"></time></div></section>
@@ -197,7 +197,12 @@ function card(kind,w){
     const now = Date.now();
     const week = M.weekAt(now);
     if (!snapshot || snapshot.week !== week || now >= expiry) return;
-    observe(week);
+    if (snapshot.history.length) {
+      observations = snapshot.history.slice();
+      if (latest.connected && latest.receivedAt > observations.at(-1).t) {
+        observations.push({t: latest.receivedAt, ashlyn: latest.ashlyn.total, gathering: latest.gathering.total});
+      }
+    } else observe(week);
     const expanded = [...$('bosses').querySelectorAll('.graph-data')].map(el => el.open);
     $('bosses').innerHTML = card('ashlyn', week) + card('gathering', week);
     $('bosses').querySelectorAll('.graph-data').forEach((el, i) => { el.open = expanded[i] ?? false; });
@@ -219,7 +224,10 @@ function card(kind,w){
       C.gathering = {...gatheringRules, bosses: [gatheringRules]};
       checkedAt = Date.now();
       const week = M.weekAt(reset - 1);
-      snapshot = {observedAt, week};
+      const history = Array.isArray(data.history) ? data.history.filter(point => point &&
+        Number.isInteger(point.t) && M.weekAt(point.t) === week && point.t <= checkedAt + 45000 &&
+        [point.ashlyn, point.gathering].every(total => total === null || (Number.isFinite(total) && total >= 0))) : [];
+      snapshot = {observedAt, week, history};
       latest = {
         week,
         connected: data.live === true,
