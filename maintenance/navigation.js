@@ -20,7 +20,9 @@ document.querySelectorAll('.realm-nav-menu').forEach(menu=>{
 (() => {
  const nav=document.querySelector('.realm-nav');if(!nav)return;
  const pages=[...nav.querySelectorAll('a[href]')].map(a=>({name:a.getAttribute('aria-label')||a.textContent.trim(),url:(()=>{const url=new URL(a.href);if(window.CharacterProfile&&['character-profile.html','combat-simulator.html','combat-profile-preview.html','xp-calculator.html','xp-profile-prototype.html','skill-boss-planner.html'].includes(url.pathname.split('/').pop()))url.searchParams.set('character',CharacterProfile.characterId);return url.href;})(),current:a.hasAttribute('aria-current')}));
- const trigger=document.createElement('button');trigger.type='button';trigger.className='realm-search-trigger';trigger.textContent='Search Pages · Ctrl+K';trigger.setAttribute('aria-haspopup','dialog');nav.append(trigger);
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='realm-search-trigger';trigger.textContent='Search Pages · Ctrl+K';trigger.setAttribute('aria-haspopup','dialog');
+ const links=nav.querySelector('.realm-nav-links');
+ if(links)links.before(trigger);else nav.append(trigger);
  const dialog=document.createElement('dialog');dialog.id='realm-spotlight';dialog.setAttribute('aria-label','Navigate Pages');
  dialog.innerHTML='<div class="realm-spotlight-head"><label for="realm-spotlight-query">Navigate Pages</label><button type="button" aria-label="Close page search">Esc</button></div><input id="realm-spotlight-query" type="search" placeholder="Search pages…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="realm-spotlight-results"><div id="realm-spotlight-results" role="listbox" aria-label="Pages"></div><p class="realm-spotlight-help">↑ ↓ to choose · Enter to open · Esc to close</p>';
  document.body.append(dialog);
