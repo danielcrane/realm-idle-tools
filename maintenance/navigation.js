@@ -1,15 +1,3 @@
-/* live-world-boss-watch */
-(() => {
-  const links = document.querySelectorAll('[data-boss-watch-link]');
-  const remaining = Date.parse('2026-12-10T01:00:00Z') - Date.now();
-  const remove = () => links.forEach(link => link.remove());
-  if (remaining <= 0) remove();
-  else {
-    links.forEach(link => { link.style.display = ''; });
-    setTimeout(remove, remaining);
-  }
-})();
-/* /live-world-boss-watch */
 document.querySelectorAll('.realm-nav-menu').forEach(menu=>{
  menu.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')menu.open=true;});
  menu.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse'&&!menu.contains(document.activeElement))menu.open=false;});
