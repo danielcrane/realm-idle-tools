@@ -15,7 +15,8 @@
   const next = byId('next');
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const format = new Intl.NumberFormat().format;
-  const maxOpened = Number.MAX_SAFE_INTEGER - pageSize;
+  const pageCount = 5;
+  const maxOpened = Number.MAX_SAFE_INTEGER - pageSize * pageCount;
   openedInput.max = maxOpened;
 
   function startingPositions() {
@@ -83,9 +84,9 @@
     byId('chest-name').textContent = tiers[tier].name;
     byId('range').textContent = 'Openings #' + format(start + 1) + '–' + format(start + pageSize) +
       ' · ' + format(count) + (count === 1 ? ' drop' : ' drops');
-    byId('page-number').textContent = 'Page ' + format(position.page + 1);
+    byId('page-number').textContent = 'Page ' + format(position.page + 1) + ' of ' + pageCount;
     previous.disabled = position.page === 0;
-    next.disabled = start + pageSize > maxOpened;
+    next.disabled = position.page === pageCount - 1;
   }
 
   function selectTier(selected) {
