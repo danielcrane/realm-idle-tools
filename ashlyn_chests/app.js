@@ -4,7 +4,6 @@
   const {tiers, pet, pageSize, opening} = AshlynChests;
   const byId = id => document.getElementById(id);
   const uidInput = byId('uid');
-  const openedInput = byId('opened');
   const petOwned = byId('pet-owned');
   const tierContent = byId('tier-content');
   const prediction = byId('prediction');
@@ -16,11 +15,9 @@
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const format = new Intl.NumberFormat().format;
   const pageCount = 5;
-  const maxOpened = Number.MAX_SAFE_INTEGER - pageSize * pageCount;
-  openedInput.max = maxOpened;
 
   function startingPositions() {
-    return Object.fromEntries(Object.keys(tiers).map(tier => [tier, {opened: 0, page: 0, petOpening: null}]));
+    return Object.fromEntries(Object.keys(tiers).map(tier => [tier, {page: 0, petOpening: null}]));
   }
 
   let uid = '';
@@ -68,7 +65,7 @@
     if (!ready) return;
 
     const position = positions[tier];
-    const start = position.opened + position.page * pageSize;
+    const start = position.page * pageSize;
     const result = document.createDocumentFragment();
     for (let i = 1; i <= pageSize; i++) {
       const {number, gear, petRoll} = opening(uid, tier, start + i);
@@ -99,7 +96,6 @@
       panel.hidden = !active;
       if (active) panel.append(tierContent);
     }
-    openedInput.value = positions[tier].opened;
     render();
   }
 
@@ -142,17 +138,8 @@
     if (uid !== submitted) {
       uid = submitted;
       positions = startingPositions();
-      openedInput.value = positions[tier].opened;
       petOwned.checked = false;
     }
-    render();
-  });
-
-  byId('opened-form').addEventListener('submit', event => {
-    event.preventDefault();
-    const opened = openedInput.valueAsNumber;
-    if (!Number.isSafeInteger(opened) || opened < 0 || opened > maxOpened) return;
-    positions[tier] = {opened, page: 0, petOpening: null};
     render();
   });
 

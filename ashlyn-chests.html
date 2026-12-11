@@ -44,17 +44,7 @@
       <div id="tier-content" class="tier-content">
         <p id="prompt" class="empty">Enter your UID to see your chest openings.</p>
         <div id="prediction" hidden>
-          <div class="options">
-            <form id="opened-form">
-              <label for="opened">Chests already opened</label>
-              <div class="field-row counter-row">
-                <input id="opened" type="number" inputmode="numeric" required min="0" step="1" value="0" aria-describedby="opened-help">
-                <button type="submit">Apply</button>
-              </div>
-              <p id="opened-help" class="help">Use the count for this tier. Enter 0 to start at chest #1.</p>
-            </form>
-            <label class="pet-option"><input id="pet-owned" type="checkbox"> I already own the Vampire Lord Pet</label>
-          </div>
+          <label class="pet-option"><input id="pet-owned" type="checkbox"> I already own the Vampire Lord Pet</label>
           <div class="result-heading">
             <h2 id="chest-name"></h2>
             <p id="range" class="help" aria-live="polite" aria-atomic="true"></p>
@@ -71,7 +61,7 @@
             <span id="page-number"></span>
             <button id="next" type="button">Next →</button>
           </div>
-          <p class="help pet-help">The pet drops once per account. Each tab shows when it would drop if you open only that tier from the count entered.</p>
+          <p class="help pet-help">The pet drops once per account. Each tab shows its first drop if you only open chests of that tier.</p>
         </div>
       </div>
     </section>

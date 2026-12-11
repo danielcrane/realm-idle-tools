@@ -79,8 +79,6 @@ button.primary { background: var(--accent); color: var(--on-accent); border-colo
 }
 .tabs button[aria-selected="true"] { background: var(--soft); color: var(--accent); border-bottom-color: var(--accent); }
 .tier-content { padding: 20px; }
-.options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
-.counter-row input { width: 9rem; }
 .pet-option { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
 .pet-option input { width: 1.15em; height: 1.15em; margin: 0; accent-color: var(--accent); }
 .result-heading { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
