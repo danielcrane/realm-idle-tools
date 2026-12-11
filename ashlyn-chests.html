@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ashlyn Chest Predictor · Realm Idle Tools</title>
+  <link rel="icon" href="combat_simulator/Assets/realmidle.png">
+  <link rel="stylesheet" href="maintenance/page-design.css">
+  <link rel="stylesheet" href="ashlyn_chests/styles.css">
+  <script defer src="ashlyn_chests/model.js"></script>
+  <script defer src="ashlyn_chests/app.js"></script>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div class="intro-copy">
+      <a class="home-link" href="index.html">← Realm Idle Tools</a>
+      <h1>Ashlyn Chest Predictor</h1>
+      <p>Look up equipment and Vampire Lord Pet drops for all three Ashlyn chest tiers.</p>
+    </div>
+    <img class="boss-art" src="combat_simulator/Assets/WB/vampirelord.png" width="120" height="120" alt="">
+  </header>
+
+  <form id="uid-form" class="account-panel">
+    <label for="uid">Firebase UID</label>
+    <div class="field-row">
+      <input id="uid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="uid-help">
+      <button type="submit" class="primary">Show Chests</button>
+    </div>
+    <p id="uid-help" class="help">In the game, go to <b>Shop → Account → Diagnostic log</b> and copy the value after <code>uid</code> near the top. Your UID stays in this tab.</p>
+  </form>
+
+  <section class="chest-panel" aria-label="Ashlyn chest results">
+    <div class="tabs" role="tablist" aria-label="Chest tier">
+      <button id="tab-full" type="button" role="tab" aria-selected="true" aria-controls="panel-full" data-tier="full">Full<span class="tab-suffix"> Chest</span></button>
+      <button id="tab-lesser" type="button" role="tab" aria-selected="false" aria-controls="panel-lesser" data-tier="lesser" tabindex="-1">Lesser<span class="tab-suffix"> Chest</span></button>
+      <button id="tab-minor" type="button" role="tab" aria-selected="false" aria-controls="panel-minor" data-tier="minor" tabindex="-1">Minor<span class="tab-suffix"> Chest</span></button>
+    </div>
+    <section id="panel-full" role="tabpanel" aria-labelledby="tab-full">
+      <div id="tier-content" class="tier-content">
+        <p id="prompt" class="empty">Enter your UID to see your chest openings.</p>
+        <div id="prediction" hidden>
+          <div class="options">
+            <form id="opened-form">
+              <label for="opened">Chests already opened</label>
+              <div class="field-row counter-row">
+                <input id="opened" type="number" inputmode="numeric" required min="0" step="1" value="0" aria-describedby="opened-help">
+                <button type="submit">Apply</button>
+              </div>
+              <p id="opened-help" class="help">Use the count for this tier. Enter 0 to start at chest #1.</p>
+            </form>
+            <label class="pet-option"><input id="pet-owned" type="checkbox"> I already own the Vampire Lord Pet</label>
+          </div>
+          <div class="result-heading">
+            <h2 id="chest-name"></h2>
+            <p id="range" class="help" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <table id="drops">
+            <thead>
+              <tr><th scope="col">Chest #</th><th scope="col">Drop</th><th scope="col">Rarity</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="no-drops" class="empty" hidden>No equipment or pet drops in these 200 openings.</p>
+          <div class="pagination" role="group" aria-label="Chest pages">
+            <button id="previous" type="button">← Previous</button>
+            <span id="page-number"></span>
+            <button id="next" type="button">Next →</button>
+          </div>
+          <p class="help pet-help">The pet drops once per account. Each tab shows when it would drop if you open only that tier from the count entered.</p>
+        </div>
+      </div>
+    </section>
+    <section id="panel-lesser" role="tabpanel" aria-labelledby="tab-lesser" hidden></section>
+    <section id="panel-minor" role="tabpanel" aria-labelledby="tab-minor" hidden></section>
+  </section>
+  <noscript><p>Enable JavaScript to calculate chest openings in your browser.</p></noscript>
+  <footer>Realm Idle 4.1.6.0 · Independent community tool</footer>
+</main>
+</body>
+</html>
