@@ -228,7 +228,7 @@
       field('opened','Last chest opened',null,'0–1,000',s.last===null?'':String(s.last));
     } else if (gathering()) {
       const [a,b]=group().items;
-      $('instructions').textContent='Enter the rewards from one '+kind+' opened individually. Keep the result open in case two chests match.';
+      $('instructions').textContent='Enter rewards from one '+kind+'. You can leave off the K. Keep the result open in case two chests match.';
       const example=exampleRewards();
       field('gold','Gold',goldIcon,'e.g. '+example.gold);
       field('item',a+'s','assets/gathering/'+resourceIcons[a],'e.g. '+example.item);
@@ -278,10 +278,11 @@
       return;
     }
     const ids=gathering()?['gold','item','staple']:['gold','second'];
-    const rewards=ids.map(id=>m.parse($(id).value,id==='gold'||id==='second'));
-    if (rewards.includes(null)) {
-      const input=$(ids[rewards.indexOf(null)]);
-      input.setCustomValidity('Enter a positive reward as shown in the game, including K or M if present.');
+    const rewards=ids.map(id=>$(id).value);
+    const invalid=rewards.findIndex(raw=>m.parse(raw,true)===null);
+    if (invalid!==-1) {
+      const input=$(ids[invalid]);
+      input.setCustomValidity('Enter a positive amount. You can leave off the K.');
       input.reportValidity();
       return;
     }
@@ -339,7 +340,7 @@
     if (!s.matches) return;
     if (s.matches.length===0) {
       box.className='warning';
-      box.append(el('strong','No matching chest'),el('p','Check your UID, boss, tier and rewards. Include K or M as shown. The search covers #1–1,000.'));
+      box.append(el('strong','No matching chest'),el('p','Check your UID, boss, tier and rewards. The search covers #1–1,000.'));
       return;
     }
     if (s.last!==null) {
@@ -431,12 +432,13 @@
     label.append(icon(item.image),item.name);
     td.append(label);
     const status=el('td');
-    const name=el('span',rarity?.name||'Pet',rarity?'rarity':'rarity pet');
+    const name=el('span',rarity?.name||'Pet roll',rarity?'rarity':'rarity pet');
     if (rarity) {
       tr.style.setProperty('--tone',rarity.dark);
       if (rarity.name==='Shadowbound' || rarity.name==='Cursed') name.classList.add('low-contrast');
     }
     status.append(name);
+    if (!rarity) status.append(el('small','Only if unowned','pet-condition'));
     tr.append(th,td,status);
     return tr;
   }
@@ -463,7 +465,7 @@
     const end=Math.min(from+m.pageSize,m.maxChests);
     const out=document.createDocumentFragment();
     const owned=imported?.owned.has(boss);
-    const firstPet=rows.find(r=>r.petRoll)?.number;
+    const showPetRolls=!(owned && s.upcoming);
     const hidden=hiddenByChest.get(key());
     $('show-all').disabled=!hidden?.size;
     let total=0;
@@ -472,7 +474,7 @@
       for (const {item,rarity} of r.gear) {
         if (!hidden?.has(item.name)) out.append(drop(r.number,item,rarity));
       }
-      if (r.number===firstPet && !(owned && s.upcoming)) {
+      if (r.petRoll && showPetRolls) {
         total++;
         out.append(drop(r.number,m.pet(boss)));
       }
@@ -481,7 +483,7 @@
     const shown=count<total ? count+' of '+total : count;
     $('name').textContent=key().replace("'",'’');
     $('range').textContent=from>=end?'End of predictions':
-      'Openings '+num(from+1)+'–'+fmt(end)+'  ·  '+shown+(total===1?' drop':' drops');
+      'Openings '+num(from+1)+'–'+fmt(end)+'  ·  '+shown+(total===1?' result':' results');
     $('sample').hidden=!!uid || s.last!==null;
     $('only').hidden=s.last===null;
     $('upcoming').checked=s.upcoming;
@@ -492,7 +494,7 @@
     $('empty').hidden=count>0;
     $('empty').textContent=from>=end?'Predictions end at #1,000. Uncheck Upcoming only to see earlier drops.':
       total?'No matching drops in this range. Choose Show all to see every drop.':
-      'No equipment or pet drops in this range.';
+      'No equipment or pet rolls in this range.';
     $('prev').disabled=s.page===0;
     $('next').disabled=s.page>=pages-1;
     $('numbers').replaceChildren(...Array.from({length:pages},(_,n)=>{
@@ -501,8 +503,9 @@
       if (s.page===n) b.setAttribute('aria-current','page');
       return b;
     }));
-    $('pets').textContent=owned && s.upcoming?'Your save already includes the '+group().pet+'.':
-      'Only the first pet roll for this tier is listed. A pet already owned won’t drop again.';
+    $('pets').textContent=showPetRolls?
+      'Each boss pet drops once per account. If you missed an earlier roll, the next one can still award it.':
+      'Your save already includes the '+group().pet+'. Uncheck Upcoming only to see all pet rolls.';
   }
   render();
 })();

@@ -8,11 +8,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>World Boss Chest Predictor · Realm Idle Tools</title>
   <link rel="icon" href="combat_simulator/Assets/Icons/crown.png">
-  <link rel="stylesheet" href="world_boss_chests/styles.css?v=4162-4">
+  <link rel="stylesheet" href="world_boss_chests/styles.css?v=4162-5">
   <script defer src="ashlyn_chests/model.js"></script>
   <script defer src="world_boss_chests/loot.js"></script>
-  <script defer src="world_boss_chests/model.js?v=4162-4"></script>
-  <script defer src="world_boss_chests/app.js?v=4162-4"></script>
+  <script defer src="world_boss_chests/model.js?v=4162-5"></script>
+  <script defer src="world_boss_chests/app.js?v=4162-5"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,7 +23,6 @@
   <symbol id="key" viewBox="0 0 24 24"><circle cx="15.5" cy="8.5" r="5.5"/><path d="m11.5 12.5-8.5 8.5m3-3 2 2m0-4 2 2"/></symbol>
   <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
   <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
-  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -53,10 +52,7 @@
       <button type="button" id="import"><svg><use href="#file"/></svg>Import Save</button>
       <input type="file" id="save" accept=".json,application/json" hidden>
     </form>
-    <div class="hint">
-      <span id="uid-help">Find your UID in <b>Shop → Account → Diagnostic log</b>.</span>
-      <span class="local"><svg><use href="#lock"/></svg>Processed on this device</span>
-    </div>
+    <p id="uid-help" class="hint">Find your UID in <b>Account → Diagnostic log</b>.</p>
     <div id="account-status" role="status"></div>
   </section>
   <div class="workspace">
@@ -118,15 +114,16 @@
 <dialog id="guide" aria-labelledby="guide-title">
   <div class="line"><h2 id="guide-title">How It Works</h2><button class="quiet" aria-label="Close help" id="close-help"><svg><use href="#close"/></svg></button></div>
   <h3>Use Your Account</h3>
-  <p>Copy the 28 characters after <b>uid</b> near the top of Shop → Account → Diagnostic log. Select Show Chests. Until then, the page shows a fictional example.</p>
+  <p>Open <b>Account → Diagnostic log</b> and copy the 28 characters after <b>uid</b> near the top. Select Show Chests. Until then, the page shows a fictional example.</p>
   <p>Or import a Realm Idle JSON save to read your UID, opened counts and boss pet ownership. Everything stays in this tab. Closing it clears your data.</p>
   <h3>Find Your Position</h3>
   <p>Each boss and tier has a separate count. If you know yours, choose <b>Enter number</b> and enter the last chest you opened. Entering 5 starts the list at #6. Enter 0 to start at #1.</p>
-  <p>To match rewards for a gathering boss, open one chest individually. Keep the result open in case you need to check another item.</p>
+  <p>For a gathering boss, open one chest individually and keep the result open. You can enter <b>21.4K</b>, <b>21.4</b> or <b>21,400</b> for the same amount. Enter smaller counts as shown.</p>
   <p>For Ashlyn, open two chests of the same tier individually and enter their gold in order. Version 4.1.6.2 adds the ring and amulet without resetting your count.</p>
   <h3>Read the Table</h3>
-  <p>For gathering bosses, select the gear tiers you want to see. T3 is the highest. Each tier includes its tools. Pet drops stay visible even when you turn off every gear tier.</p>
-  <p>Each page covers up to 200 chest numbers, through #1,000. Only equipment and first pet drops appear. A skipped number means no listed drop. A unique match assumes the UID, tier, version and rewards are correct and the opening is in range.</p>
+  <p>For gathering bosses, select the gear tiers you want to see. T3 is the highest. Each tier includes its tools. Turn off every tier to see just the pet rolls.</p>
+  <p>Each <b>Pet roll</b> awards the pet only if you don’t already own it. An earlier roll may have differed in an older game version. If your save shows you own the pet, <b>Upcoming only</b> hides its rolls.</p>
+  <p>Each page covers up to 200 chest numbers, through #1,000. A skipped number means no listed drop. A unique match assumes the UID, tier, version and rewards are correct and the opening is in range.</p>
 </dialog>
 </body>
 </html>

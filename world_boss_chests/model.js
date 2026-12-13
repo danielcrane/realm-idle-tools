@@ -98,13 +98,13 @@ const WorldChests = ((ashlyn, data) => {
     if (value>=1e3) return short(1e3,'K');
     return String(value);
   }
-  function parse(raw, gold = false) {
+  function parse(raw, assumeK = false) {
     let text = String(raw).toUpperCase().trim().replace(/^\+/, '').replace(/\s/g,'');
     if (/^\d{1,3}(,\d{3})+$/.test(text)) text = text.replaceAll(',','');
     const m = /^(\d+(?:[.,]\d+)?)([KM]?)$/.exec(text);
     if (!m) return null;
     const value = Number(m[1].replace(',','.'));
-    const unit = m[2] === 'M' ? 1e6 : m[2] === 'K' || (gold && value<1000) ? 1000 : 1;
+    const unit = m[2] === 'M' ? 1e6 : m[2] === 'K' || (assumeK && value<1000) ? 1000 : 1;
     const amount = value*unit;
     if (!value || amount>1e9 || Math.abs(amount-Math.round(amount))>0.000001) return null;
     return display(Math.round(amount));
@@ -117,18 +117,21 @@ const WorldChests = ((ashlyn, data) => {
   }
   function find(rows, id, rewards) {
     const matches = [];
+    // A bare amount can be an exact count or a compact value with its K omitted.
+    // Keep matches for both readings so ambiguous rewards still get a tiebreaker.
+    const options=rewards.map(raw=>[parse(raw),parse(raw,true)]);
     if (id === 'ashlyn') {
       if (rewards.length<2) return matches;
       for (let i=rewards.length-1; i<rows.length; i++) {
-        if (rewards.every((gold,k)=>display(rows[i-rewards.length+1+k].gold)===gold)) matches.push(i+1);
+        if (options.every((gold,k)=>gold.includes(display(rows[i-rewards.length+1+k].gold)))) matches.push(i+1);
       }
       return matches;
     }
     if (rewards.length!==3) return matches;
     const [item, staple] = groups[id].items;
     for (const row of rows) {
-      if (display(row.gold)===rewards[0] && display(row.items[item])===rewards[1] &&
-          display(row.items[staple])===rewards[2]) matches.push(row.number);
+      if (options[0].includes(display(row.gold)) && options[1].includes(display(row.items[item])) &&
+          options[2].includes(display(row.items[staple]))) matches.push(row.number);
     }
     return matches;
   }

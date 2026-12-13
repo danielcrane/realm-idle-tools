@@ -37,8 +37,8 @@ input[type=checkbox] {accent-color:var(--gold);width:16px;height:16px;min-height
 .link {color:var(--gold);font-size:13px}
 .quiet:hover:not(:disabled),.link:hover:not(:disabled) {color:white;background:none}
 header {background:#0c101bde;border-bottom:1px solid #273042}
-.bar,.heading,.brand,.toolbar,.version,.line,.result-top,.result-title,.hint,.local,#rotation,h2,.skill,.pages,#numbers,#only {display:flex;align-items:center}
-.bar,.heading,.line,.result-top,.hint {justify-content:space-between;gap:12px}
+.bar,.heading,.brand,.toolbar,.version,.line,.result-top,.result-title,#rotation,h2,.skill,.pages,#numbers,#only {display:flex;align-items:center}
+.bar,.heading,.line,.result-top {justify-content:space-between;gap:12px}
 .bar {min-height:68px}
 .brand {gap:11px;font-size:21px;white-space:nowrap;letter-spacing:.1px}
 .brand img {width:34px;height:34px}
@@ -48,8 +48,8 @@ header {background:#0c101bde;border-bottom:1px solid #273042}
 .version svg {width:15px;position:absolute;right:10px;pointer-events:none}
 #open-help {gap:6px;font-size:13px}
 .heading {margin:31px 0 22px}
-#rotation,.local {color:var(--muted);gap:7px;font-size:13px}
-#rotation svg,.local svg {width:15px;height:15px}
+#rotation {color:var(--muted);gap:7px;font-size:13px}
+#rotation svg {width:15px;height:15px}
 #bosses {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
 .boss {
   position:relative;isolation:isolate;overflow:hidden;min-height:126px;
@@ -200,6 +200,7 @@ tbody th {font-variant-numeric:tabular-nums;color:#c7d3e6;font-weight:500}
 .rarity::before {content:'';width:8px;height:8px;border-radius:1px;background:var(--tone);transform:rotate(45deg);box-shadow:0 0 8px color-mix(in srgb,var(--tone) 18%,transparent)}
 .rarity.low-contrast {color:color-mix(in srgb,var(--tone) 48%,white)}
 .pet::before {border-radius:50%}
+.pet-condition {display:block;color:var(--muted);font-size:12px;line-height:1.25;margin-top:2px}
 .pages,#numbers {justify-content:center;gap:7px}
 .pages {padding:18px 12px}
 .pages button {height:36px;width:36px;min-height:0;padding:0;font-weight:500;font-size:13px}
@@ -240,7 +241,6 @@ dialog p {color:#c2ccdd;font-size:14px;margin-top:7px}
   #account label {grid-column:1/-1}
   #account .input {grid-column:1/-1}
   .or {display:none}
-  .hint {align-items:start;flex-direction:column;gap:6px}
   .account,.controls {padding:16px}
   .divider {margin:16px -16px 13px}
   .heading {margin:22px 0 16px}
@@ -271,7 +271,7 @@ dialog p {color:#c2ccdd;font-size:14px;margin-top:7px}
   .live {font-size:8px;left:10px;top:8px}
   .boss[aria-pressed=true]::after {left:12px;bottom:10px}
   .account {margin-bottom:13px}
-  .hint,.local,#fields label {font-size:12px}
+  .hint,#fields label {font-size:12px}
   .result-top {padding:14px 12px;gap:8px}
   .result-title {gap:9px}
   .result-title h2 {font-size:19px}
