@@ -76,9 +76,22 @@ header {background:#0c101bde;border-bottom:1px solid #273042}
 .live::before {content:'';border-radius:50%;width:6px;height:6px;background:#73e6b1;box-shadow:0 0 8px #46d6a17a}
 .active-week .live {display:flex}
 .panel,dialog {background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px #060a111c}
-.account {padding:19px 23px 16px;margin-bottom:20px}
+.account {padding:18px 23px;margin-bottom:20px}
 #account {display:grid;align-items:center;grid-template-columns:auto 1fr auto auto auto;gap:13px}
-#account label {font-size:15px;font-weight:600;margin-right:3px}
+.uid-label {position:relative;display:flex;align-items:center;width:fit-content}
+.uid-label label {font-size:15px;font-weight:600}
+#account #uid-help-button {position:relative;width:36px;min-height:36px;padding:0;color:var(--gold);border-radius:50%;margin-right:-6px}
+#uid-help-button svg {width:19px;height:19px}
+#account #uid-help-button:hover,#account #uid-help-button[aria-expanded=true] {background:#302c27;color:#ffdc98}
+#uid-help {position:absolute;top:calc(100% + 9px);left:-4px;width:min(312px,82vw);z-index:3;
+  padding:14px 16px;border:1px solid #4b5972;border-radius:11px;background:#202b40;
+  box-shadow:0 12px 30px #05091399;color:#d6deed;font-size:14px;line-height:1.6}
+#uid-help-button[aria-expanded=true]::after {content:'';position:absolute;z-index:4;bottom:-15px;left:calc(50% - 5px);width:10px;height:10px;
+  background:#202b40;transform:rotate(45deg);border:solid #4b5972;border-width:1px 0 0 1px}
+#uid-help strong {display:block;color:var(--gold);margin-bottom:4px}
+#uid-help p {text-wrap:balance}
+#uid-help b {color:var(--text);font-weight:600;white-space:nowrap}
+#uid-help code,#guide code {background:#101827;color:var(--text);border-radius:4px;padding:1px 4px}
 .input {position:relative;display:flex;align-items:center;min-width:0}
 .input > svg,.input img {position:absolute;left:13px;color:var(--muted);pointer-events:none}
 .input img {width:25px;height:25px;filter:brightness(1.25)}
@@ -88,9 +101,7 @@ header {background:#0c101bde;border-bottom:1px solid #273042}
 #clear-uid {position:absolute;right:4px;width:32px}
 button.primary {color:#251b0d;background:linear-gradient(#f9d78d,#ecbd69);border-color:#ffda8d;box-shadow:0 1px 2px #080a0e}
 button.primary:hover:not(:disabled){border-color:#ffebba;background:linear-gradient(#ffe6ad,#ffcb75)}
-.or,.hint,.footnote,#range,#tip,#instructions {color:var(--muted);font-size:13px}
-.hint {margin:10px 0 0}
-.hint b {font-weight:500;color:#cbd5e7}
+.or,.footnote,#range,#tip,#instructions {color:var(--muted);font-size:13px}
 #account-status:not(:empty) {margin-top:10px;font-size:13px;color:#83dcc3}
 #account-status.error {color:#ffb1a7}
 .workspace {display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
@@ -113,8 +124,6 @@ h2 svg {color:var(--gold);width:21px;height:21px}
 #opened {padding-left:12px}
 #find {width:100%;margin-top:18px;background:#302c27;border-color:#83683d;color:#f9d68f}
 #find:hover {background:#473b28;border-color:var(--gold)}
-#demo-tools {display:flex;justify-content:space-evenly;gap:8px;text-align:center;margin:8px 0 -8px}
-#demo-tools button {color:#bdcbe2;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 #tip,.footnote {margin-top:15px;line-height:1.6}
 .side .footnote {padding:0 6px}
 #feedback:not(:empty) {margin-top:14px;border-radius:8px;padding:12px 14px;font-size:14px}
@@ -129,9 +138,15 @@ h2 svg {color:var(--gold);width:21px;height:21px}
 .result-top {padding:19px 23px}
 .result-title {gap:14px}
 .result-title img {flex:none}
+.results:has(#predictions[hidden]) .result-top {
+  justify-content:center;text-align:center;padding:46px 20px;
+  background:radial-gradient(ellipse at 50% 35%,#253249,transparent 68%)
+}
+.results:has(#predictions[hidden]) .result-title {flex-direction:column;gap:18px}
+.results:has(#predictions[hidden]) #chest {width:92px;height:92px;filter:brightness(1.55) drop-shadow(0 8px 9px #0509108c)}
+.results:has(#predictions[hidden]) #range {margin:9px auto 0;max-width:32ch;font-size:14px;line-height:1.6}
 .result-title h2 {font-size:24px}
 #range {font-variant-numeric:tabular-nums;margin-top:3px}
-#sample {font-weight:600;color:#c1cce0;font-size:12px;letter-spacing:.25px;border:1px solid #3a455c;background:#202a3b;border-radius:6px;padding:3px 10px}
 #only {gap:6px;font-size:13px;color:#dbe2ee;cursor:pointer}
 #position {padding:9px 23px;font-size:14px;font-weight:500}
 #filters {display:flex;align-items:center;gap:15px;padding:0 22px 16px;font-size:13px;font-weight:600}
@@ -238,7 +253,8 @@ dialog p {color:#c2ccdd;font-size:14px;margin-top:7px}
   .boss[aria-pressed=true]::after {bottom:9px;width:6px;height:6px}
   .workspace {grid-template-columns:minmax(0,1fr)}
   #account {grid-template-columns:1fr 1fr}
-  #account label {grid-column:1/-1}
+  .uid-label {grid-column:1/-1;flex-wrap:wrap;width:100%;margin:-6px 0}
+  #uid-help {position:relative;inset:auto;flex-basis:100%;margin:9px 0 11px;box-shadow:none}
   #account .input {grid-column:1/-1}
   .or {display:none}
   .account,.controls {padding:16px}
@@ -271,13 +287,12 @@ dialog p {color:#c2ccdd;font-size:14px;margin-top:7px}
   .live {font-size:8px;left:10px;top:8px}
   .boss[aria-pressed=true]::after {left:12px;bottom:10px}
   .account {margin-bottom:13px}
-  .hint,#fields label {font-size:12px}
+  #fields label {font-size:12px}
   .result-top {padding:14px 12px;gap:8px}
   .result-title {gap:9px}
   .result-title h2 {font-size:19px}
   .result-title img {width:36px;height:36px}
   #range {font-size:12px}
-  #sample {padding:2px 6px;font-size:11px}
   #position {padding:8px 12px}
   th,td {padding:8px 6px;font-size:13px}
   th:first-child {padding-left:11px;width:17%}

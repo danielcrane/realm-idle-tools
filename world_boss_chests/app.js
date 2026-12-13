@@ -5,7 +5,6 @@
   const fmt = n => n.toLocaleString('en-GB');
   const num = n => '#'+fmt(n);
   const assets = 'combat_simulator/Assets/';
-  const demo = 'RealmIdleExample000000000000';
   const imageURL = path => window.chestArt?.[path] || path;
   const el = (tag, text, className) => {
     const node=document.createElement(tag);
@@ -54,7 +53,7 @@
     const s=state();
     const v=$('version').value;
     if (!s.rows || v!==s.version) {
-      s.rows=m.sequence(uid||demo,boss,tier(),v);
+      s.rows=m.sequence(uid,boss,tier(),v);
       s.version=v;
     }
     return s.rows;
@@ -78,10 +77,10 @@
     $('uid').value=value;
     if (uid!==value) {
       const draft=state();
-      const preserve=!uid && (!draft.example || draft.manual);
+      const preserve=!uid;
       resetAccount(value);
       if (preserve) {
-        state().values=draft.example?{opened:draft.values.opened}:{...draft.values};
+        state().values={...draft.values};
         state().manual=draft.manual;
         renderFinder();
       }
@@ -101,7 +100,6 @@
     $('account-status').textContent='';
     if (uid && $('uid').value.trim()!==uid) resetAccount('');
     $('clear-uid').hidden=!$('uid').value;
-    $('demo-tools').hidden=state().manual || !!$('uid').value;
   };
   $('clear-uid').onclick=()=>{
     $('uid').value='';
@@ -127,6 +125,23 @@
     }
   };
   $('version').onchange=render;
+  const uidHelp=$('uid-help'), uidHelpButton=$('uid-help-button');
+  function toggleUidHelp(open) {
+    uidHelp.hidden=!open;
+    uidHelpButton.setAttribute('aria-expanded',String(open));
+  }
+  uidHelpButton.onclick=()=>toggleUidHelp(uidHelp.hidden);
+  function dismissUidHelp(event) {
+    if (!uidHelp.hidden && !event.target.closest('.uid-label')) toggleUidHelp(false);
+  }
+  document.addEventListener('click',dismissUidHelp);
+  document.addEventListener('focusin',dismissUidHelp);
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && !uidHelp.hidden) {
+      toggleUidHelp(false);
+      uidHelpButton.focus();
+    }
+  });
   $('open-help').onclick=()=>$('guide').showModal();
   $('close-help').onclick=()=>$('guide').close();
 
@@ -203,7 +218,6 @@
     input.value=s.values[id]??initial;
     input.oninput=()=>{
       s.values[id]=input.value;
-      s.tieDemo=false;
       input.setCustomValidity('');
       if (s.matches || s.last!==null) {
         resetMatch(s);
@@ -229,16 +243,14 @@
     } else if (gathering()) {
       const [a,b]=group().items;
       $('instructions').textContent='Enter rewards from one '+kind+'. You can leave off the K. Keep the result open in case two chests match.';
-      const example=exampleRewards();
-      field('gold','Gold',goldIcon,'e.g. '+example.gold);
-      field('item',a+'s','assets/gathering/'+resourceIcons[a],'e.g. '+example.item);
-      field('staple',b,'assets/gathering/'+resourceIcons[b],'e.g. '+example.staple);
+      field('gold','Gold',goldIcon,'Gold amount');
+      field('item',a+'s','assets/gathering/'+resourceIcons[a],'Quantity');
+      field('staple',b,'assets/gathering/'+resourceIcons[b],'Quantity');
     } else {
       $('instructions').textContent='Open two consecutive '+kind+'s individually. Enter the gold in order.';
       field('gold','First chest gold',goldIcon,'e.g. 412.5K');
       field('second','Second chest gold',goldIcon,'e.g. 578K');
     }
-    $('demo-tools').hidden=state().manual || !!$('uid').value;
     renderFeedback();
   }
   function consider(s) {
@@ -292,39 +304,9 @@
   }
   $('finder').onsubmit=e=>{
     e.preventDefault();
-    // Permit typing rewards before clicking Show Chests without losing them.
-    const form=state();
-    if (!uid && (form.manual || !form.example || $('uid').value.trim())) {
-      if (!accept() || (form.example && !form.manual)) return;
-    }
+    if (!uid && !accept()) return;
     find();
   };
-  function exampleRewards(start=1) {
-    const row=m.opening(demo,boss,tier(),start,$('version').value);
-    const gold=m.display(row.gold);
-    if (!gathering()) return {gold,second:m.display(m.opening(demo,boss,tier(),start+1,$('version').value).gold)};
-    const [item,staple]=group().items;
-    return {gold,item:m.display(row.items[item]),staple:m.display(row.items[staple])};
-  }
-  function example(tie) {
-    if ($('uid').value.trim()) {
-      if (accept()) $('gold').focus();
-      return;
-    }
-    if (tie) {
-      boss='treant';
-      selectedTiers[boss]=1;
-      state().manual=false;
-    }
-    const s=state();
-    s.tieDemo=tie;
-    s.example=true;
-    s.values=exampleRewards(tie?131:1);
-    render();
-    find();
-  }
-  $('try-example').onclick=()=>example(false);
-  $('try-tie').onclick=()=>example(true);
 
   function renderFeedback() {
     const s=state(),box=$('feedback');
@@ -346,19 +328,17 @@
     if (s.last!==null) {
       box.className='success';
       const first=s.last-s.tail-(gathering()?0:1);
-      box.append(el('strong',(uid?'':'Example · ')+'Next chest '+num(s.last+1)),
+      box.append(el('strong','Next chest '+num(s.last+1)),
         el('p',first===s.last?'Matched chest '+num(s.last)+'.':'Matched chests '+num(first)+'–'+fmt(s.last)+'.'));
       return;
     }
     box.className='warning';
-    if (s.tieDemo) box.append(el('p','Example · Elder Treant · Regular'));
     box.append(el('strong',s.matches.length+' possible matches'));
     if (s.matches.length<=6) box.append(el('p',s.matches.map(num).join(' · ')));
     if (s.question) {
       const q=s.question;
       const prompt=q.mode==='presence'?'Did you get '+q.item+'?':'How much '+q.item+' did you get?';
       box.append(el('p',prompt+' Check the same result.'));
-      if (s.tieDemo) box.append(el('p','Try either answer to see how the next chest changes.'));
       const options=el('div',undefined,'answers');
       for (const [answer,matches] of q.answers) {
         options.append(button(answer,()=>{s.matches=matches;consider(s);}));
@@ -371,7 +351,6 @@
       },'link'));
       return;
     }
-    if (s.tieDemo && !s.tail) box.append(el('p','For this example, try 83.5K or 94.8K.'));
     const more=el('form',undefined,'follow');
     const label=el('label','Open one more '+tierLabel()+' chest of the same boss. Enter its gold.');
     const input=el('input');
@@ -382,7 +361,7 @@
       e.preventDefault();
       const value=m.parse(input.value,true);
       const matches=s.matches.filter(n=>{
-        const next=sequence()[n] || m.opening(uid||demo,boss,tier(),n+1,$('version').value);
+        const next=sequence()[n] || m.opening(uid,boss,tier(),n+1,$('version').value);
         return m.display(next.gold)===value;
       }).map(n=>n+1);
       if (!matches.length) {
@@ -396,9 +375,9 @@
   }
 
   function renderFilters() {
-    $('filters').hidden=!gathering();
+    $('filters').hidden=!uid || !gathering();
     $('choices').replaceChildren();
-    if (!gathering()) return;
+    if (!uid || !gathering()) return;
     if (!hiddenByChest.has(key())) hiddenByChest.set(key(),new Set());
     const hidden=hiddenByChest.get(key());
     for (const {level,name,image,items} of m.itemTiers(boss,tier())) {
@@ -457,6 +436,16 @@
     renderResults();
   };
   function renderResults() {
+    $('name').textContent=key().replace("'",'’');
+    $('predictions').hidden=!uid;
+    if (!uid) {
+      $('range').textContent='Enter your UID or import a save to see equipment and pet rolls.';
+      $('only').hidden=true;
+      $('upcoming').checked=false;
+      $('position').hidden=true;
+      for (const id of ['drops','numbers','position','empty','pets']) $(id).replaceChildren();
+      return;
+    }
     const s=state(),rows=sequence();
     const start=s.upcoming?s.last:0;
     const pages=Math.max(1,Math.ceil((m.maxChests-start)/m.pageSize));
@@ -481,14 +470,12 @@
     }
     const count=out.childElementCount;
     const shown=count<total ? count+' of '+total : count;
-    $('name').textContent=key().replace("'",'’');
     $('range').textContent=from>=end?'End of predictions':
       'Openings '+num(from+1)+'–'+fmt(end)+'  ·  '+shown+(total===1?' result':' results');
-    $('sample').hidden=!!uid || s.last!==null;
     $('only').hidden=s.last===null;
     $('upcoming').checked=s.upcoming;
     $('position').hidden=s.last===null;
-    $('position').textContent=s.last===null?'':(uid?'':'Example · ')+s.source+
+    $('position').textContent=s.last===null?'':s.source+
       ' · '+fmt(s.last)+' opened'+(s.last<m.maxChests?' · Next '+num(s.last+1):' · End of list');
     $('drops').replaceChildren(out);
     $('empty').hidden=count>0;
