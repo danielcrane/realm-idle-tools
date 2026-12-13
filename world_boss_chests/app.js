@@ -1,0 +1,450 @@
+'use strict';
+(() => {
+  const m = WorldChests;
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('en-GB');
+  const num = n => '#'+fmt(n);
+  const assets = 'combat_simulator/Assets/';
+  const demo = 'RealmIdleExample000000000000';
+  const imageURL = path => window.chestArt?.[path] || path;
+  const el = (tag, text, className) => {
+    const node=document.createElement(tag);
+    if (text!==undefined) node.textContent=text;
+    if (className) node.className=className;
+    return node;
+  };
+  function icon(path) {
+    const img=el('img');
+    img.src=imageURL(path);
+    img.alt='';
+    return img;
+  }
+  function button(label,action,className) {
+    const b=el('button',label,className);
+    b.type='button';
+    b.addEventListener('click',action);
+    return b;
+  }
+  const pressed = (btn,active) => btn.setAttribute('aria-pressed',String(active));
+  let boss=m.currentBoss(), uid='', imported=null, states=new Map();
+  const selectedTiers={};
+  const tier=()=>selectedTiers[boss]||0;
+  const group=()=>m.groups[boss];
+  const key=()=>m.chestName(boss,tier());
+  const gathering=()=>boss!=='ashlyn';
+  const tierLabel=()=>group().tiers[tier()];
+  const goldIcon=assets+'Icons/gold.png';
+  function fresh() {
+    return {page:0,batch:false,values:{},last:null,upcoming:false,matches:null,tail:0,question:null};
+  }
+  function state() {
+    if (!states.has(key())) {
+      const s=fresh();
+      if (imported) {
+        s.last=imported.counts[key()];
+        s.upcoming=true;
+        s.saved=true;
+      }
+      states.set(key(),s);
+    }
+    return states.get(key());
+  }
+  function sequence() {
+    const s=state();
+    const v=$('version').value;
+    if (!s.rows || v!==s.version) {
+      s.rows=m.sequence(uid||demo,boss,tier(),v);
+      s.version=v;
+    }
+    return s.rows;
+  }
+  function resetAccount(value,save=null) {
+    uid=value;
+    imported=save;
+    states.clear();
+    $('account-status').textContent=save?'Save imported. Showing positions from your export.':'';
+    $('account-status').className='';
+    $('clear-uid').hidden=!value;
+    render();
+  }
+  function accept() {
+    const value=$('uid').value.trim();
+    if (!m.validUid(value)) {
+      $('uid').setCustomValidity('Enter the 28-character UID from your diagnostic log.');
+      $('uid').reportValidity();
+      return false;
+    }
+    $('uid').value=value;
+    if (uid!==value) {
+      const draft=state();
+      const preserve=!uid && !draft.example;
+      resetAccount(value);
+      if (preserve) {
+        state().values={...draft.values};
+        state().batch=draft.batch;
+        renderFinder();
+      }
+    }
+    return true;
+  }
+  function showResults() {
+    const results=document.querySelector('.results');
+    if (matchMedia('(max-width:810px)').matches) results.scrollIntoView({block:'start'});
+  }
+  $('account').onsubmit=e=>{
+    e.preventDefault();
+    if (accept()) showResults();
+  };
+  $('uid').oninput=()=>{
+    $('uid').setCustomValidity('');
+    $('account-status').textContent='';
+    if (uid && $('uid').value.trim()!==uid) resetAccount('');
+    $('clear-uid').hidden=!$('uid').value;
+    $('demo-tools').hidden=!!$('uid').value;
+  };
+  $('clear-uid').onclick=()=>{
+    $('uid').value='';
+    $('uid').setCustomValidity('');
+    resetAccount('');
+    $('uid').focus();
+  };
+  $('import').onclick=()=>$('save').click();
+  $('save').onchange=async e=>{
+    const file=e.target.files[0];
+    if (!file) return;
+    e.target.value='';
+    try {
+      if (file.size>15*1024*1024) throw Error('Choose a JSON save smaller than 15 MB.');
+      const data=m.readSave(JSON.parse(await file.text()));
+      $('uid').setCustomValidity('');
+      $('uid').value=data.uid;
+      resetAccount(data.uid,data);
+      showResults();
+    } catch (err) {
+      $('account-status').className='error';
+      $('account-status').textContent=err instanceof SyntaxError?'Could not read this file. Choose a Realm Idle JSON save.':err.message;
+    }
+  };
+  $('version').onchange=render;
+  $('open-help').onclick=()=>$('guide').showModal();
+  $('close-help').onclick=()=>$('guide').close();
+
+  function rotation() {
+    const now=Date.now(), week=604800000;
+    const end=(Math.floor(now/week)+1)*week;
+    const date=new Date(end).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+    $('reset').textContent='Next rotation · '+date+', 00:00 UTC';
+    for (const b of $('bosses').children) b.classList.toggle('active-week',b.dataset.boss===m.currentBoss(now));
+  }
+  for (const [id,info] of Object.entries(m.groups)) {
+    const b=button('',()=>{boss=id;render();},'boss '+id);
+    b.dataset.boss=id;
+    const art=icon(assets+(id==='ashlyn'?'WB/vampirelord.png':'SWB/'+id+'boss.png'));
+    art.className='portrait';
+    const skill=el('span',undefined,'skill');
+    skill.append(icon(assets+'Icons/'+(id==='ashlyn'?'attack':info.skill)+'_skill.png'),info.skill);
+    b.append(art,el('span',info.name,'boss-name'),skill,el('span','This week','live'));
+    $('bosses').append(b);
+  }
+  rotation();
+  setInterval(rotation,60000);
+  function render() {
+    for (const b of $('bosses').children) pressed(b,b.dataset.boss===boss);
+    $('tiers').replaceChildren(...group().tiers.map((label,index)=>{
+      const b=button(label,()=>{
+        selectedTiers[boss]=index;
+        render();
+        $('tiers').children[index].focus({preventScroll:true});
+      });
+      pressed(b,index===tier());
+      return b;
+    }));
+    $('chest').src=imageURL(assets+(gathering()?'SWB/'+boss+'chest.png':'WB/cache.png'));
+    $('note').textContent=gathering()?'Each boss and chest tier has its own count. Only opened chests advance it.':
+      'At release, an update affected the first 10–20 Ashlyn chests. Early players may see differences.';
+    $('tip').hidden=gathering();
+    $('tip').textContent=$('version').value===AshlynComparison.after?'4.1.6.2 includes Ashlyn’s Ring and Amulet.':'4.1.6.0 predates Ashlyn’s Ring and Amulet.';
+    renderFinder();
+    renderResults();
+  }
+  function resetMatch(s) {
+    Object.assign(s,{last:null,upcoming:false,saved:false,matches:null,page:0,question:null,tail:0,skipped:false});
+  }
+  function setMode(batch) {
+    if (state().batch===batch) return;
+    const s=state();
+    s.batch=batch;
+    s.tieDemo=false;
+    s.values={};
+    if (!s.saved) resetMatch(s);
+    renderFinder();
+    renderResults();
+  }
+  $('batch').onclick=()=>setMode(true);
+  $('single').onclick=()=>setMode(false);
+  $('clear').onclick=()=>{
+    const batch=state().batch;
+    states.delete(key());
+    state().batch=batch;
+    renderFinder();renderResults();
+    $('fields').querySelector('input').focus();
+  };
+  const resourceIcons={'Bird Nest':'bird-nest.png','Underwater Chest':'underwater-chest.png','Gem Bag':'gem-bag.png',
+    'Raw Salmon':'raw-salmon.svg','Logs':'logs.svg','Coal':'coal.svg'};
+  function field(id,label,path,placeholder,initial='') {
+    const s=state(),wrap=el('label',label);
+    const box=el('span',undefined,'input');
+    const input=el('input');
+    input.id=id;
+    input.type='text';
+    input.inputMode=path?'decimal':'numeric';
+    input.placeholder=placeholder;
+    input.required=true;
+    input.value=s.values[id]??initial;
+    input.oninput=()=>{
+      s.values[id]=input.value;
+      s.tieDemo=false;
+      input.setCustomValidity('');
+      if (s.matches || s.last!==null) {
+        resetMatch(s);
+        renderFeedback();
+        renderResults();
+      }
+    };
+    if (path) box.append(icon(path));
+    box.append(input);
+    wrap.append(box);
+    $('fields').append(wrap);
+  }
+  function renderFinder() {
+    const s=state();
+    $('mode').hidden=!gathering();
+    pressed($('single'),!s.batch);
+    pressed($('batch'),s.batch);
+    $('fields').replaceChildren();
+    const kind=tierLabel()+' chest';
+    if (gathering()) {
+      const [a,b]=group().items;
+      $('instructions').textContent=s.batch?'Enter the totals from one Open All result for this tier.':
+        'Enter the rewards from your last '+kind+'. Keep the result open in case two chests match.';
+      const example=exampleRewards(s.batch?4:1);
+      if (s.batch) field('size','Chests opened together',null,'e.g. 4');
+      field('gold','Gold',goldIcon,'e.g. '+example.gold);
+      field('item',a+'s','assets/gathering/'+resourceIcons[a],'e.g. '+example.item);
+      field('staple',b,'assets/gathering/'+resourceIcons[b],'e.g. '+example.staple);
+    } else {
+      $('instructions').textContent='Open two consecutive '+kind+'s individually. Enter the gold in order. Avoid Open All.';
+      field('gold','First chest gold',goldIcon,'e.g. 412.5K');
+      field('second','Second chest gold',goldIcon,'e.g. 578K');
+    }
+    $('demo-tools').hidden=!!$('uid').value;
+    renderFeedback();
+  }
+  function markPosition(s) {
+    s.last=s.matches[0];
+    s.upcoming=true;
+    s.page=0;
+  }
+  function consider(s) {
+    if (s.matches.length===1) markPosition(s);
+    s.question=(!s.skipped && gathering() && s.matches.length>1) ?
+      m.question(sequence(),s.matches,s.tail?1:s.size):null;
+    renderFeedback();
+    renderResults();
+    const feedback=$('feedback');
+    const panel=document.querySelector('.results');
+    if (s.last!==null && panel.getBoundingClientRect().top<0) panel.scrollIntoView({block:'start'});
+    else if (feedback.getBoundingClientRect().bottom>innerHeight || feedback.getBoundingClientRect().top<0)
+      feedback.scrollIntoView({block:'center'});
+  }
+  function find() {
+    const s=state();
+    const size=s.batch?Number($('size').value):1;
+    if (!Number.isInteger(size) || size<1 || size>m.maxChests) {
+      $('size').setCustomValidity('Enter a whole number from 1 to 1,000.');
+      $('size').reportValidity();
+      return;
+    }
+    const ids=gathering()?['gold','item','staple']:['gold','second'];
+    const rewards=ids.map(id=>m.parse($(id).value,id==='gold'||id==='second'));
+    if (rewards.includes(null)) {
+      const input=$(ids[rewards.indexOf(null)]);
+      input.setCustomValidity('Enter a positive reward as shown in the game, including K or M if present.');
+      input.reportValidity();
+      return;
+    }
+    resetMatch(s);
+    s.size=size;
+    s.matches=m.find(sequence(),boss,rewards,size);
+    consider(s);
+  }
+  $('finder').onsubmit=e=>{
+    e.preventDefault();
+    // Permit typing rewards before clicking Show Chests without losing them.
+    const form=state();
+    if (!uid && (!form.example || $('uid').value.trim())) {
+      if (!accept() || form.example) return;
+    }
+    find();
+  };
+  function exampleRewards(count,start=1) {
+    const rows=Array.from({length:count},(_,i)=>m.opening(demo,boss,tier(),start+i,$('version').value));
+    if (!gathering()) return {gold:m.display(rows[0].gold),second:m.display(rows[1].gold)};
+    const sum=get=>m.display(rows.reduce((a,r)=>a+get(r),0));
+    const [item,staple]=group().items;
+    return {gold:sum(r=>r.gold),item:sum(r=>r.items[item]),staple:sum(r=>r.items[staple]),size:String(count)};
+  }
+  function example(tie) {
+    if ($('uid').value.trim()) {
+      if (accept()) $('gold').focus();
+      return;
+    }
+    if (tie) {
+      boss='treant';
+      selectedTiers[boss]=1;
+      state().batch=false;
+    }
+    const s=state();
+    s.tieDemo=tie;
+    s.example=true;
+    s.values=exampleRewards(s.batch?4:gathering()?1:2,tie?131:1);
+    render();
+    find();
+  }
+  $('try-example').onclick=()=>example(false);
+  $('try-tie').onclick=()=>example(true);
+
+  function renderFeedback() {
+    const s=state(),box=$('feedback');
+    box.replaceChildren();
+    box.className='';
+    if (!s.matches) return;
+    if (s.matches.length===0) {
+      box.className='warning';
+      box.append(el('strong','No matching chest'),el('p','Check your UID, boss, tier and rewards. Include K or M as shown. The search covers #1–1,000.'));
+      return;
+    }
+    if (s.last!==null) {
+      box.className='success';
+      const first=s.last-s.tail-(gathering()?s.size-1:1);
+      box.append(el('strong',(uid?'':'Example · ')+'Next chest '+num(s.last+1)),
+        el('p',first===s.last?'Matched chest '+num(s.last)+'.':'Matched chests '+num(first)+'–'+fmt(s.last)+'.'));
+      return;
+    }
+    box.className='warning';
+    if (s.tieDemo) box.append(el('p','Example · Elder Treant · Regular'));
+    box.append(el('strong',s.matches.length+' possible matches'));
+    if (s.matches.length<=6) box.append(el('p',s.matches.map(num).join(' · ')));
+    if (s.question) {
+      const q=s.question;
+      const prompt=q.mode==='presence'?'Did you get '+q.item+'?':'How much '+q.item+' did you get?';
+      box.append(el('p',prompt+' Check the same result.'));
+      if (s.tieDemo) box.append(el('p','Try either answer to see how the next chest changes.'));
+      const options=el('div',undefined,'answers');
+      for (const [answer,matches] of q.answers) {
+        options.append(button(answer,()=>{s.matches=matches;consider(s);}));
+      }
+      box.append(options,button('Use the next chest instead',()=>{
+        s.question=null;
+        s.skipped=true;
+        renderFeedback();
+        $('next-gold').focus();
+      },'link'));
+      return;
+    }
+    if (s.tieDemo && !s.tail) box.append(el('p','For this example, try 83.5K or 94.8K.'));
+    const more=el('form',undefined,'follow');
+    const label=el('label','Open one more '+tierLabel()+' chest of the same boss. Enter its gold.');
+    const input=el('input');
+    input.id='next-gold';input.required=true;input.inputMode='decimal';input.placeholder='Next gold reward';
+    input.oninput=()=>input.setCustomValidity('');
+    label.append(input);more.append(label,el('button','Check Gold'));
+    more.onsubmit=e=>{
+      e.preventDefault();
+      const value=m.parse(input.value,true);
+      const matches=s.matches.filter(n=>{
+        const next=sequence()[n] || m.opening(uid||demo,boss,tier(),n+1,$('version').value);
+        return m.display(next.gold)===value;
+      }).map(n=>n+1);
+      if (!matches.length) {
+        input.setCustomValidity('No match. Check this reward or start again with Clear.');
+        input.reportValidity();return;
+      }
+      s.matches=matches;s.tail++;s.skipped=false;
+      consider(s);
+    };
+    box.append(more);
+  }
+
+  function drop(number,item,rarity) {
+    const tr=el('tr');
+    const th=el('th',num(number));
+    th.scope='row';
+    const td=el('td'),label=el('span',undefined,'piece');
+    label.append(icon(item.image),item.name);
+    td.append(label);
+    const status=el('td');
+    const name=el('span',rarity?.name||'Pet',rarity?'rarity':'rarity pet');
+    if (rarity) {
+      tr.style.setProperty('--tone',rarity.dark);
+      if (rarity.name==='Shadowbound' || rarity.name==='Cursed') name.classList.add('low-contrast');
+    }
+    status.append(name);
+    tr.append(th,td,status);
+    return tr;
+  }
+  function goToPage(page) {
+    state().page=page;
+    renderResults();
+    const panel=document.querySelector('.results');
+    if (panel.getBoundingClientRect().top<0) panel.scrollIntoView({block:'start'});
+  }
+  $('prev').onclick=()=>goToPage(state().page-1);
+  $('next').onclick=()=>goToPage(state().page+1);
+  $('upcoming').onchange=()=>{
+    const s=state();
+    s.upcoming=$('upcoming').checked;
+    s.page=0;
+    renderResults();
+  };
+  function renderResults() {
+    const s=state(),rows=sequence();
+    const start=s.upcoming?s.last:0;
+    const pages=Math.max(1,Math.ceil((m.maxChests-start)/m.pageSize));
+    s.page=Math.min(pages-1,Math.max(0,s.page));
+    const from=start+s.page*m.pageSize;
+    const end=Math.min(from+m.pageSize,m.maxChests);
+    const out=document.createDocumentFragment();
+    const owned=imported?.owned.has(boss);
+    const firstPet=rows.find(r=>r.petRoll)?.number;
+    for (const r of rows.slice(from,end)) {
+      for (const {item,rarity} of r.gear) out.append(drop(r.number,item,rarity));
+      if (r.number===firstPet && !(owned && s.upcoming)) out.append(drop(r.number,m.pet(boss)));
+    }
+    const count=out.childElementCount;
+    $('name').textContent=key().replace("'",'’');
+    $('range').textContent=from>=end?'End of predictions':
+      'Openings '+num(from+1)+'–'+fmt(end)+'  ·  '+count+(count===1?' drop':' drops');
+    $('sample').hidden=!!uid || s.last!==null;
+    $('only').hidden=s.last===null;
+    $('upcoming').checked=s.upcoming;
+    $('position').hidden=s.last===null;
+    $('position').textContent=s.last===null?'':(uid?'':'Example · ')+(s.saved?'Saved':'Matched')+
+      ' · '+fmt(s.last)+' opened · Next '+num(s.last+1);
+    $('drops').replaceChildren(out);
+    $('empty').hidden=count>0;
+    $('empty').textContent=from>=end?'Predictions end at #1,000. Uncheck Upcoming only to see earlier drops.':
+      'No equipment or pet drops in this range.';
+    $('prev').disabled=s.page===0;
+    $('next').disabled=s.page>=pages-1;
+    $('numbers').replaceChildren(...Array.from({length:pages},(_,n)=>{
+      const b=button(String(n+1),()=>goToPage(n));
+      b.setAttribute('aria-label','Page '+(n+1));
+      if (s.page===n) b.setAttribute('aria-current','page');
+      return b;
+    }));
+    $('pets').textContent=owned && s.upcoming?'Your save already includes the '+group().pet+'.':
+      'Only the first pet roll for this tier is listed. A pet already owned won’t drop again.';
+  }
+  render();
+})();

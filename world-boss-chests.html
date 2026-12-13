@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>World Boss Chest Predictor · Realm Idle Tools</title>
+  <link rel="icon" href="combat_simulator/Assets/Icons/crown.png">
+  <link rel="stylesheet" href="world_boss_chests/styles.css">
+  <script defer src="ashlyn_chests/model.js"></script>
+  <script defer src="world_boss_chests/loot.js"></script>
+  <script defer src="world_boss_chests/model.js"></script>
+  <script defer src="world_boss_chests/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.3 1-1.8 1-1.8 2.4m0 3.1v.1"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="15.5" cy="8.5" r="5.5"/><path d="m11.5 12.5-8.5 8.5m3-3 2 2m0-4 2 2"/></symbol>
+  <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><img src="combat_simulator/Assets/Icons/crown.png" alt="">Realm Idle Tools</div>
+  <div class="toolbar">
+    <label class="version"><span>Game version</span><select id="version" aria-label="Game version">
+      <option value="4.1.6.2">4.1.6.2 · 13 Dec 2026</option>
+      <option value="4.1.6.0">4.1.6.0 · 3 Dec 2026</option>
+    </select><svg><use href="#down"/></svg></label>
+    <button class="quiet" id="open-help" aria-label="How it works"><svg><use href="#help"/></svg><span>How it works</span></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <h1>World Boss Chest Predictor</h1>
+    <div id="rotation"><svg><use href="#time"/></svg><span id="reset"></span></div>
+  </div>
+  <div id="bosses" role="group" aria-label="World boss"></div>
+  <section class="account panel" aria-label="Account">
+    <form id="account" autocomplete="off">
+      <label for="uid">Firebase UID</label>
+      <div class="input"><svg><use href="#key"/></svg><input id="uid" maxlength="128" spellcheck="false" autocapitalize="off" required placeholder="Enter your 28-character UID" aria-describedby="uid-help"><button type="button" id="clear-uid" class="quiet" hidden aria-label="Clear account"><svg><use href="#close"/></svg></button></div>
+      <button class="primary">Show Chests <svg><use href="#arrow"/></svg></button>
+      <span class="or">or</span>
+      <button type="button" id="import"><svg><use href="#file"/></svg>Import Save</button>
+      <input type="file" id="save" accept=".json,application/json" hidden>
+    </form>
+    <div class="hint">
+      <span id="uid-help">Find your UID in <b>Shop → Account → Diagnostic log</b>.</span>
+      <span class="local"><svg><use href="#lock"/></svg>Processed on this device</span>
+    </div>
+    <div id="account-status" role="status"></div>
+  </section>
+  <div class="workspace">
+    <div class="side">
+      <section class="panel controls" aria-label="Chest selection">
+        <h2>Chest Tier</h2>
+        <div id="tiers" role="group" aria-label="Chest tier"></div>
+        <div class="divider"></div>
+        <div class="line">
+          <h2><svg><use href="#target"/></svg>Find My Chest</h2>
+          <button id="clear" class="link">Clear</button>
+        </div>
+        <p id="instructions"></p>
+        <form id="finder" autocomplete="off">
+          <div class="mode" id="mode" role="group" aria-label="Opening method">
+            <button type="button" id="single" aria-pressed="true">Single chest</button>
+            <button type="button" id="batch" aria-pressed="false">Open All</button>
+          </div>
+          <div id="fields"></div>
+          <button id="find"><svg><use href="#glass"/></svg>Find Position</button>
+        </form>
+        <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+        <div id="demo-tools"><button class="link" id="try-example">Try example rewards</button><button class="link" id="try-tie">Test a tie</button></div>
+        <div id="tip"></div>
+      </section>
+      <p class="footnote" id="note"></p>
+    </div>
+    <section class="panel results" aria-label="Predictions">
+      <div class="result-top">
+        <div class="result-title">
+          <img id="chest" alt="" width="48" height="48">
+          <div><h2 id="name"></h2><div id="range" aria-live="polite"></div></div>
+        </div>
+        <span id="sample">Example</span>
+        <label id="only" hidden><input type="checkbox" id="upcoming">Upcoming only</label>
+      </div>
+      <div id="position" hidden></div>
+      <table>
+        <thead><tr><th scope="col">Chest #</th><th scope="col">Drop</th><th scope="col">Rarity</th></tr></thead>
+        <tbody id="drops"></tbody>
+      </table>
+      <p id="empty" hidden></p>
+      <div class="pages" role="group" aria-label="Chest pages">
+        <button id="prev" aria-label="Previous page"><svg><use href="#back"/></svg></button>
+        <div id="numbers"></div>
+        <button id="next" aria-label="Next page"><svg><use href="#back"/></svg></button>
+      </div>
+      <p class="footnote" id="pets"></p>
+    </section>
+  </div>
+  <footer>Realm Idle Tools <span>◆</span> Independent community tool</footer>
+  <noscript>Please enable JavaScript to calculate chest openings on this device.</noscript>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="line"><h2 id="guide-title">How It Works</h2><button class="quiet" aria-label="Close help" id="close-help"><svg><use href="#close"/></svg></button></div>
+  <h3>Use Your Account</h3>
+  <p>Copy the 28 characters after <b>uid</b> near the top of Shop → Account → Diagnostic log. Select Show Chests. Until then, the page shows a fictional example.</p>
+  <p>Or import a Realm Idle JSON save to read your UID, opened counts and boss pet ownership. Everything stays in this tab. Closing it clears your data.</p>
+  <h3>Find Your Position</h3>
+  <p>Each boss and tier has a separate sequence. Match the rewards from your most recent opening using the version you played. For gathering bosses, keep the results open in case you need to check another item. Open All uses the number opened and the combined rewards from one batch.</p>
+  <p>For Ashlyn, open two chests of the same tier individually and enter their gold in order. Version 4.1.6.2 adds the ring and amulet without resetting your count.</p>
+  <h3>Read the Table</h3>
+  <p>Each page covers up to 200 chest numbers, through #1,000. Only equipment and first pet drops appear. A skipped number means no listed drop. A unique match assumes the UID, tier, version and rewards are correct and the opening is in range.</p>
+</dialog>
+</body>
+</html>
