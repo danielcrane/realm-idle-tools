@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ashlyn Chest Finder · Realm Idle Tools</title>
+  <link rel="icon" href="combat_simulator/Assets/realmidle.png">
+  <link rel="stylesheet" href="maintenance/page-design.css">
+  <link rel="stylesheet" href="ashlyn_chests/styles.css?v=4162">
+  <link rel="stylesheet" href="ashlyn_chests/finder.css">
+  <script defer src="ashlyn_chests/finder-model.js"></script>
+  <script defer src="ashlyn_chests/finder.js"></script>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div class="intro-copy">
+      <a class="home-link" href="index.html">← Realm Idle Tools</a>
+      <h1>Ashlyn Chest Predictor</h1>
+      <p>Find your next chest and see upcoming equipment and Vampire Lord Pet drops.</p>
+    </div>
+    <img class="boss-art" src="combat_simulator/Assets/WB/vampirelord.png" width="120" height="120" alt="">
+  </header>
+
+  <form id="uid-form" class="account-panel">
+    <fieldset class="versions" aria-describedby="version-note">
+      <legend>Game Version</legend>
+      <div class="version-options">
+        <label>
+          <input type="radio" name="version" value="4.1.6.0">
+          <span><strong>Before · 4.1.6.0</strong><time datetime="2026-12-03">3 Dec 2026</time></span>
+        </label>
+        <label>
+          <input type="radio" name="version" value="4.1.6.2" checked>
+          <span><strong>After · 4.1.6.2</strong><time datetime="2026-12-13">13 Dec 2026</time></span>
+        </label>
+      </div>
+      <p class="help" id="version-note">4.1.6.2 adds <b>Ashlyn’s Ring</b> and <b>Ashlyn’s Amulet</b> (0.4% each). Other drops keep their chest numbers and rarities. Continue counting from where you left off.</p>
+    </fieldset>
+    <label for="uid">Firebase UID</label>
+    <div class="field-row">
+      <input id="uid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="uid-help">
+      <button type="submit" class="primary">Show Chests</button>
+    </div>
+    <p id="uid-help" class="help">In the game, go to <b>Shop → Account → Diagnostic log</b> and copy the value after <code>uid</code> near the top. Your UID stays in this tab.</p>
+    <p class="help"><strong>Early Ashlyn Chests.</strong> If you started farming Ashlyn at release, an early game update may cause your first 10–20 chest openings to differ from these predictions.</p>
+  </form>
+
+  <section class="chest-panel" aria-label="Ashlyn chest results">
+    <div class="tabs" role="tablist" aria-label="Chest tier">
+      <button id="tab-full" type="button" role="tab" aria-selected="true" aria-controls="panel-full" data-tier="full">Full<span class="tab-suffix"> Chest</span></button>
+      <button id="tab-lesser" type="button" role="tab" aria-selected="false" aria-controls="panel-lesser" data-tier="lesser" tabindex="-1">Lesser<span class="tab-suffix"> Chest</span></button>
+      <button id="tab-minor" type="button" role="tab" aria-selected="false" aria-controls="panel-minor" data-tier="minor" tabindex="-1">Minor<span class="tab-suffix"> Chest</span></button>
+    </div>
+    <section id="panel-full" role="tabpanel" aria-labelledby="tab-full">
+      <div id="tier-content" class="tier-content">
+        <details id="finder" class="finder">
+          <summary>
+            <img src="combat_simulator/Assets/WB/cache.png" width="32" height="32" alt="">
+            <span>Find My Chest Number</span>
+            <span id="finder-hint" class="finder-hint">Use two gold rewards</span>
+          </summary>
+          <form id="gold-form" autocomplete="off">
+            <p id="gold-help">Open two consecutive <b id="gold-tier">Full</b> chests one at a time. Enter the gold from each in order. Avoid <b>Open All</b>.</p>
+            <div class="gold-fields">
+              <label>First Chest
+                <span class="gold-input">
+                  <img src="combat_simulator/Assets/Icons/gold.png" width="22" height="22" alt="">
+                  <input id="gold-first" type="text" inputmode="decimal" required placeholder="e.g. 412.5K" aria-describedby="gold-format">
+                </span>
+              </label>
+              <label>Second Chest
+                <span class="gold-input">
+                  <img src="combat_simulator/Assets/Icons/gold.png" width="22" height="22" alt="">
+                  <input id="gold-second" type="text" inputmode="decimal" required placeholder="e.g. 578K" aria-describedby="gold-format">
+                </span>
+              </label>
+              <label id="third-field" hidden>Third Chest
+                <span class="gold-input">
+                  <img src="combat_simulator/Assets/Icons/gold.png" width="22" height="22" alt="">
+                  <input id="gold-third" type="text" inputmode="decimal" disabled required placeholder="Next reward" aria-describedby="gold-format">
+                </span>
+              </label>
+              <button type="submit" class="primary">Find Position</button>
+            </div>
+            <div class="finder-tools">
+              <p class="help" id="gold-format">The K is optional. Searches chests #1–1,000.</p>
+              <button type="button" id="clear-gold">Clear</button>
+            </div>
+            <div role="status" aria-atomic="true">
+              <div id="gold-result" hidden>
+                <span class="result-icon" aria-hidden="true"></span>
+                <div><strong id="gold-title"></strong><p id="gold-detail"></p></div>
+              </div>
+            </div>
+          </form>
+        </details>
+        <p id="prompt" class="empty">Enter your UID to see your chest openings.</p>
+        <div id="prediction" hidden>
+          <div class="display-options">
+            <label class="pet-option"><input id="pet-owned" type="checkbox"> I already own the Vampire Lord Pet</label>
+            <label class="pet-option" id="upcoming-option" hidden><input id="upcoming" type="checkbox"> <span id="upcoming-label">Upcoming only</span></label>
+          </div>
+          <div class="result-heading">
+            <div class="version-heading">
+              <h2 id="chest-name"></h2>
+              <span id="result-version" role="status" aria-atomic="true"></span>
+            </div>
+            <p id="range" class="help" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <table id="drops">
+            <thead>
+              <tr><th scope="col">Chest #</th><th scope="col">Drop</th><th scope="col">Rarity</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="no-drops" class="empty" hidden>No equipment or pet drops in this range.</p>
+          <div class="pagination" role="group" aria-label="Chest pages">
+            <button id="previous" type="button">← Previous</button>
+            <span id="page-number"></span>
+            <button id="next" type="button">Next →</button>
+          </div>
+          <p class="help pet-help">The pet drops once per account. Each tab shows its first drop if you only open chests of that tier.</p>
+        </div>
+      </div>
+    </section>
+    <section id="panel-lesser" role="tabpanel" aria-labelledby="tab-lesser" hidden></section>
+    <section id="panel-minor" role="tabpanel" aria-labelledby="tab-minor" hidden></section>
+  </section>
+  <noscript><p>Enable JavaScript to calculate chest openings in your browser.</p></noscript>
+  <footer>Update dates follow the in-game changelog · Independent community tool</footer>
+</main>
+</body>
+</html>
