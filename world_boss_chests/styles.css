@@ -104,13 +104,13 @@ h2 svg {color:var(--gold);width:21px;height:21px}
 #tiers button:hover,.mode button:hover {color:white}
 .divider {height:1px;background:var(--line);margin:22px -22px 17px}
 #instructions {margin:10px 0 15px;line-height:1.6}
-.mode {padding:3px;border:none}
+.mode {margin-top:12px;padding:3px;border:none}
 .mode button {min-height:31px;font-weight:500}
 .mode button[aria-pressed=true] {background:#283349;color:#f0f4fa}
 #fields label {font-size:13px;display:block;font-weight:600;color:#d5ddec;margin:13px 0 0}
 #fields .input {margin-top:5px}
 #fields input {font-variant-numeric:tabular-nums;font-size:15px;font-weight:400}
-#size {padding-left:12px}
+#opened {padding-left:12px}
 #find {width:100%;margin-top:18px;background:#302c27;border-color:#83683d;color:#f9d68f}
 #find:hover {background:#473b28;border-color:var(--gold)}
 #demo-tools {display:flex;justify-content:space-evenly;gap:8px;text-align:center;margin:8px 0 -8px}
@@ -194,7 +194,7 @@ dialog p {color:#c2ccdd;font-size:14px;margin-top:7px}
   .divider {margin:16px -16px 13px}
   .heading {margin:22px 0 16px}
   #fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
-  #fields label:first-child:nth-last-child(3) {grid-column:1/-1}
+  #fields label:only-child, #fields label:first-child:nth-last-child(3) {grid-column:1/-1}
   .side .footnote {margin:10px 0 0}
   #account button,#tiers button,.mode button {min-height:40px}
   #account button {padding:7px}

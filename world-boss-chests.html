@@ -8,11 +8,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>World Boss Chest Predictor · Realm Idle Tools</title>
   <link rel="icon" href="combat_simulator/Assets/Icons/crown.png">
-  <link rel="stylesheet" href="world_boss_chests/styles.css">
+  <link rel="stylesheet" href="world_boss_chests/styles.css?v=4162-2">
   <script defer src="ashlyn_chests/model.js"></script>
   <script defer src="world_boss_chests/loot.js"></script>
-  <script defer src="world_boss_chests/model.js"></script>
-  <script defer src="world_boss_chests/app.js"></script>
+  <script defer src="world_boss_chests/model.js?v=4162-2"></script>
+  <script defer src="world_boss_chests/app.js?v=4162-2"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -69,14 +69,14 @@
           <h2><svg><use href="#target"/></svg>Find My Chest</h2>
           <button id="clear" class="link">Clear</button>
         </div>
-        <p id="instructions"></p>
         <form id="finder" autocomplete="off">
-          <div class="mode" id="mode" role="group" aria-label="Opening method">
-            <button type="button" id="single" aria-pressed="true">Single chest</button>
-            <button type="button" id="batch" aria-pressed="false">Open All</button>
+          <div class="mode" role="group" aria-label="Find position by">
+            <button type="button" id="rewards" aria-pressed="true">Match rewards</button>
+            <button type="button" id="manual" aria-pressed="false">Enter number</button>
           </div>
+          <p id="instructions"></p>
           <div id="fields"></div>
-          <button id="find"><svg><use href="#glass"/></svg>Find Position</button>
+          <button id="find"><svg><use href="#glass"/></svg><span id="find-label">Find Position</span></button>
         </form>
         <div id="feedback" aria-live="polite" aria-atomic="true"></div>
         <div id="demo-tools"><button class="link" id="try-example">Try example rewards</button><button class="link" id="try-tie">Test a tie</button></div>
@@ -116,7 +116,8 @@
   <p>Copy the 28 characters after <b>uid</b> near the top of Shop → Account → Diagnostic log. Select Show Chests. Until then, the page shows a fictional example.</p>
   <p>Or import a Realm Idle JSON save to read your UID, opened counts and boss pet ownership. Everything stays in this tab. Closing it clears your data.</p>
   <h3>Find Your Position</h3>
-  <p>Each boss and tier has a separate sequence. Match the rewards from your most recent opening using the version you played. For gathering bosses, keep the results open in case you need to check another item. Open All uses the number opened and the combined rewards from one batch.</p>
+  <p>Each boss and tier has a separate count. If you know yours, choose <b>Enter number</b> and enter the last chest you opened. Entering 5 starts the list at #6. Enter 0 to start at #1.</p>
+  <p>To match rewards for a gathering boss, open one chest individually. Keep the result open in case you need to check another item.</p>
   <p>For Ashlyn, open two chests of the same tier individually and enter their gold in order. Version 4.1.6.2 adds the ring and amulet without resetting your count.</p>
   <h3>Read the Table</h3>
   <p>Each page covers up to 200 chest numbers, through #1,000. Only equipment and first pet drops appear. A skipped number means no listed drop. A unique match assumes the UID, tier, version and rewards are correct and the opening is in range.</p>

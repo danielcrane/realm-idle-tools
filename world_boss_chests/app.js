@@ -35,7 +35,7 @@
   const tierLabel=()=>group().tiers[tier()];
   const goldIcon=assets+'Icons/gold.png';
   function fresh() {
-    return {page:0,batch:false,values:{},last:null,upcoming:false,matches:null,tail:0,question:null};
+    return {page:0,manual:false,values:{},last:null,upcoming:false,matches:null,tail:0,question:null};
   }
   function state() {
     if (!states.has(key())) {
@@ -43,7 +43,7 @@
       if (imported) {
         s.last=imported.counts[key()];
         s.upcoming=true;
-        s.saved=true;
+        s.source='Saved';
       }
       states.set(key(),s);
     }
@@ -77,11 +77,11 @@
     $('uid').value=value;
     if (uid!==value) {
       const draft=state();
-      const preserve=!uid && !draft.example;
+      const preserve=!uid && (!draft.example || draft.manual);
       resetAccount(value);
       if (preserve) {
-        state().values={...draft.values};
-        state().batch=draft.batch;
+        state().values=draft.example?{opened:draft.values.opened}:{...draft.values};
+        state().manual=draft.manual;
         renderFinder();
       }
     }
@@ -100,7 +100,7 @@
     $('account-status').textContent='';
     if (uid && $('uid').value.trim()!==uid) resetAccount('');
     $('clear-uid').hidden=!$('uid').value;
-    $('demo-tools').hidden=!!$('uid').value;
+    $('demo-tools').hidden=state().manual || !!$('uid').value;
   };
   $('clear-uid').onclick=()=>{
     $('uid').value='';
@@ -168,24 +168,21 @@
     renderResults();
   }
   function resetMatch(s) {
-    Object.assign(s,{last:null,upcoming:false,saved:false,matches:null,page:0,question:null,tail:0,skipped:false});
+    Object.assign(s,{last:null,upcoming:false,source:null,matches:null,page:0,question:null,tail:0,skipped:false});
   }
-  function setMode(batch) {
-    if (state().batch===batch) return;
+  function setMode(manual) {
     const s=state();
-    s.batch=batch;
-    s.tieDemo=false;
-    s.values={};
-    if (!s.saved) resetMatch(s);
+    if (s.manual===manual) return;
+    s.manual=manual;
+    if (manual && s.last!==null) s.values.opened=String(s.last);
     renderFinder();
-    renderResults();
   }
-  $('batch').onclick=()=>setMode(true);
-  $('single').onclick=()=>setMode(false);
+  $('manual').onclick=()=>setMode(true);
+  $('rewards').onclick=()=>setMode(false);
   $('clear').onclick=()=>{
-    const batch=state().batch;
+    const manual=state().manual;
     states.delete(key());
-    state().batch=batch;
+    state().manual=manual;
     renderFinder();renderResults();
     $('fields').querySelector('input').focus();
   };
@@ -200,6 +197,7 @@
     input.inputMode=path?'decimal':'numeric';
     input.placeholder=placeholder;
     input.required=true;
+    input.setAttribute('aria-describedby','instructions');
     input.value=s.values[id]??initial;
     input.oninput=()=>{
       s.values[id]=input.value;
@@ -218,37 +216,41 @@
   }
   function renderFinder() {
     const s=state();
-    $('mode').hidden=!gathering();
-    pressed($('single'),!s.batch);
-    pressed($('batch'),s.batch);
+    pressed($('rewards'),!s.manual);
+    pressed($('manual'),s.manual);
+    $('find-label').textContent=s.manual?'Set Position':'Find Position';
     $('fields').replaceChildren();
     const kind=tierLabel()+' chest';
-    if (gathering()) {
+    if (s.manual) {
+      $('instructions').textContent='Enter the last '+kind+' you opened for '+group().name+'. Use 0 to start at #1.';
+      field('opened','Last chest opened',null,'0–1,000',s.last===null?'':String(s.last));
+    } else if (gathering()) {
       const [a,b]=group().items;
-      $('instructions').textContent=s.batch?'Enter the totals from one Open All result for this tier.':
-        'Enter the rewards from your last '+kind+'. Keep the result open in case two chests match.';
-      const example=exampleRewards(s.batch?4:1);
-      if (s.batch) field('size','Chests opened together',null,'e.g. 4');
+      $('instructions').textContent='Enter the rewards from one '+kind+' opened individually. Keep the result open in case two chests match.';
+      const example=exampleRewards();
       field('gold','Gold',goldIcon,'e.g. '+example.gold);
       field('item',a+'s','assets/gathering/'+resourceIcons[a],'e.g. '+example.item);
       field('staple',b,'assets/gathering/'+resourceIcons[b],'e.g. '+example.staple);
     } else {
-      $('instructions').textContent='Open two consecutive '+kind+'s individually. Enter the gold in order. Avoid Open All.';
+      $('instructions').textContent='Open two consecutive '+kind+'s individually. Enter the gold in order.';
       field('gold','First chest gold',goldIcon,'e.g. 412.5K');
       field('second','Second chest gold',goldIcon,'e.g. 578K');
     }
-    $('demo-tools').hidden=!!$('uid').value;
+    $('demo-tools').hidden=state().manual || !!$('uid').value;
     renderFeedback();
   }
-  function markPosition(s) {
-    s.last=s.matches[0];
-    s.upcoming=true;
-    s.page=0;
-  }
   function consider(s) {
-    if (s.matches.length===1) markPosition(s);
+    if (s.matches.length===1) {
+      s.last=s.matches[0];
+      s.source='Matched';
+      s.upcoming=true;
+      s.page=0;
+    }
     s.question=(!s.skipped && gathering() && s.matches.length>1) ?
-      m.question(sequence(),s.matches,s.tail?1:s.size):null;
+      m.question(sequence(),s.matches):null;
+    showPosition(s);
+  }
+  function showPosition(s) {
     renderFeedback();
     renderResults();
     const feedback=$('feedback');
@@ -259,10 +261,18 @@
   }
   function find() {
     const s=state();
-    const size=s.batch?Number($('size').value):1;
-    if (!Number.isInteger(size) || size<1 || size>m.maxChests) {
-      $('size').setCustomValidity('Enter a whole number from 1 to 1,000.');
-      $('size').reportValidity();
+    if (s.manual) {
+      const opened=m.parseOpened($('opened').value);
+      if (opened===null) {
+        $('opened').setCustomValidity('Enter a whole number from 0 to 1,000.');
+        $('opened').reportValidity();
+        return;
+      }
+      resetMatch(s);
+      s.last=opened;
+      s.source='Manual';
+      s.upcoming=true;
+      showPosition(s);
       return;
     }
     const ids=gathering()?['gold','item','staple']:['gold','second'];
@@ -274,25 +284,24 @@
       return;
     }
     resetMatch(s);
-    s.size=size;
-    s.matches=m.find(sequence(),boss,rewards,size);
+    s.matches=m.find(sequence(),boss,rewards);
     consider(s);
   }
   $('finder').onsubmit=e=>{
     e.preventDefault();
     // Permit typing rewards before clicking Show Chests without losing them.
     const form=state();
-    if (!uid && (!form.example || $('uid').value.trim())) {
-      if (!accept() || form.example) return;
+    if (!uid && (form.manual || !form.example || $('uid').value.trim())) {
+      if (!accept() || (form.example && !form.manual)) return;
     }
     find();
   };
-  function exampleRewards(count,start=1) {
-    const rows=Array.from({length:count},(_,i)=>m.opening(demo,boss,tier(),start+i,$('version').value));
-    if (!gathering()) return {gold:m.display(rows[0].gold),second:m.display(rows[1].gold)};
-    const sum=get=>m.display(rows.reduce((a,r)=>a+get(r),0));
+  function exampleRewards(start=1) {
+    const row=m.opening(demo,boss,tier(),start,$('version').value);
+    const gold=m.display(row.gold);
+    if (!gathering()) return {gold,second:m.display(m.opening(demo,boss,tier(),start+1,$('version').value).gold)};
     const [item,staple]=group().items;
-    return {gold:sum(r=>r.gold),item:sum(r=>r.items[item]),staple:sum(r=>r.items[staple]),size:String(count)};
+    return {gold,item:m.display(row.items[item]),staple:m.display(row.items[staple])};
   }
   function example(tie) {
     if ($('uid').value.trim()) {
@@ -302,12 +311,12 @@
     if (tie) {
       boss='treant';
       selectedTiers[boss]=1;
-      state().batch=false;
+      state().manual=false;
     }
     const s=state();
     s.tieDemo=tie;
     s.example=true;
-    s.values=exampleRewards(s.batch?4:gathering()?1:2,tie?131:1);
+    s.values=exampleRewards(tie?131:1);
     render();
     find();
   }
@@ -318,6 +327,13 @@
     const s=state(),box=$('feedback');
     box.replaceChildren();
     box.className='';
+    if (s.manual) {
+      if (s.source==='Manual') {
+        box.className='success';
+        box.append(el('strong',s.last===m.maxChests?'You’ve reached #1,000':'Next chest '+num(s.last+1)));
+      }
+      return;
+    }
     if (!s.matches) return;
     if (s.matches.length===0) {
       box.className='warning';
@@ -326,7 +342,7 @@
     }
     if (s.last!==null) {
       box.className='success';
-      const first=s.last-s.tail-(gathering()?s.size-1:1);
+      const first=s.last-s.tail-(gathering()?0:1);
       box.append(el('strong',(uid?'':'Example · ')+'Next chest '+num(s.last+1)),
         el('p',first===s.last?'Matched chest '+num(s.last)+'.':'Matched chests '+num(first)+'–'+fmt(s.last)+'.'));
       return;
@@ -429,8 +445,8 @@
     $('only').hidden=s.last===null;
     $('upcoming').checked=s.upcoming;
     $('position').hidden=s.last===null;
-    $('position').textContent=s.last===null?'':(uid?'':'Example · ')+(s.saved?'Saved':'Matched')+
-      ' · '+fmt(s.last)+' opened · Next '+num(s.last+1);
+    $('position').textContent=s.last===null?'':(uid?'':'Example · ')+s.source+
+      ' · '+fmt(s.last)+' opened'+(s.last<m.maxChests?' · Next '+num(s.last+1):' · End of list');
     $('drops').replaceChildren(out);
     $('empty').hidden=count>0;
     $('empty').textContent=from>=end?'Predictions end at #1,000. Uncheck Upcoming only to see earlier drops.':

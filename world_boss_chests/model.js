@@ -100,8 +100,13 @@ const WorldChests = ((ashlyn, data) => {
     if (!value || amount>1e9 || Math.abs(amount-Math.round(amount))>0.000001) return null;
     return display(Math.round(amount));
   }
-  // Match rounded game displays, including the sum before rounding for Open All.
-  function find(rows, id, rewards, size = 1) {
+  function parseOpened(raw) {
+    const text=String(raw).trim();
+    if (!/^(?:[0-9]+|1,000)$/.test(text)) return null;
+    const count=Number(text.replace(',',''));
+    return count<=maxChests ? count : null;
+  }
+  function find(rows, id, rewards) {
     const matches = [];
     if (id === 'ashlyn') {
       if (rewards.length<2) return matches;
@@ -110,31 +115,19 @@ const WorldChests = ((ashlyn, data) => {
       }
       return matches;
     }
-    if (!Number.isInteger(size) || size<1 || size>rows.length || rewards.length!==3) return matches;
+    if (rewards.length!==3) return matches;
     const [item, staple] = groups[id].items;
-    let gold=0, count=0, amount=0;
-    for (let i=0; i<rows.length; i++) {
-      const r = rows[i], old = rows[i-size];
-      gold += r.gold - (old?.gold || 0);
-      count += r.items[item] - (old?.items[item] || 0);
-      amount += r.items[staple] - (old?.items[staple] || 0);
-      if (i+1>=size && display(gold)===rewards[0] && display(count)===rewards[1] &&
-          display(amount)===rewards[2]) matches.push(i+1);
+    for (const row of rows) {
+      if (display(row.gold)===rewards[0] && display(row.items[item])===rewards[1] &&
+          display(row.items[staple])===rewards[2]) matches.push(row.number);
     }
     return matches;
   }
-  function contents(rows,end,size) {
-    const totals = {};
-    for (const {items} of rows.slice(end-size,end)) {
-      for (const [item,n] of Object.entries(items)) totals[item]=(totals[item]||0)+n;
-    }
-    return totals;
-  }
   // Choose a visible reward that best separates remaining candidates. Exclude
   // pet rolls because another tier may have granted the same pet already.
-  function question(rows, matches, size = 1) {
+  function question(rows, matches) {
     if (matches.length<2) return null;
-    const totals = matches.map(end=>contents(rows,end,size));
+    const totals = matches.map(number=>rows[number-1].items);
     const items = new Set(totals.flatMap(r=>Object.keys(r)));
     for (const mode of ['presence','quantity']) {
       let best = null, score = matches.length;
@@ -173,7 +166,7 @@ const WorldChests = ((ashlyn, data) => {
     return {uid:save.ownerUid, counts, owned};
   }
   return {currentBoss,groups,chestName,opening,sequence,pet,display,parse,find,question,
-    readSave,validUid,maxChests,pageSize};
+    readSave,parseOpened,validUid,maxChests,pageSize};
 })(typeof module === 'undefined' ? AshlynComparison : require('../ashlyn_chests/model.js'),
    typeof module === 'undefined' ? GatheringLoot : require('./loot.js'));
 if (typeof module !== 'undefined') module.exports = WorldChests;
