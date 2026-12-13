@@ -1,7 +1,9 @@
-/* Ashlyn chest loot from Realm Idle 4.1.6.0 (build 4160). */
+/* Ashlyn chest loot for builds 4160 and 4162. */
 'use strict';
 
-const AshlynChests = (() => {
+const AshlynComparison = (() => {
+  const before = '4.1.6.0';
+  const after = '4.1.6.2';
   const pageSize = 200;
   const tiers = {
     full: {name: "Ashlyn's Chest", minTier: 14},
@@ -28,6 +30,10 @@ const AshlynChests = (() => {
     ["Ashlyn's Silk Gloves", 'vampiremagegloves'],
     ["Ashlyn's Silk Boots", 'vampiremageboots'],
   ].map(makeItem);
+  const accessories = [
+    ["Ashlyn's Ring", 'vampirering'],
+    ["Ashlyn's Amulet", 'vampireamulet'],
+  ].map(makeItem);
   const pet = makeItem(['Vampire Lord Pet', 'vampirelordpet']);
   const rarities = [
     ['Cursed', '#cc0066'],
@@ -46,6 +52,7 @@ const AshlynChests = (() => {
   const rarityWeights = [0.55, 0.20, 0.10, 0.06, 0.03, 0.015, 0.007, 0.003, 0.001, 0.0005, 0.0002, 0.0001];
   const materialChances = [0.30, 0.22, 0.18, 0.15, 0.06];
   const gearChance = 0.004 * gear.length;
+  const accessoryChance = 0.004 * accessories.length;
   const petChance = 0.005;
 
   function seedFrom(text) {
@@ -78,7 +85,8 @@ const AshlynChests = (() => {
     return pool[0];
   }
 
-  function opening(uid, tier, number) {
+  function opening(uid, tier, number, version) {
+    if (version !== before && version !== after) throw new RangeError('Unknown game version');
     const {name, minTier} = tiers[tier];
     const random = seededRandom(seedFrom(uid + '|' + name + '|' + (number - 1)));
 
@@ -90,14 +98,17 @@ const AshlynChests = (() => {
     const item = random() < gearChance ? gear[Math.floor(random() * gear.length)] : null;
     const petRoll = random() < petChance;
     random(); // Castle Key roll precedes the gear rarity roll.
-    return {
-      number,
-      gear: item && {item, rarity: rollRarity(random, minTier)},
-      petRoll,
-    };
+    const equipment = item && {item, rarity: rollRarity(random, minTier)};
+    // Accessories can drop alongside the original gear, after its rarity is settled.
+    let accessory = null;
+    if (version === after && random() < accessoryChance) {
+      const piece = accessories[Math.floor(random() * accessories.length)];
+      accessory = {item: piece, rarity: rollRarity(random, minTier)};
+    }
+    return {number, gear: equipment, accessory, petRoll};
   }
 
-  return {tiers, gear, pet, pageSize, opening};
+  return {before, after, tiers, gear, accessories, pet, pageSize, opening};
 })();
 
-if (typeof module !== 'undefined') module.exports = AshlynChests;
+if (typeof module !== 'undefined') module.exports = AshlynComparison;

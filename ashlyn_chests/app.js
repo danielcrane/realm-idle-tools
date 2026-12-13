@@ -1,8 +1,9 @@
 'use strict';
 
 (() => {
-  const {tiers, pet, pageSize, opening} = AshlynChests;
+  const {tiers, pet, pageSize, opening, after} = AshlynComparison;
   const byId = id => document.getElementById(id);
+  const versions = byId('uid-form').elements.namedItem('version');
   const uidInput = byId('uid');
   const petOwned = byId('pet-owned');
   const tierContent = byId('tier-content');
@@ -24,11 +25,18 @@
   let tier = 'full';
   let positions = startingPositions();
 
-  function dropRow(number, item, rarity) {
+  function dropRow(number, item, rarity, isNew = false) {
     const row = document.createElement('tr');
     const numberCell = document.createElement('th');
     numberCell.scope = 'row';
     numberCell.textContent = '#' + format(number);
+    if (isNew) {
+      row.className = 'accessory-drop';
+      const marker = document.createElement('span');
+      marker.className = 'new-marker';
+      marker.textContent = 'New';
+      numberCell.append(marker);
+    }
 
     const itemCell = document.createElement('td');
     const itemLabel = document.createElement('span');
@@ -66,21 +74,29 @@
 
     const position = positions[tier];
     const start = position.page * pageSize;
+    const version = versions.value;
     const result = document.createDocumentFragment();
+    let added = 0;
     for (let i = 1; i <= pageSize; i++) {
-      const {number, gear, petRoll} = opening(uid, tier, start + i);
+      const {number, gear, petRoll, accessory} = opening(uid, tier, start + i, version);
       if (gear) result.append(dropRow(number, gear.item, gear.rarity));
       // Pages are visited in order. Remember the first pet drop even when hidden.
       if (petRoll && position.petOpening === null) position.petOpening = number;
       if (position.petOpening === number && !petOwned.checked) result.append(dropRow(number, pet));
+      if (accessory) {
+        result.append(dropRow(number, accessory.item, accessory.rarity, true));
+        added++;
+      }
     }
     const count = result.childElementCount;
     rows.replaceChildren(result);
     table.hidden = count === 0;
     byId('no-drops').hidden = count > 0;
     byId('chest-name').textContent = tiers[tier].name;
+    byId('result-version').textContent = (version === after ? 'After · ' : 'Before · ') + version;
     byId('range').textContent = 'Openings #' + format(start + 1) + '–' + format(start + pageSize) +
-      ' · ' + format(count) + (count === 1 ? ' drop' : ' drops');
+      ' · ' + format(count) + (count === 1 ? ' drop' : ' drops') +
+      (version === after ? ' · ' + format(added) + (added === 1 ? ' new accessory' : ' new accessories') : '');
     byId('page-number').textContent = 'Page ' + format(position.page + 1) + ' of ' + pageCount;
     previous.disabled = position.page === 0;
     next.disabled = position.page === pageCount - 1;
@@ -143,6 +159,7 @@
     render();
   });
 
+  for (const choice of versions) choice.addEventListener('change', render);
   petOwned.addEventListener('change', render);
   previous.addEventListener('click', () => {
     positions[tier].page--;

@@ -9,9 +9,9 @@
   <title>Ashlyn Chest Predictor · Realm Idle Tools</title>
   <link rel="icon" href="combat_simulator/Assets/realmidle.png">
   <link rel="stylesheet" href="maintenance/page-design.css">
-  <link rel="stylesheet" href="ashlyn_chests/styles.css">
-  <script defer src="ashlyn_chests/model.js"></script>
-  <script defer src="ashlyn_chests/app.js"></script>
+  <link rel="stylesheet" href="ashlyn_chests/styles.css?v=4162">
+  <script defer src="ashlyn_chests/model.js?v=4162"></script>
+  <script defer src="ashlyn_chests/app.js?v=4162"></script>
 </head>
 <body>
 <main>
@@ -19,12 +19,26 @@
     <div class="intro-copy">
       <a class="home-link" href="index.html">← Realm Idle Tools</a>
       <h1>Ashlyn Chest Predictor</h1>
-      <p>Look up equipment and Vampire Lord Pet drops for all three Ashlyn chest tiers.</p>
+      <p>Switch versions to compare equipment and Vampire Lord Pet drops.</p>
     </div>
     <img class="boss-art" src="combat_simulator/Assets/WB/vampirelord.png" width="120" height="120" alt="">
   </header>
 
   <form id="uid-form" class="account-panel">
+    <fieldset class="versions" aria-describedby="version-note">
+      <legend>Game Version</legend>
+      <div class="version-options">
+        <label>
+          <input type="radio" name="version" value="4.1.6.0">
+          <span><strong>Before · 4.1.6.0</strong><time datetime="2026-12-03">3 Dec 2026</time></span>
+        </label>
+        <label>
+          <input type="radio" name="version" value="4.1.6.2" checked>
+          <span><strong>After · 4.1.6.2</strong><time datetime="2026-12-13">13 Dec 2026</time></span>
+        </label>
+      </div>
+      <p class="help" id="version-note">4.1.6.2 adds <b>Ashlyn’s Ring</b> and <b>Ashlyn’s Amulet</b> (0.4% each). Other drops keep their chest numbers and rarities. Continue counting from where you left off.</p>
+    </fieldset>
     <label for="uid">Firebase UID</label>
     <div class="field-row">
       <input id="uid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="uid-help">
@@ -46,7 +60,10 @@
         <div id="prediction" hidden>
           <label class="pet-option"><input id="pet-owned" type="checkbox"> I already own the Vampire Lord Pet</label>
           <div class="result-heading">
-            <h2 id="chest-name"></h2>
+            <div class="version-heading">
+              <h2 id="chest-name"></h2>
+              <span id="result-version" role="status" aria-atomic="true"></span>
+            </div>
             <p id="range" class="help" aria-live="polite" aria-atomic="true"></p>
           </div>
           <table id="drops">
@@ -69,7 +86,7 @@
     <section id="panel-minor" role="tabpanel" aria-labelledby="tab-minor" hidden></section>
   </section>
   <noscript><p>Enable JavaScript to calculate chest openings in your browser.</p></noscript>
-  <footer>Realm Idle 4.1.6.0 · Independent community tool</footer>
+  <footer>Update dates follow the in-game changelog · Independent community tool</footer>
 </main>
 </body>
 </html>
