@@ -9,9 +9,9 @@
   <title>Ashlyn Chest Predictor · Realm Idle Tools</title>
   <link rel="icon" href="combat_simulator/Assets/realmidle.png">
   <link rel="stylesheet" href="maintenance/page-design.css">
-  <link rel="stylesheet" href="ashlyn_chests/styles.css?v=4162">
-  <script defer src="ashlyn_chests/model.js?v=4162"></script>
-  <script defer src="ashlyn_chests/app.js?v=4162"></script>
+  <link rel="stylesheet" href="ashlyn_chests/styles.css?v=4162-3">
+  <script defer src="ashlyn_chests/model.js?v=4162-3"></script>
+  <script defer src="ashlyn_chests/app.js?v=4162-3"></script>
 </head>
 <body>
 <main>
@@ -19,7 +19,7 @@
     <div class="intro-copy">
       <a class="home-link" href="index.html">← Realm Idle Tools</a>
       <h1>Ashlyn Chest Predictor</h1>
-      <p>Switch versions to compare equipment and Vampire Lord Pet drops.</p>
+      <p>Find your next chest and see upcoming equipment and Vampire Lord Pet drops.</p>
     </div>
     <img class="boss-art" src="combat_simulator/Assets/WB/vampirelord.png" width="120" height="120" alt="">
   </header>
@@ -56,9 +56,50 @@
     </div>
     <section id="panel-full" role="tabpanel" aria-labelledby="tab-full">
       <div id="tier-content" class="tier-content">
+        <details id="finder" class="finder">
+          <summary>
+            <img src="combat_simulator/Assets/WB/cache.png" width="32" height="32" alt="">
+            <span>Find My Chest Number</span>
+            <span id="finder-hint" class="finder-hint">Use two gold rewards</span>
+          </summary>
+          <form id="gold-form" autocomplete="off">
+            <p id="gold-help">Open two consecutive <b id="gold-tier">Full</b> chests one at a time. Enter the gold from each in order. Avoid <b>Open All</b>.</p>
+            <div class="gold-fields">
+              <label>First Chest
+                <span class="gold-input">
+                  <img src="combat_simulator/Assets/Icons/gold.png" width="22" height="22" alt="">
+                  <input id="gold-first" type="text" inputmode="decimal" required placeholder="e.g. 412.5K" aria-describedby="gold-format">
+                </span>
+              </label>
+              <label>Second Chest
+                <span class="gold-input">
+                  <img src="combat_simulator/Assets/Icons/gold.png" width="22" height="22" alt="">
+                  <input id="gold-second" type="text" inputmode="decimal" required placeholder="e.g. 578K" aria-describedby="gold-format">
+                </span>
+              </label>
+              <label id="third-field" hidden>Third Chest
+                <span class="gold-input">
+                  <img src="combat_simulator/Assets/Icons/gold.png" width="22" height="22" alt="">
+                  <input id="gold-third" type="text" inputmode="decimal" disabled required placeholder="Next reward" aria-describedby="gold-format">
+                </span>
+              </label>
+              <button type="submit" class="primary">Find Position</button>
+            </div>
+            <div class="finder-tools">
+              <p class="help" id="gold-format">The K is optional. Searches chests #1–1,000.</p>
+              <button type="button" id="clear-gold">Clear</button>
+            </div>
+            <div role="status" aria-atomic="true">
+              <div id="gold-result" hidden>
+                <span class="result-icon" aria-hidden="true"></span>
+                <div><strong id="gold-title"></strong><p id="gold-detail"></p></div>
+              </div>
+            </div>
+          </form>
+        </details>
         <p id="prompt" class="empty">Enter your UID to see your chest openings.</p>
         <div id="prediction" hidden>
-          <label class="pet-option"><input id="pet-owned" type="checkbox"> I already own the Vampire Lord Pet</label>
+          <label id="upcoming-option" hidden><input id="upcoming" type="checkbox"> <span id="upcoming-label">Upcoming only</span></label>
           <div class="result-heading">
             <div class="version-heading">
               <h2 id="chest-name"></h2>
@@ -72,7 +113,7 @@
             </thead>
             <tbody></tbody>
           </table>
-          <p id="no-drops" class="empty" hidden>No equipment or pet drops in these 200 openings.</p>
+          <p id="no-drops" class="empty" hidden>No equipment or pet drops in this range.</p>
           <div class="pagination" role="group" aria-label="Chest pages">
             <button id="previous" type="button">← Previous</button>
             <span id="page-number"></span>

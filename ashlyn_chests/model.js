@@ -5,6 +5,7 @@ const AshlynComparison = (() => {
   const before = '4.1.6.0';
   const after = '4.1.6.2';
   const pageSize = 200;
+  const maxChests = 1000;
   const tiers = {
     full: {name: "Ashlyn's Chest", minTier: 14},
     lesser: {name: "Ashlyn's Lesser Chest", minTier: 12},
@@ -85,13 +86,53 @@ const AshlynComparison = (() => {
     return pool[0];
   }
 
+  function chestRandom(uid, tier, number) {
+    return seededRandom(seedFrom(uid + '|' + tiers[tier].name + '|' + (number - 1)));
+  }
+
+  function rollGold(random) {
+    return 250000 + Math.floor(random() * 500001);
+  }
+
+  // The game calls toFixed on thousands. Rounding the raw amount first can
+  // disagree at a half step because the division uses floating point.
+  function displayGold(amount) {
+    return (amount / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+  }
+
+  function parseGold(value) {
+    const text = value.trim().replace(/^\+\s*/, '').replace(/\s+/g, '');
+    let amount;
+    if (/^\d{3}(?:[.,]\d)?k?$/i.test(text)) {
+      amount = Math.round(Number(text.replace(/k$/i, '').replace(',', '.')) * 1000);
+    } else if (/^\d{3}[,.]?\d{3}$/.test(text)) {
+      amount = Number(text.replace(/[,.]/, ''));
+    }
+    return amount >= 250000 && amount <= 750000 ? displayGold(amount) : null;
+  }
+
+  // Return the last opened chest of every match, including overlapping pairs.
+  function findPositions(uid, tier, rewards) {
+    if (rewards.length < 2 || rewards.some(gold => !gold)) return [];
+    const matches = [];
+    const window = [];
+    for (let number = 1; number <= maxChests; number++) {
+      window.push(displayGold(rollGold(chestRandom(uid, tier, number))));
+      if (window.length > rewards.length) window.shift();
+      if (window.length === rewards.length && rewards.every((gold, i) => gold === window[i])) {
+        matches.push(number);
+      }
+    }
+    return matches;
+  }
+
   function opening(uid, tier, number, version) {
     if (version !== before && version !== after) throw new RangeError('Unknown game version');
-    const {name, minTier} = tiers[tier];
-    const random = seededRandom(seedFrom(uid + '|' + name + '|' + (number - 1)));
+    const {minTier} = tiers[tier];
+    const random = chestRandom(uid, tier, number);
 
     // Gold and successful material quantity rolls still advance the generator.
-    random();
+    const gold = rollGold(random);
     for (const chance of materialChances) {
       if (random() < chance) random();
     }
@@ -105,10 +146,11 @@ const AshlynComparison = (() => {
       const piece = accessories[Math.floor(random() * accessories.length)];
       accessory = {item: piece, rarity: rollRarity(random, minTier)};
     }
-    return {number, gear: equipment, accessory, petRoll};
+    return {number, gold, gear: equipment, accessory, petRoll};
   }
 
-  return {before, after, tiers, gear, accessories, pet, pageSize, opening};
+  return {before, after, tiers, gear, accessories, pet, pageSize, maxChests, opening,
+    displayGold, parseGold, findPositions};
 })();
 
 if (typeof module !== 'undefined') module.exports = AshlynComparison;
