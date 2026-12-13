@@ -13,6 +13,15 @@ const WorldChests = ((ashlyn, data) => {
     const suffix = bands[2 - tier].suffix;
     return bosses[id].chest.replace(' Chest', (suffix ? ' ' + suffix : '') + ' Chest');
   }
+  function itemTiers(id, tier) {
+    if (id === 'ashlyn') return [];
+    const {armor,tools}=bosses[id], band=2-tier;
+    const available=new Set([band,...(bands[band].extraSets||[]).map(extra=>extra.set)]);
+    return Array.from(available,i=>({
+      level:i+1, name:armor[i][0].replace(/ Helm$/, ''),
+      items:i===band ? [...armor[i],tools[i]] : armor[i]
+    }));
+  }
   function randomFor(uid, chest, number) {
     const text = uid + '|' + chest + '|' + (number - 1);
     let state = 2166136261;
@@ -165,7 +174,7 @@ const WorldChests = ((ashlyn, data) => {
     }
     return {uid:save.ownerUid, counts, owned};
   }
-  return {currentBoss,groups,chestName,opening,sequence,pet,display,parse,find,question,
+  return {currentBoss,groups,chestName,itemTiers,opening,sequence,pet,display,parse,find,question,
     readSave,parseOpened,validUid,maxChests,pageSize};
 })(typeof module === 'undefined' ? AshlynComparison : require('../ashlyn_chests/model.js'),
    typeof module === 'undefined' ? GatheringLoot : require('./loot.js'));

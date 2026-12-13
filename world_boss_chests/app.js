@@ -28,6 +28,7 @@
   const pressed = (btn,active) => btn.setAttribute('aria-pressed',String(active));
   let boss=m.currentBoss(), uid='', imported=null, states=new Map();
   const selectedTiers={};
+  const hiddenByChest=new Map();
   const tier=()=>selectedTiers[boss]||0;
   const group=()=>m.groups[boss];
   const key=()=>m.chestName(boss,tier());
@@ -165,6 +166,7 @@
     $('tip').hidden=gathering();
     $('tip').textContent=$('version').value===AshlynComparison.after?'4.1.6.2 includes Ashlyn’s Ring and Amulet.':'4.1.6.0 predates Ashlyn’s Ring and Amulet.';
     renderFinder();
+    renderFilters();
     renderResults();
   }
   function resetMatch(s) {
@@ -392,6 +394,35 @@
     box.append(more);
   }
 
+  function renderFilters() {
+    $('filters').hidden=!gathering();
+    $('choices').replaceChildren();
+    if (!gathering()) return;
+    if (!hiddenByChest.has(key())) hiddenByChest.set(key(),new Set());
+    const hidden=hiddenByChest.get(key());
+    function choice(text,items) {
+      const label=el('label'), box=el('input');
+      box.type='checkbox';
+      box.checked=!hidden.has(items[0]);
+      box.onchange=()=>{
+        for (const name of items) {
+          if (box.checked) hidden.delete(name);
+          else hidden.add(name);
+        }
+        renderResults();
+      };
+      label.append(box,text);
+      $('choices').append(label);
+    }
+    for (const {level,name,items} of m.itemTiers(boss,tier())) choice('T'+level+' '+name,items);
+    choice('Pet',[group().pet]);
+  }
+  $('show-all').onclick=()=>{
+    hiddenByChest.get(key()).clear();
+    for (const box of $('choices').querySelectorAll('input')) box.checked=true;
+    renderResults();
+  };
+
   function drop(number,item,rarity) {
     const tr=el('tr');
     const th=el('th',num(number));
@@ -433,14 +464,22 @@
     const out=document.createDocumentFragment();
     const owned=imported?.owned.has(boss);
     const firstPet=rows.find(r=>r.petRoll)?.number;
+    const hidden=hiddenByChest.get(key());
+    $('show-all').disabled=!hidden?.size;
+    let total=0;
+    function add(number,item,rarity) {
+      total++;
+      if (!hidden?.has(item.name)) out.append(drop(number,item,rarity));
+    }
     for (const r of rows.slice(from,end)) {
-      for (const {item,rarity} of r.gear) out.append(drop(r.number,item,rarity));
-      if (r.number===firstPet && !(owned && s.upcoming)) out.append(drop(r.number,m.pet(boss)));
+      for (const {item,rarity} of r.gear) add(r.number,item,rarity);
+      if (r.number===firstPet && !(owned && s.upcoming)) add(r.number,m.pet(boss));
     }
     const count=out.childElementCount;
+    const shown=count<total ? count+' of '+total : count;
     $('name').textContent=key().replace("'",'’');
     $('range').textContent=from>=end?'End of predictions':
-      'Openings '+num(from+1)+'–'+fmt(end)+'  ·  '+count+(count===1?' drop':' drops');
+      'Openings '+num(from+1)+'–'+fmt(end)+'  ·  '+shown+(total===1?' drop':' drops');
     $('sample').hidden=!!uid || s.last!==null;
     $('only').hidden=s.last===null;
     $('upcoming').checked=s.upcoming;
@@ -450,6 +489,7 @@
     $('drops').replaceChildren(out);
     $('empty').hidden=count>0;
     $('empty').textContent=from>=end?'Predictions end at #1,000. Uncheck Upcoming only to see earlier drops.':
+      total?'No matching drops in this range. Choose Show all to see every drop.':
       'No equipment or pet drops in this range.';
     $('prev').disabled=s.page===0;
     $('next').disabled=s.page>=pages-1;
