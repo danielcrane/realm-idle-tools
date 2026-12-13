@@ -400,9 +400,11 @@
     if (!gathering()) return;
     if (!hiddenByChest.has(key())) hiddenByChest.set(key(),new Set());
     const hidden=hiddenByChest.get(key());
-    function choice(text,items) {
+    for (const {level,name,image,items} of m.itemTiers(boss,tier())) {
       const label=el('label'), box=el('input');
+      label.dataset.tier=level;
       box.type='checkbox';
+      box.setAttribute('aria-label','T'+level+' '+name);
       box.checked=!hidden.has(items[0]);
       box.onchange=()=>{
         for (const name of items) {
@@ -411,11 +413,9 @@
         }
         renderResults();
       };
-      label.append(box,text);
+      label.append(icon(image),el('span','T'+level,'rank'),el('span',name,'set-name'),box);
       $('choices').append(label);
     }
-    for (const {level,name,items} of m.itemTiers(boss,tier())) choice('T'+level+' '+name,items);
-    choice('Pet',[group().pet]);
   }
   $('show-all').onclick=()=>{
     hiddenByChest.get(key()).clear();
@@ -467,13 +467,15 @@
     const hidden=hiddenByChest.get(key());
     $('show-all').disabled=!hidden?.size;
     let total=0;
-    function add(number,item,rarity) {
-      total++;
-      if (!hidden?.has(item.name)) out.append(drop(number,item,rarity));
-    }
     for (const r of rows.slice(from,end)) {
-      for (const {item,rarity} of r.gear) add(r.number,item,rarity);
-      if (r.number===firstPet && !(owned && s.upcoming)) add(r.number,m.pet(boss));
+      total+=r.gear.length;
+      for (const {item,rarity} of r.gear) {
+        if (!hidden?.has(item.name)) out.append(drop(r.number,item,rarity));
+      }
+      if (r.number===firstPet && !(owned && s.upcoming)) {
+        total++;
+        out.append(drop(r.number,m.pet(boss)));
+      }
     }
     const count=out.childElementCount;
     const shown=count<total ? count+' of '+total : count;

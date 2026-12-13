@@ -17,8 +17,8 @@ const WorldChests = ((ashlyn, data) => {
     if (id === 'ashlyn') return [];
     const {armor,tools}=bosses[id], band=2-tier;
     const available=new Set([band,...(bands[band].extraSets||[]).map(extra=>extra.set)]);
-    return Array.from(available,i=>({
-      level:i+1, name:armor[i][0].replace(/ Helm$/, ''),
+    return [...available].sort((a,b)=>a-b).map(i=>({
+      level:i+1, name:armor[i][0].replace(/ Helm$/, ''), image:gearItem(armor[i][0]).image,
       items:i===band ? [...armor[i],tools[i]] : armor[i]
     }));
   }
