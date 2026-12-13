@@ -5,6 +5,7 @@
   const M=CharacterProfile,R=M.R,$=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=(n,d=0)=>n.toLocaleString('en-GB',{maximumFractionDigits:d});
+  const profileFields='[data-edit],#profile-name';
   const statNames={atk:'Attack',str:'Strength',def:'Defense',rng:'Ranged',mag:'Magic',dr:'Damage Reduction',rngBonus:'Flat Ranged',lifesteal:'Lifesteal'};
   const styles={melee:'Melee',ranged:'Ranged',magic:'Magic'};
   const selections={combat:null,skilling:null};
@@ -34,9 +35,25 @@
     try{const next=structuredClone(profile);mutator(next);profile=M.validate(next);save();summary();message('');if(render)render();return true;}
     catch(e){message(e.message,true);$('save-status').textContent='This edit has not been saved.';dirty=true;return false;}
   }
+  function showSection(id){
+    for(const section of document.querySelectorAll('#content>section'))section.hidden=section.id!=='section-'+id;
+    for(const tab of document.querySelectorAll('[data-section]')){
+      if(tab.dataset.section===id)tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+    }
+  }
+  function invalidDraft(){
+    return [...document.querySelectorAll(profileFields)].find(field=>field.willValidate&&!field.validity.valid);
+  }
   function validDraft(){
-    const bad=[...document.querySelectorAll('[data-edit],#profile-name')].find(el=>!el.checkValidity());
-    if(bad){bad.reportValidity();message('Correct the highlighted field before continuing. Your last valid profile is still saved.',true);return false;}return true;
+    const bad=invalidDraft();
+    if(!bad)return true;
+    const section=bad.closest('#content>section');
+    if(section?.hidden)showSection(section.id.slice('section-'.length));
+    const label=bad.getAttribute('aria-label')||bad.labels?.[0]?.textContent.trim()||'the highlighted field';
+    message('Correct '+label+' before continuing. Your last valid profile is still saved.',true);
+    bad.reportValidity();
+    return false;
   }
   function skillCard(key){const s=profile.skills[key];return `<div class="skill-card"><div class="skill-title">${art(key==='alchemy'?'potion':key,25)}${esc(M.skills[key])}</div><div class="skill-inputs"><label>Level<input data-edit="level" data-skill="${key}" aria-label="${M.skills[key]} level" type="number" min="1" max="130" step="1" required value="${s.level}"></label><label>Total XP <span class="sr-only">(optional)</span><input data-edit="xp" data-skill="${key}" aria-label="${M.skills[key]} total XP" type="text" inputmode="numeric" autocomplete="off" placeholder="Optional" value="${s.xp===null?'':fmt(s.xp)}"></label></div></div>`;}
   function renderSkills(){
@@ -59,7 +76,7 @@
     const rank=e=>slots.includes(e.slot)?slots.indexOf(e.slot):99;
     const power=e=>(e.atk||0)+(e.str||0)+(e.rng||0)+(e.magic||0);
     const rows=M.museumItems.filter(n=>R.museumFamilies(n).includes(style)).sort((a,b)=>{const x=R.EQUIPMENT[a],y=R.EQUIPMENT[b];return Number(!!y.legendary)-Number(!!x.legendary)||rank(x)-rank(y)||Number(!!x.twoHand)-Number(!!y.twoHand)||power(x)-power(y)||a.localeCompare(b);});
-    const ashlyn=[...R.WORLD_BOSS.gearWeapons,...R.WORLD_BOSS.gearArmor];
+    const ashlyn=[...R.WORLD_BOSS.gearWeapons,...R.WORLD_BOSS.gearArmor,...R.WORLD_BOSS.gearAccessories];
     const groups=[['ashlyn',R.WORLD_BOSS.name,rows.filter(n=>ashlyn.includes(n))],...Array.from({length:9},(_,i)=>{const tier=9-i;return [String(tier),'Tier '+(tier-1),rows.filter(n=>!ashlyn.includes(n)&&R.getItemMaterialTier(n)===tier)];})];
     $('museum-list').innerHTML=groups.map(([id,label,all])=>{
       const items=all.filter(n=>n.toLowerCase().includes(search));if(!items.length)return '';
@@ -114,7 +131,7 @@
     try{
       if(storageBlocked)throw Error('Reload the profile before saving a new combat set.');
       const set=M.autoEquipCombatSet(profile,style,id,name,options,currentSet('combat'));
-      if(!commit(p=>p.combatSets.push(set),()=>{selections.combat=id;renderSets('combat');}))throw Error($('message').textContent);
+      if(!commit(p=>{p.inventory.autoEquip=M.autoEquipSettings({...p.inventory.autoEquip,...options});p.combatSets.push(set);},()=>{selections.combat=id;renderSets('combat');}))throw Error($('message').textContent);
       autoEquipDialog.close();
       const nameInput=$('combat-sets').querySelector('[data-edit="set-name"]');nameInput.focus();nameInput.select();
       message(`${set.name} added to your combat gear sets.`);
@@ -173,7 +190,7 @@
     if(slot==='pet')rows=M.pets.map(p=>({value:p.name,name:p.name,search:p.variants.map(v=>v.name).join(' '),desc:plain(p.desc),art:'<span class="picker-pet-icons">'+p.variants.map(v=>art(v.icon,32).replace(/alt="[^"]*"/g,`alt="${esc(v.name)}"`)).join('')+'</span>',disabled:!profile.pets.includes(p.name)&&set.pet!==p.name,hint:profile.pets.includes(p.name)?'Owned':'Not marked as owned'}));
     else if(slot==='blessing')rows=M.blessings.map(b=>({value:b.id,name:'Lv. '+b.level+' · '+b.name,desc:plain(b.desc),art:art('divinity',34),disabled:!M.blessingAvailable(profile,b.id),hint:M.blessingAvailable(profile,b.id)?'':'Locked · Requires Divinity or an unlocked tome'}));
     else rows=M.gearOptions('combat',null,slot).filter(name=>slot!=='shield'||M.offHandAllowed(set.equipment.weapon?.name,name)).filter(name=>{
-      const e=R.EQUIPMENT[name];return filter==='all'||(filter==='hunter'?!!e.hunterLvl:filter==='magic'?(e.magic||e.magicMult):filter==='ranged'?(e.ranged||e.rng||e.rngBonus||e.quiver):(!e.magic&&!e.magicMult&&!e.ranged&&!e.quiver&&!e.rngBonus));
+      const e=R.EQUIPMENT[name];return filter==='all'||(filter==='hunter'?!!e.hunterLvl:filter==='magic'?(e.magic||e.magicMult):filter==='ranged'?(e.ranged||e.rng||e.rngBonus||e.quiver):(e.atk||e.str||e.meleeMult||e.sigil||(!e.magic&&!e.magicMult&&!e.ranged&&!e.quiver&&!e.rngBonus)));
     }).map(name=>({value:name,name,desc:combatGearDescription(name,M.fixedRarity(name)?1:tier),art:itemArt(name)}));
     const query=($('combat-search')?.value||'').toLowerCase().trim();rows=rows.filter(r=>(r.name+' '+r.desc+' '+(r.search||'')).toLowerCase().includes(query));
     const selected=slot==='pet'?set.pet:slot==='blessing'?set.blessing:item?.name||'';
@@ -185,10 +202,13 @@
     if(!combatPicker)return;const {slot,mode}=combatPicker;combatPicker=null;
     document.querySelector(`[data-combat-${mode==='rarity'?'rarity':'pick'}="${slot}"]`)?.focus({preventScroll:true});
   });
+  function renderTalents(){
+    $('talent-fields').innerHTML=Progression.fields(profile.account.progression,'profile','talents');
+  }
   function renderAccount(){
     const a=profile.account,vip=(a.vip?.25:0)+(a.vipPlus?.5:0);
     $('account-fields').innerHTML=`<div class="panel"><h3>VIP Membership</h3><div class="two-col">${[['vip','VIP','+25% XP and combat luck'],['vipPlus','VIP+','+50% XP and combat luck']].map(([key,label,desc])=>`<label class="vip-card check"><span class="star" aria-hidden="true">★</span><span><b>${label}</b><small>${desc}</small></span><input data-edit="vip" data-key="${key}" type="checkbox" ${a[key]?'checked':''}></label>`).join('')}</div><p class="note">Combined VIP bonus: +${fmt(vip*100)}% XP and combat luck. Both memberships can be recorded independently.</p></div><div class="panel community-panel"><h3>Community Centre</h3><div class="community-control">${art('communitycenter',34)}<label for="community-tier">Current Progress</label><output id="community-value" for="community-tier">${a.communityTier*25}%</output></div><input id="community-tier" class="community-slider" type="range" min="0" max="4" step="1" value="${a.communityTier}" data-edit="community" aria-label="Community Centre progress" aria-valuetext="${a.communityTier*25}%" style="--community-fill:${a.communityTier*25}%"><div class="community-ticks" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span>${n}%</span>`).join('')}</div><div class="milestones">${R.CC_TIERS.map((t,i)=>`<div class="milestone ${i<a.communityTier?'active':''}"><strong>${i<a.communityTier?'✓ ':''}${(i+1)*25}%</strong>${esc(t.label)}</div>`).join('')}</div><p class="note">This records the currently active tier, not personal donations. Community progress can change; update it when the in-game tier changes.</p></div><div class="panel"><h3>Boss Clears & Unlocks</h3><div class="boss-grid">${Object.entries(R.ZONES).map(([id,z])=>({...z,bossId:(R.MONSTERS[id]||[]).find(m=>m.boss)?.id})).filter(z=>z.bossId).map(z=>`<label class="check"><input data-edit="boss" data-boss="${z.bossId}" type="checkbox" ${a.bosses.includes(z.bossId)?'checked':''}>${esc(z.name)}</label>`).join('')}</div><div class="unlock-status"><span>Hunter’s Lodge: ${a.bosses.includes('meadow_boss')?'Unlocked':'Locked · Clear the Meadow Boss'}</span><span>Museum: ${a.bosses.includes('dungeon_boss')?'Unlocked':'Locked · Clear the Dungeon Boss'}</span></div></div><div class="panel"><h3>Unlocked Blessing Tomes</h3><p class="muted">Ordinary blessings use your Divinity level. Mark additional tomes you have unlocked here.</p>${R.TOME_UNLOCKED_PRAYERS.map(t=>`<label class="check"><input data-edit="tome" data-tome="${t.id}" type="checkbox" ${a.tomes.includes(t.id)?'checked':''}>${esc(t.name)}</label>`).join('')}</div><div class="panel"><h3>Hunter’s Lodge & Bestiary</h3><p class="muted">Record kills per monster. Entries are retained while the Lodge is locked.</p><label class="inline-input">Zone<select id="lodge-zone">${options(Object.values(R.ZONES).map(z=>[z.id,z.name]),zone)}</select></label><div id="lodge-rows"></div></div>`;
-    $('account-fields').insertAdjacentHTML('afterbegin','<div class="panel"><h3>Talents &amp; Guild Bonuses</h3>'+Progression.fields(a.progression,'profile')+'</div>');
+    $('account-fields').insertAdjacentHTML('afterbegin','<div class="panel"><h3>Guild Bonuses and Alpha Heart</h3>'+Progression.fields(a.progression,'profile','account')+'</div>');
     renderLodge();
   }
   function renderSkillingGear(){
@@ -248,7 +268,7 @@
   function renderLodge(){
     $('lodge-rows').innerHTML=R.MONSTERS[zone].map(m=>{const kills=profile.account.killLog[m.name]||0,tier=R.BESTIARY_TIERS.filter(t=>kills>=t.kills).at(-1);return `<div class="lodge-row"><label for="kill-${m.id}">${esc(m.name)}</label><input id="kill-${m.id}" data-edit="kills" data-monster="${esc(m.name)}" type="number" min="0" max="1000000000000" step="1" required value="${kills}" aria-label="${esc(m.name)} kills"><span class="note">${tier?'Tier '+tier.label:'—'}</span></div>`;}).join('');
   }
-  function renderAll(){summary();$('profile-name').value=profile.name;renderSkills();renderPets();renderMuseumOptions();renderMuseum();renderSets('combat');renderSets('skilling');renderAccount();inventoryUI?.render();}
+  function renderAll(){summary();$('profile-name').value=profile.name;renderSkills();renderPets();renderMuseumOptions();renderMuseum();renderSets('combat');renderSets('skilling');renderTalents();renderAccount();inventoryUI?.render();}
   function preserveFocus(render,el){const data={...el.dataset};render();const found=[...document.querySelectorAll('[data-edit]')].find(x=>Object.entries(data).every(([k,v])=>x.dataset[k]===v));found?.focus({preventScroll:true});}
   function toggle(list,value,on){return on?[...new Set([...list,value])]:list.filter(v=>v!==value);}
   document.addEventListener('input',e=>{
@@ -257,7 +277,7 @@
     $('community-value').value=percent;e.target.setAttribute('aria-valuetext',percent);e.target.style.setProperty('--community-fill',percent);
     document.querySelectorAll('.milestone').forEach((el,i)=>{el.classList.toggle('active',i<tier);el.querySelector('strong').textContent=(i<tier?'✓ ':'')+(i+1)*25+'%';});
   });
-  document.addEventListener('input',e=>{if(e.target.matches('[data-edit],#profile-name')){e.target.setCustomValidity('');dirty=true;$('save-status').textContent='Editing · Changes save when you finish this field.';}});
+  document.addEventListener('input',e=>{if(e.target.matches(profileFields)){e.target.setCustomValidity('');dirty=true;$('save-status').textContent='Editing · Changes save when you finish this field.';}});
   document.addEventListener('change',e=>{
     const el=e.target,d=el.dataset,type=d.edit;if(!type)return;
     if(!el.checkValidity()){el.reportValidity();message('Enter a valid value. This edit has not been saved.',true);return;}
@@ -271,7 +291,10 @@
     if(['set-pet','set-blessing'].includes(type))render=()=>{$(kind+'-sets').querySelector('.set-warnings').innerHTML=M.warnings(profile,currentSet(kind)).map(w=>`<p class="warning">${esc(w)}</p>`).join('');};
     if(type==='museum-bonus')render=renderMuseumBonuses;
     if(type==='museum-rarity')render=()=>{renderMuseumBonuses();preserveFocus(renderMuseumCollection,el);};
-    if(['vip','community','boss','tome','progression'].includes(type))render=()=>{preserveFocus(renderAccount,el);renderMuseum();renderSets('combat');renderSets('skilling');};
+    if(['vip','community','boss','tome','progression'].includes(type))render=()=>{
+      preserveFocus(el.closest('#talent-fields')?renderTalents:renderAccount,el);
+      renderMuseum();renderSets('combat');renderSets('skilling');
+    };
     if(type==='pet')render=()=>{preserveFocus(renderPets,el);renderSets('combat');renderSets('skilling');};
     if(type==='kills')render=()=>{const tier=R.BESTIARY_TIERS.filter(t=>number>=t.kills).at(-1);el.closest('.lodge-row').querySelector('.note').textContent=tier?'Tier '+tier.label:'—';};
     const ok=commit(p=>{
@@ -334,7 +357,7 @@
       },renderSkillingGear);
       if(ok)$('skilling-picker').close();return;
     }
-    if(d.section){if(!validDraft())return;for(const el of document.querySelectorAll('#content>section'))el.hidden=el.id!=='section-'+d.section;for(const nav of document.querySelectorAll('[data-section]'))nav.toggleAttribute('aria-current',false);b.setAttribute('aria-current','page');$('content').focus({preventScroll:true});return;}
+    if(d.section){if(!validDraft())return;showSection(d.section);$('content').focus({preventScroll:true});return;}
     if(d.newSet){
       if(!validDraft())return;const kind=d.newSet,id=crypto.randomUUID(),name=uniqueName(kind,kind==='combat'?'Combat Set':'Skilling Set');
       commit(p=>p[kind+'Sets'].push(M.newSet(kind,id,name)),()=>{selections[kind]=id;renderSets(kind);const nameInput=$(kind+'-sets').querySelector('[data-edit="set-name"]');nameInput.focus();nameInput.select();});
@@ -399,8 +422,8 @@
   $('cancel-import').addEventListener('click',()=>{pendingImport=null;$('import-dialog').close();});
   $('import-dialog').addEventListener('cancel',()=>{pendingImport=null;});
   $('import-new-character').addEventListener('click',()=>{if(!pendingImport)return;try{const id=M.createCharacter(localStorage,pendingImport);pendingImport=null;CharacterPicker.navigate(id);}catch(e){message(e.message,true);}});
-  $('confirm-import').addEventListener('click',()=>{if(!pendingImport)return;profile=pendingImport;pendingImport=null;storageBlocked=false;document.querySelectorAll('[data-edit],#profile-name').forEach(el=>el.setCustomValidity(''));save();renderAll();$('import-dialog').close();message(importSource==='code'?'Profile loaded from setup code.':'Profile imported.');});
-  addEventListener('beforeunload',e=>{if(!deletedHere&&(dirty||[...document.querySelectorAll('[data-edit],#profile-name')].some(el=>!el.checkValidity()))){e.preventDefault();e.returnValue='';}});
+  $('confirm-import').addEventListener('click',()=>{if(!pendingImport)return;profile=pendingImport;pendingImport=null;storageBlocked=false;document.querySelectorAll(profileFields).forEach(el=>el.setCustomValidity(''));save();renderAll();$('import-dialog').close();message(importSource==='code'?'Profile loaded from setup code.':'Profile imported.');});
+  addEventListener('beforeunload',e=>{if(!deletedHere&&(dirty||invalidDraft())){e.preventDefault();e.returnValue='';}});
   addEventListener('storage',e=>{if(e.key===M.STORAGE_KEY){storageBlocked=true;$('save-status').textContent='Profile changed in another tab · Reload to use that version.';message('Another tab changed this profile. Autosave is paused here to avoid overwriting it. Export any edits you want to keep, then reload.',true);}});
   try{
     const saved=localStorage.getItem(M.STORAGE_KEY);
@@ -409,7 +432,7 @@
     const recovered=M.characterId==='default'?CharacterProfileRecovery.recover(saved===null?null:JSON.parse(saved)):{profile:M.validate(JSON.parse(saved)),restored:false};
     profile=recovered.profile;
     if(recovered.restored){save();message('Restored your saved combat-planner profile from the local backup. Skills not recorded in that setup remain at their default levels.');}
-    else $('save-status').textContent='Saved profile restored · Autosave on';
+    else $('save-status').textContent=saved===null?'Autosave on':'Saved profile restored · Autosave on';
   }
   catch{storageBlocked=true;let deleted=false;try{deleted=M.isCharacterDeleted(localStorage);}catch{}$('save-status').textContent=deleted?'Character deleted — Create a new character to continue.':'Saved profile unavailable · Autosave paused';message(deleted?'This character has been deleted. Choose another character, create a new one, or import a backup.':'The saved profile could not be loaded. It has been left untouched. Import a valid backup to replace it, or export your edits to keep them.',!deleted);}
   inventoryUI=ProfileInventoryUI.init({getProfile:()=>profile,replace:next=>{profile=M.validate(next);save();renderAll();},canEdit:()=>{if(storageBlocked){message('Reload to resolve the browser storage issue before editing or importing.',true);return false;}return validDraft();},report:message});

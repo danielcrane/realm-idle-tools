@@ -1,4 +1,4 @@
-/* Generated from bundled Realm Idle 4.1.5.2. */
+/* Generated from bundled Realm Idle 4.1.6.2. */
 const GATHERING_DATA = {
   "resources": {
     "woodcutting": [
@@ -1050,8 +1050,8 @@ const GATHERING_DATA = {
       "pet": "Stone Golem Pet"
     }
   },
-  "sourceHash": "6fde312580c4d27487794907da492362ab22a60d9fad8eaff937c25c000b5f41",
-  "version": "4.1.5.2",
+  "sourceHash": "9a7ffed990cfc7b302343dafbf6887cd2e4a5f943bc4fcaacf89361d1fa4f744",
+  "version": "4.1.6.2",
   "rates": {
     "woodcutting": 40,
     "mining": 30,

@@ -1,4 +1,4 @@
-/* GENERATED from bundled Realm Idle 4.1.6.0. Run node tools/extract.cjs. */
+/* GENERATED from bundled Realm Idle 4.1.6.2. Run node tools/extract.cjs. */
 (function(root){ 'use strict';
 const TALENTS = [
   {id:'gather', name:'Gathering Speed',  icon:'woodcutting', per:0.005,  max:30},
@@ -126,19 +126,13 @@ const EQUIPMENT = {
   
   'Aeonscale Bow':{slot:'weapon',rng:569,minHit:0.12,ranged:true,twoHand:true},
   'Aeon Arrows':{slot:'ammo',rngBonus:172},
-  
-  
-  
-  
-  
+
   'Runic Quiver':{slot:'shield',quiver:true,rangedMult:1.15},
   'Wraith Quiver':{slot:'shield',quiver:true,rangedMult:1.12,rangedScale:0.03},
   "Berserker's Sigil":{slot:'ammo',sigil:true,meleeMult:1.35,drPenalty:0.10},
-  
-  
+
   'Wraith Sigil':{slot:'ammo',sigil:true,meleeMult:1.32,meleeScale:0.033,drPenalty:0.10},
-  
-  
+
   "Hunter's Gloves":{slot:'gloves',def:106,atk:16,rng:44,magic:57,hunterLvl:15},
   "Hunter's Boots":{slot:'boots',def:121,str:11,rng:54,magic:57,hunterLvl:35},
   "Hunter's Cloak":{slot:'cape',def:114,atk:58,str:50,rng:126,magic:126,hunterLvl:50},
@@ -147,13 +141,9 @@ const EQUIPMENT = {
   "Hunter's Ring":{slot:'ring1',def:34,atk:86,str:74,rng:110,magic:110,hunterLvl:95},
   "Alpha Hunter's Cloak":{slot:'cape',def:114,atk:58,str:50,rng:126,magic:126,hunterLvl:110},
   "Alpha Hunter's Charm":{slot:'amulet',def:50,atk:62,str:62,rng:94,magic:94,lifesteal:0.016,hunterLvl:130},
-  
-  
-  
+
   'Wraith Rune':{slot:'ammo',rune:true,infinite:true,magicMult:1.40,magicScale:0.05},
-  
-  
-  
+
   'Sapling Helm':{slot:'helm',skillOf:'woodcutting',skillSpeed:0.01,skillScale:0.006,treasureFind:0.01,treasureScale:0.006,bossSet:'skill_boss_treant',setTier:1},
   'Sapling Chestplate':{slot:'body',skillOf:'woodcutting',skillSpeed:0.01,skillScale:0.006,treasureFind:0.01,treasureScale:0.006,bossSet:'skill_boss_treant',setTier:1},
   'Sapling Leggings':{slot:'legs',skillOf:'woodcutting',skillSpeed:0.01,skillScale:0.006,treasureFind:0.01,treasureScale:0.006,bossSet:'skill_boss_treant',setTier:1},
@@ -214,8 +204,7 @@ const EQUIPMENT = {
   'Copper Amulet':{slot:'amulet',atk:3,def:2},'Iron Amulet':{slot:'amulet',atk:5,def:4},'Gold Amulet':{slot:'amulet',magic:8,def:5},
   'Ruby Amulet':{slot:'amulet',atk:18,str:8},'Sapphire Amulet':{slot:'amulet',def:12,magic:12},
   'Emerald Amulet':{slot:'amulet',rng:18,def:12},'Diamond Amulet':{slot:'amulet',atk:8,str:8,def:30},
-  
-  
+
   'Topaz Amulet':{slot:'amulet',prodSpeed:0.06,prodScale:0.015},
   'Amethyst Amulet':{slot:'amulet',gathSpeed:0.06,gathScale:0.015},
   'Pearl Ring':{slot:'ring1',skillXp:0.05,skillXpScale:0.0125},
@@ -237,8 +226,7 @@ const EQUIPMENT = {
   'Frost Ring':{slot:'ring1',atk:35,str:25,def:15,rng:48,magic:48},
   'Frozen Crown':{slot:'helm',def:125,atk:25,str:20,rng:35,magic:35},
 
-  
-  
+
   'Abyssal Ring':{slot:'ring1',atk:72,str:62,def:28},
   'Abyssal Amulet':{slot:'amulet',atk:52,str:52,def:42,lifesteal:0.02},
   'Abyssal Cape':{slot:'cape',def:95,atk:48,str:42},
@@ -262,9 +250,7 @@ const EQUIPMENT = {
   'Wraithpiercer':{slot:'weapon',rng:649,minHit:0.12,ranged:true,twoHand:true,lifesteal:0.01,legendary:true},
   'Relicbrand Staff':{slot:'weapon',magic:768,twoHand:true,lifesteal:0.01,legendary:true},
 
-  
-  
-  
+
   "Ashlyn's Greatsword":{slot:'weapon',atk:512,str:126,lifesteal:0.01,twoHand:true},
   "Ashlyn's Longbow":{slot:'weapon',rng:576,minHit:0.12,ranged:true,twoHand:true,lifesteal:0.01},
   "Ashlyn's Staff":{slot:'weapon',magic:682,twoHand:true,lifesteal:0.01},
@@ -283,6 +269,9 @@ const EQUIPMENT = {
   "Ashlyn's Silk Pants":{slot:'legs',def:290,magic:130},
   "Ashlyn's Silk Gloves":{slot:'gloves',def:113,magic:71},
   "Ashlyn's Silk Boots":{slot:'boots',def:128,magic:71},
+
+  "Ashlyn's Ring":{slot:'ring1',def:43,atk:114,str:98,rng:146,magic:146},
+  "Ashlyn's Amulet":{slot:'amulet',def:64,atk:82,str:82,rng:124,magic:124,lifesteal:0.02},
 
   'Apprentice Staff':{slot:'weapon',magic:33,twoHand:true},
   'Apprentice Tome':{slot:'shield',def:5,magic:6},
@@ -379,8 +368,7 @@ const EQUIPMENT = {
 
 
 
-  
-  
+
   'Spark':{slot:'ammo',magicMult:1.02},
   'Fire Bolt':{slot:'ammo',magicMult:1.03},
   'Ice Shard':{slot:'ammo',magicMult:1.04},
@@ -476,7 +464,7 @@ const MONSTERS = {
     {id:'lava_golem',name:'Lava Golem',level:92,hp:4425,atk:303,str:297,def:135,xp:169,gold:[495,905],icon:'lava_golem',drops:[{item:'Molten Core',c:0.35,q:[1,2]},{item:'Hellfire Bone',c:0.6,q:[1,3]},{item:'Mythril Ore',c:0.2,q:[1,2]},{item:'Mythril Sword',c:0.02,q:[1,1]},{item:'Mythril Arrows',c:0.04,q:[5,15]},{item:'Archmage Wand',c:0.015,q:[1,1]},{item:'Mythril Shield',c:0.02,q:[1,1]},{item:'Archmage Tome',c:0.015,q:[1,1]},{item:'Black Dragon Gloves',c:0.015,q:[1,1]},{item:'Archmage Gloves',c:0.015,q:[1,1]},{item:'Mythril Helm',c:0.018,q:[1,1]}]},
     {id:'black_dragon',name:'Black Dragon',level:93,hp:4568,atk:357,str:378,def:152,xp:237,gold:[695,1185],icon:'black_dragon',drops:[{item:'Dragon Bones',c:1,q:[3,5]},{item:'Black Dragonhide',c:1,q:[1,3]},{item:'Ember Core',c:0.5,q:[1,3]},{item:'Raw Dragon Meat',c:0.3,q:[2,4]},{item:'Glyphstone',c:0.35,q:[187,285]},{item:'Mythril Arrows',c:0.04,q:[5,15]},{item:'Mythril Legs',c:0.02,q:[1,1]},{item:'Black Dragon Pants',c:0.015,q:[1,1]},{item:'Archmage Pants',c:0.015,q:[1,1]},{item:'Black Dragon Gloves',c:0.02,q:[1,1]},{item:'Archmage Gloves',c:0.015,q:[1,1]},{item:'Black Dragon Hat',c:0.015,q:[1,1]},{item:'Archmage Hood',c:0.015,q:[1,1]},{item:'Mythril Plate',c:0.018,q:[1,1]}]},
     {id:'magma_serpent',name:'Magma Serpent',level:96,hp:4620,atk:333,str:318,def:122,xp:197,gold:[595,1085],icon:'magma_serpent',drops:[{item:'Molten Core',c:0.45,q:[1,3]},{item:'Ember Core',c:0.6,q:[2,4]},{item:'Mythril Ore',c:0.18,q:[1,2]},{item:'Mythril Blade',c:0.02,q:[1,1]},{item:'Mythril Arrows',c:0.04,q:[5,15]},{item:'Archmage Staff',c:0.015,q:[1,1]},{item:'Black Dragon Tunic',c:0.015,q:[1,1]},{item:'Archmage Robe',c:0.015,q:[1,1]},{item:'Mythril Shield',c:0.018,q:[1,1]}]},
-    {id:'phoenix',name:'Phoenix',level:97,hp:4538,atk:342,str:333,def:128,xp:209,gold:[635,1145],icon:'phoenix',drops:[{item:'Phoenix Feather',c:0.25,q:[1,2]},{item:'Hellfire Bone',c:0.7,q:[2,4]},{item:'Eternal Ember',c:0.1,q:[1,1]},{item:'Mythril Bar',c:0.012,q:[1,2]},{item:'Mythril Blade',c:0.02,q:[1,1]},{item:'Mythril Arrows',c:0.04,q:[5,15]},{item:'Mythril Helm',c:0.02,q:[1,1]},{item:'Black Dragon Hat',c:0.015,q:[1,1]},{item:'Archmage Hood',c:0.015,q:[1,1]},{item:'Infernal Pendant',c:0.008,q:[1,1]},{item:'Black Dragon Tunic',c:0.015,q:[1,1]},{item:'Archmage Robe',c:0.015,q:[1,1]}]},
+    {id:'phoenix',name:'Phoenix',level:97,hp:4538,atk:342,str:333,def:128,xp:209,gold:[635,1145],icon:'phoenix',drops:[{item:'Phoenix Feather',c:0.25,q:[1,2]},{item:'Feathers',c:1,q:[8,16]},{item:'Hellfire Bone',c:0.7,q:[2,4]},{item:'Eternal Ember',c:0.1,q:[1,1]},{item:'Mythril Bar',c:0.012,q:[1,2]},{item:'Mythril Blade',c:0.02,q:[1,1]},{item:'Mythril Arrows',c:0.04,q:[5,15]},{item:'Mythril Helm',c:0.02,q:[1,1]},{item:'Black Dragon Hat',c:0.015,q:[1,1]},{item:'Archmage Hood',c:0.015,q:[1,1]},{item:'Infernal Pendant',c:0.008,q:[1,1]},{item:'Black Dragon Tunic',c:0.015,q:[1,1]},{item:'Archmage Robe',c:0.015,q:[1,1]}]},
     {id:'inferno_titan',name:'Inferno Titan',level:98,hp:4770,atk:378,str:368,def:148,xp:261,gold:[795,1445],icon:'inferno_titan',drops:[{item:'Molten Core',c:0.55,q:[2,4]},{item:'Eternal Ember',c:0.15,q:[1,2]},{item:'Hellfire Bone',c:0.8,q:[3,5]},{item:'Mythril Greatsword',c:0.02,q:[1,1]},{item:'Mythril Arrows',c:0.04,q:[5,15]},{item:'Mythril Gloves',c:0.02,q:[1,1]},{item:'Black Dragon Tunic',c:0.012,q:[1,1]},{item:'Archmage Robe',c:0.012,q:[1,1]},{item:'Infernal Cape',c:0.008,q:[1,1]},{item:'Mythril Plate',c:0.018,q:[1,1]},{item:'Mythril Legs',c:0.018,q:[1,1]}]},
     {id:'ash_demon',name:'Ash Demon',level:99,hp:4853,atk:398,str:357,def:138,xp:241,gold:[715,1285],icon:'ash_demon',drops:[{item:'Eternal Ember',c:0.2,q:[1,2]},{item:'Vital Essence',c:0.4,q:[2,4]},{item:'Hellfire Bone',c:0.9,q:[2,5]},{item:'Mythril Shield',c:0.02,q:[1,1]},{item:'Mythril Arrows',c:0.04,q:[5,15]},{item:'Black Dragon Hat',c:0.02,q:[1,1]},{item:'Archmage Hood',c:0.02,q:[1,1]},{item:'Black Dragon Pants',c:0.018,q:[1,1]},{item:'Infernal Ring',c:0.008,q:[1,1]},{item:'Archmage Pants',c:0.018,q:[1,1]},{item:'Archmage Tome',c:0.015,q:[1,1]}]},
     {id:'volcano_boss',name:'Infernal Lord',level:103,hp:7575,atk:591,str:570,def:165,xp:625,gold:[1885,3075],icon:'boss_volcano',boss:true,drops:[{item:'Volcanic Whip',c:0.02,q:[1,1]},{item:'Volcanic Wand',c:0.02,q:[1,1]},{item:'Volcanic Crossbow',c:0.02,q:[1,1]},{item:'Dragon Bones',c:1,q:[6,10]},{item:'Eternal Ember',c:0.5,q:[2,4]},{item:'Mythril Bar',c:0.03,q:[2,5]},{item:'Mythril Greatsword',c:0.03,q:[1,1]},{item:'Archmage Staff',c:0.025,q:[1,1]},{item:'Mythril Arrows',c:0.12,q:[15,30]},{item:'Mythril Plate',c:0.02,q:[1,1]},{item:'Black Dragon Tunic',c:0.02,q:[1,1]},{item:'Archmage Robe',c:0.02,q:[1,1]},{item:'Black Dragon Hat',c:0.018,q:[1,1]},{item:'Archmage Hood',c:0.018,q:[1,1]},{item:'Archmage Cape',c:0.012,q:[1,1]},{item:'Infernal Cape',c:0.015,q:[1,1]},{item:'Mythril Helm',c:0.02,q:[1,1]},{item:'Mythril Legs',c:0.02,q:[1,1]},{item:'Mythril Shield',c:0.02,q:[1,1]},{item:'Black Dragon Boots',c:0.018,q:[1,1]},{item:'Archmage Boots',c:0.018,q:[1,1]},{item:'Infernal Pendant',c:0.02,q:[1,1]},{item:'Infernal Ring',c:0.02,q:[1,1]}]}
@@ -501,7 +489,7 @@ const MONSTERS = {
     {id:'razorjaw_eel',name:'Razorjaw Eel',level:136,hp:22400,atk:1320,str:845,def:530,xp:4200,gold:[12600,20400],icon:'razorjaw_eel',drops:[{item:'Raw Razorjaw Meat',c:0.7,q:[2,4]},{item:'Abyssal Scale',c:0.9,q:[2,5]},{item:'Deep Crystal',c:0.45,q:[1,3]},{item:'Abyssal Greatsword',c:0.02,q:[1,1]},{item:'Abyssal Legs',c:0.015,q:[1,1]},{item:'Tidalscale Tunic',c:0.015,q:[1,1]},{item:'Abyssweave Hood',c:0.015,q:[1,1]},{item:'Abyssweave Pants',c:0.015,q:[1,1]},{item:'Abyssweave Ring',c:0.006,q:[1,1]}]},
     {id:'void_banshee',name:'Void Banshee',level:137,hp:23200,atk:1425,str:860,def:545,xp:4370,gold:[13100,21200],icon:'void_banshee',drops:[{item:'Deep Crystal',c:0.7,q:[2,4]},{item:'Abyssweave Amulet',c:0.005,q:[1,1]},{item:'Abyssal Bone',c:1,q:[2,5]},{item:'Abyssalite Ore',c:0.22,q:[1,2]},{item:'Abyssweave Staff',c:0.018,q:[1,1]},{item:'Abyssweave Hood',c:0.016,q:[1,1]},{item:'Abyssweave Robe',c:0.016,q:[1,1]},{item:'Abyssweave Ring',c:0.006,q:[1,1]}]},
     {id:'crushclaw_crab',name:'Crushclaw Crab',level:138,hp:24000,atk:1390,str:880,def:560,xp:4550,gold:[13650,22050],icon:'crushclaw_crab',drops:[{item:'Abyssal Bone',c:1,q:[3,6]},{item:'Deep Shard',c:0.6,q:[2,4]},{item:'Abyssalite Ore',c:0.25,q:[1,2]},{item:'Abyssal Blade',c:0.018,q:[1,1]},{item:'Abyssal Arrows',c:0.05,q:[5,15]},{item:'Abyssal Helm',c:0.018,q:[1,1]},{item:'Tidalscale Boots',c:0.015,q:[1,1]},{item:'Tidalscale Gloves',c:0.015,q:[1,1]},{item:'Abyssweave Gloves',c:0.015,q:[1,1]},{item:'Abyssal Amulet',c:0.005,q:[1,1]}]},
-    {id:'tidewitch',name:'Tidewitch',level:139,hp:24800,atk:1490,str:930,def:570,xp:4720,gold:[14150,22850],icon:'tidewitch',drops:[{item:'Abyssal Scale',c:0.8,q:[2,5]},{item:'Deep Shard',c:0.65,q:[2,4]},{item:'Abyssalite Bar',c:0.012,q:[1,1]},{item:'Tidalscale Crossbow',c:0.018,q:[1,1]},{item:'Tidalscale Tunic',c:0.016,q:[1,1]},{item:'Tidalscale Pants',c:0.016,q:[1,1]},{item:'Tidalscale Amulet',c:0.005,q:[1,1]}]},
+    {id:'tidewitch',name:'Tidewitch',level:139,hp:24800,atk:1490,str:930,def:570,xp:4720,gold:[14150,22850],icon:'tidewitch',drops:[{item:'Abyssal Scale',c:0.8,q:[2,5]},{item:'Deep Shard',c:0.65,q:[2,4]},{item:'Bowstring',c:0.65,q:[3,5]},{item:'Abyssalite Bar',c:0.012,q:[1,1]},{item:'Tidalscale Crossbow',c:0.018,q:[1,1]},{item:'Tidalscale Tunic',c:0.016,q:[1,1]},{item:'Tidalscale Pants',c:0.016,q:[1,1]},{item:'Tidalscale Amulet',c:0.005,q:[1,1]}]},
     {id:'coral_fiend',name:'Coral Fiend',level:140,hp:25600,atk:1460,str:915,def:580,xp:4900,gold:[14700,23700],icon:'coral_fiend',drops:[{item:'Deep Shard',c:0.7,q:[2,5]},{item:'Deep Crystal',c:0.55,q:[1,3]},{item:'Abyssalite Bar',c:0.015,q:[1,2]},{item:'Abyssweave Wand',c:0.015,q:[1,1]},{item:'Abyssweave Tome',c:0.015,q:[1,1]},{item:'Abyssal Plate',c:0.018,q:[1,1]},{item:'Tidalscale Pants',c:0.015,q:[1,1]},{item:'Abyssweave Robe',c:0.015,q:[1,1]},{item:'Tidalscale Amulet',c:0.005,q:[1,1]},{item:'Abyssweave Amulet',c:0.005,q:[1,1]}]},
     {id:'abyssal_siren',name:'Abyssal Siren',level:141,hp:26400,atk:1510,str:940,def:590,xp:5100,gold:[15300,24600],icon:'abyssal_siren',drops:[{item:'Deep Crystal',c:0.65,q:[2,4]},{item:'Deep Shard',c:0.75,q:[2,5]},{item:'Abyssalite Bar',c:0.018,q:[1,2]},{item:'Abyssal Blade',c:0.016,q:[1,1]},{item:'Abyssal Plate',c:0.018,q:[1,1]},{item:'Abyssweave Wand',c:0.016,q:[1,1]},{item:'Abyssal Cape',c:0.01,q:[1,1]},{item:'Abyssweave Cape',c:0.01,q:[1,1]},{item:'Abyssweave Amulet',c:0.006,q:[1,1]}]},
     {id:'abyssal_angler',name:'Abyssal Angler',level:142,hp:27200,atk:1530,str:950,def:600,xp:5300,gold:[15900,25500],icon:'abyssal_angler',drops:[{item:'Raw Abyssal Angler',c:0.5,q:[1,2]},{item:'Deep Shard',c:0.8,q:[3,6]},{item:'Deep Crystal',c:0.6,q:[2,4]},{item:'Abyssalite Bar',c:0.02,q:[1,2]},{item:'Abyssweave Staff',c:0.015,q:[1,1]},{item:'Abyssal Shield',c:0.018,q:[1,1]},{item:'Abyssal Cape',c:0.01,q:[1,1]},{item:'Tidalscale Cape',c:0.01,q:[1,1]},{item:'Abyssweave Cape',c:0.01,q:[1,1]},{item:'Abyssal Amulet',c:0.006,q:[1,1]},{item:'Tidalscale Ring',c:0.006,q:[1,1]}]},
@@ -509,7 +497,7 @@ const MONSTERS = {
   ],
   ruins:[
     {id:'stone_warden',name:'Stone Warden',level:146,hp:54000,atk:2070,str:1415,def:760,xp:9790,gold:[29200,47300],icon:'stone_warden',drops:[{item:'Aeon Scale',c:0.9,q:[2,4]},{item:'Ruin Bone',c:1,q:[2,4]},{item:'Aeonite Ore',c:0.15,q:[1,2]},{item:'Relic Shard',c:0.2,q:[1,2]},{item:'Aeonsteel Greatsword',c:0.012,q:[1,1]},{item:'Aeonsteel Shield',c:0.014,q:[1,1]},{item:'Aeonsteel Boots',c:0.018,q:[1,1]},{item:'Aeonsteel Gloves',c:0.015,q:[1,1]},{item:'Aeonsteel Helm',c:0.012,q:[1,1]},{item:'Aeonscale Hat',c:0.015,q:[1,1]},{item:'Aeonweave Pants',c:0.015,q:[1,1]},{item:'Aeonsteel Amulet',c:0.005,q:[1,1]}]},
-    {id:'tomb_eel',name:'Tomb Eel',level:148,hp:58000,atk:2210,str:1485,def:805,xp:10680,gold:[31900,51600],icon:'tomb_eel',drops:[{item:'Aeon Scale',c:0.8,q:[2,4]},{item:'Raw Relicfin',c:0.6,q:[2,4]},{item:'Aeon Crystal',c:0.5,q:[1,2]},{item:'Ruin Bone',c:1,q:[1,3]},{item:'Aeon Arrows',c:0.04,q:[5,15]},{item:'Aeonscale Bow',c:0.012,q:[1,1]},{item:'Aeonscale Gloves',c:0.015,q:[1,1]},{item:'Aeonscale Pants',c:0.012,q:[1,1]},{item:'Aeonweave Hood',c:0.015,q:[1,1]},{item:'Aeonsteel Helm',c:0.015,q:[1,1]},{item:'Aeonscale Amulet',c:0.005,q:[1,1]}]},
+    {id:'tomb_eel',name:'Tomb Eel',level:148,hp:58000,atk:2210,str:1485,def:805,xp:10680,gold:[31900,51600],icon:'tomb_eel',drops:[{item:'Aeon Scale',c:0.8,q:[2,4]},{item:'Raw Relicfin',c:0.6,q:[2,4]},{item:'Aeon Crystal',c:0.5,q:[1,2]},{item:'Ruin Bone',c:1,q:[1,3]},{item:'Bowstring',c:0.65,q:[4,6]},{item:'Aeon Arrows',c:0.04,q:[5,15]},{item:'Aeonscale Bow',c:0.012,q:[1,1]},{item:'Aeonscale Gloves',c:0.015,q:[1,1]},{item:'Aeonscale Pants',c:0.012,q:[1,1]},{item:'Aeonweave Hood',c:0.015,q:[1,1]},{item:'Aeonsteel Helm',c:0.015,q:[1,1]},{item:'Aeonscale Amulet',c:0.005,q:[1,1]}]},
     {id:'ruin_guardian',name:'Ruin Guardian',level:150,hp:63000,atk:2345,str:1545,def:850,xp:11590,gold:[34800,56000],icon:'ruin_guardian',drops:[{item:'Ruin Bone',c:1,q:[2,5]},{item:'Relic Shard',c:0.35,q:[1,2]},{item:'Aeonite Ore',c:0.2,q:[1,2]},{item:'Aeon Scale',c:0.5,q:[1,3]},{item:'Aeon Arrows',c:0.05,q:[5,15]},{item:'Aeonite Bar',c:0.008,q:[1,1]},{item:'Aeonsteel Sword',c:0.015,q:[1,1]},{item:'Aeonsteel Blade',c:0.012,q:[1,1]},{item:'Aeonsteel Legs',c:0.018,q:[1,1]},{item:'Aeonsteel Gloves',c:0.012,q:[1,1]},{item:'Aeonscale Boots',c:0.015,q:[1,1]},{item:'Aeonweave Gloves',c:0.015,q:[1,1]}]},
     {id:'golem_drifter',name:'Golem Drifter',level:152,hp:68000,atk:2485,str:1615,def:895,xp:12580,gold:[37700,60800],icon:'golem_drifter',drops:[{item:'Ruin Bone',c:1,q:[3,6]},{item:'Relic Shard',c:0.5,q:[1,3]},{item:'Aeonite Ore',c:0.25,q:[1,2]},{item:'Aeonite Bar',c:0.01,q:[1,1]},{item:'Aeonsteel Greatsword',c:0.012,q:[1,1]},{item:'Aeonsteel Shield',c:0.018,q:[1,1]},{item:'Aeonsteel Plate',c:0.012,q:[1,1]},{item:'Aeonscale Hat',c:0.015,q:[1,1]},{item:'Aeonweave Robe',c:0.015,q:[1,1]},{item:'Aeonweave Boots',c:0.012,q:[1,1]},{item:'Aeonsteel Ring',c:0.006,q:[1,1]},{item:'Aeonsteel Amulet',c:0.004,q:[1,1]}]},
     {id:'hollow_sentinel',name:'Hollow Sentinel',level:154,hp:72500,atk:2620,str:1690,def:945,xp:13660,gold:[41000,66200],icon:'hollow_sentinel',drops:[{item:'Aeon Crystal',c:0.7,q:[2,4]},{item:'Ruin Bone',c:1,q:[2,5]},{item:'Aeonite Ore',c:0.22,q:[1,2]},{item:'Relic Shard',c:0.4,q:[1,2]},{item:'Aeonweave Staff',c:0.018,q:[1,1]},{item:'Aeonweave Wand',c:0.012,q:[1,1]},{item:'Aeonweave Tome',c:0.01,q:[1,1]},{item:'Aeonweave Hood',c:0.016,q:[1,1]},{item:'Aeonsteel Plate',c:0.015,q:[1,1]},{item:'Aeonsteel Boots',c:0.012,q:[1,1]},{item:'Aeonweave Ring',c:0.006,q:[1,1]}]},
@@ -519,8 +507,7 @@ const MONSTERS = {
     {id:'void_lurker',name:'Void Lurker',level:160,hp:89500,atk:3095,str:1930,def:1105,xp:17450,gold:[52400,84700],icon:'void_lurker',drops:[{item:'Aeon Crystal',c:0.65,q:[2,4]},{item:'Relic Shard',c:0.75,q:[2,5]},{item:'Raw Gravemaw',c:0.35,q:[1,2]},{item:'Aeonite Bar',c:0.018,q:[1,2]},{item:'Aeonsteel Sword',c:0.02,q:[1,1]},{item:'Aeonsteel Blade',c:0.016,q:[1,1]},{item:'Aeonsteel Legs',c:0.012,q:[1,1]},{item:'Aeonweave Boots',c:0.015,q:[1,1]},{item:'Aeonscale Amulet',c:0.006,q:[1,1]},{item:'Aeonweave Ring',c:0.006,q:[1,1]},{item:'Aeonweave Cape',c:0.01,q:[1,1]},{item:'Aeonscale Cape',c:0.01,q:[1,1]}]},
     {id:'ruins_boss',name:'Relic Wraith',level:185,hp:141500,atk:4070,str:2500,def:1305,xp:33100,gold:[99100,158400],icon:'ruins_boss',boss:true,drops:[{item:'Relic Crown',c:0.001,q:[1,1]},{item:'Tome of the Ancients',c:0.00004,q:[1,1]},{item:'Skilling Pet Whistle (1 day)',c:0.0001,q:[1,1]},{item:'Skilling Pet Whistle (7 days)',c:0.00001,q:[1,1]},{item:'Tidegrave',c:0.001,q:[1,1]},{item:'Wraithpiercer',c:0.001,q:[1,1]},{item:'Relicbrand Staff',c:0.001,q:[1,1]},{item:'Wraith Bone',c:1,q:[10,16]},{item:'Aeon Crystal',c:0.8,q:[5,10]},{item:'Relic Shard',c:1,q:[12,20]},{item:'Aeonite Bar',c:0.04,q:[2,5]},{item:'Aeonsteel Greatsword',c:0.035,q:[1,1]},{item:'Aeonscale Bow',c:0.03,q:[1,1]},{item:'Aeonsteel Sword',c:0.03,q:[1,1]},{item:'Aeonweave Staff',c:0.025,q:[1,1]},{item:'Aeon Arrows',c:0.05,q:[25,50]},{item:'Aeonsteel Plate',c:0.02,q:[1,1]},{item:'Aeonsteel Helm',c:0.02,q:[1,1]},{item:'Aeonsteel Legs',c:0.02,q:[1,1]},{item:'Aeonsteel Shield',c:0.018,q:[1,1]},{item:'Aeonsteel Boots',c:0.018,q:[1,1]},{item:'Aeonsteel Gloves',c:0.018,q:[1,1]},{item:'Aeonsteel Ring',c:0.012,q:[1,1]},{item:'Aeonsteel Amulet',c:0.008,q:[1,1]},{item:'Aeonsteel Cape',c:0.012,q:[1,1]},{item:'Aeonscale Tunic',c:0.02,q:[1,1]},{item:'Aeonscale Hat',c:0.02,q:[1,1]},{item:'Aeonscale Pants',c:0.018,q:[1,1]},{item:'Aeonscale Boots',c:0.018,q:[1,1]},{item:'Aeonscale Gloves',c:0.018,q:[1,1]},{item:'Aeonscale Ring',c:0.012,q:[1,1]},{item:'Aeonscale Amulet',c:0.008,q:[1,1]},{item:'Aeonscale Cape',c:0.012,q:[1,1]},{item:'Aeonweave Robe',c:0.02,q:[1,1]},{item:'Aeonweave Hood',c:0.02,q:[1,1]},{item:'Aeonweave Pants',c:0.018,q:[1,1]},{item:'Aeonweave Boots',c:0.018,q:[1,1]},{item:'Aeonweave Gloves',c:0.018,q:[1,1]},{item:'Aeonweave Ring',c:0.012,q:[1,1]},{item:'Aeonweave Amulet',c:0.008,q:[1,1]},{item:'Aeonweave Cape',c:0.012,q:[1,1]},{item:'Aeonweave Wand',c:0.02,q:[1,1]},{item:'Aeonweave Tome',c:0.018,q:[1,1]},{item:'Wraith Essence',c:0.008,q:[1,1]}]}
   ],
-  
-  
+
   haunted:[
     {id:'h_chicken',name:'Haunted Chicken',level:5,hp:45,atk:6,str:7,def:3,xp:11,gold:[4,12],icon:'chicken',tint:'green',drops:[{item:'Feathers',c:1,q:[4,8]},{item:'Bones',c:1,q:[1,1]},{item:'Raw Chicken',c:1,q:[1,1]},{item:'Halloween Candy',c:0.1,q:[1,1]},{item:'Small Gathering Candy',c:0.00313,q:[1,1]},{item:'Small Processing Candy',c:0.00313,q:[1,1]},{item:'Small Combat Candy',c:0.00313,q:[1,1]},{item:'Small XP Candy',c:0.00313,q:[1,1]}]},
     {id:'h_spider',name:'Haunted Spider',level:20,hp:130,atk:24,str:28,def:13,xp:18,gold:[24,50],icon:'spider',tint:'purple',drops:[{item:'Bowstring',c:0.65,q:[1,3]},{item:'Venom',c:0.4,q:[1,2]},{item:'Coal',c:0.25,q:[1,3]},{item:'Halloween Candy',c:0.15,q:[1,1]},{item:'Small Gathering Candy',c:0.00313,q:[1,1]},{item:'Small Processing Candy',c:0.00313,q:[1,1]},{item:'Small Combat Candy',c:0.00313,q:[1,1]},{item:'Small XP Candy',c:0.00313,q:[1,1]}]},
@@ -533,12 +520,7 @@ const MONSTERS = {
     {id:'h_guardian',name:'Haunted Guardian',level:165,hp:98500,atk:3400,str:2120,def:1215,xp:19500,gold:[58000,93000],icon:'ruin_guardian',tint:'green',drops:[{item:'Ruin Bone',c:1,q:[2,5]},{item:'Relic Shard',c:0.35,q:[1,2]},{item:'Aeonite Ore',c:0.2,q:[1,2]},{item:'Aeon Scale',c:0.5,q:[1,3]},{item:'Halloween Candy',c:0.8,q:[5,8]},{item:'Grand Gathering Candy',c:0.00313,q:[1,1]},{item:'Grand Processing Candy',c:0.00313,q:[1,1]},{item:'Grand Combat Candy',c:0.00313,q:[1,1]},{item:'Grand XP Candy',c:0.00313,q:[1,1]}]},
     {id:'haunted_boss',name:'Haunted Relic Wraith',level:210,hp:300000,atk:7000,str:4300,def:2300,xp:62000,gold:[180000,290000],icon:'ruins_boss',tint:'boss',boss:true,drops:[{item:'Wraith Bone',c:1,q:[10,16]},{item:'Aeon Crystal',c:0.8,q:[5,10]},{item:'Relic Shard',c:1,q:[12,20]},{item:'Aeon Scale',c:0.6,q:[6,12]},{item:'Ruin Bone',c:0.7,q:[6,12]},{item:'Vital Essence',c:0.5,q:[4,8]},{item:'Aeonite Bar',c:0.05,q:[2,5]},{item:'Wraith Essence',c:0.016,q:[1,1]},{item:'Frozen Core',c:0.6,q:[6,12]},{item:'Halloween Candy',c:1,q:[20,30]},{item:'Grand Combat Candy',c:0.125,q:[1,1]},{item:'Grand Gathering Candy',c:0.04375,q:[1,1]},{item:'Grand Processing Candy',c:0.04375,q:[1,1]},{item:'Grand XP Candy',c:0.04375,q:[1,1]}]}
   ],
-  
-  
-  
-  
-  
-  
+
   winter: [
     {id:'x_chicken',name:'Jolly Chicken',level:10,hp:40,atk:8,str:10,def:0,hitPct:0.005,cutK:10,xp:0,gold:[0,0],icon:'xmas_chicken',tint:'xgreen',drops:[{item:'Snowflake',c:1,q:[4,6]},{item:'Christmas Gift',c:0.1,q:[1,1]},{item:'Sugar Cookies',c:0.6,q:[1,1]},{item:'Small Candy Cane',c:0.00313,q:[1,1]},{item:'Small Gingerbread',c:0.00313,q:[1,1]},{item:'Small Hot Cocoa',c:0.00313,q:[1,1]},{item:'Small Christmas Chocolate',c:0.00313,q:[1,1]},{item:'Small Coal',c:0.00313,q:[1,1]},{item:'Feathers',c:0.338,q:[4,8],zone:'meadow'},{item:'Hide',c:0.225,q:[1,2],zone:'meadow'},{item:'Iron Ore',c:0.0675,q:[1,2],zone:'meadow'}]},
     {id:'x_goblin',name:'Jolly Goblin',level:20,hp:130,atk:46,str:100,def:0,hitPct:0.05,cutK:88.5,xp:0,gold:[0,0],icon:'xmas_goblin',tint:'xred',drops:[{item:'Snowflake',c:1,q:[6,9]},{item:'Christmas Gift',c:0.15,q:[1,1]},{item:'Sugar Cookies',c:0.9,q:[1,1]},{item:'Small Candy Cane',c:0.00313,q:[1,1]},{item:'Small Gingerbread',c:0.00313,q:[1,1]},{item:'Small Hot Cocoa',c:0.00313,q:[1,1]},{item:'Small Christmas Chocolate',c:0.00313,q:[1,1]},{item:'Small Coal',c:0.00313,q:[1,1]},{item:'Wolf Pelt',c:0.224,q:[1,2],zone:'forest'},{item:'Bowstring',c:0.251,q:[1,3],zone:'forest'},{item:'Coal',c:0.0853,q:[1,3],zone:'forest'}]},
@@ -561,8 +543,7 @@ const ZONES = {
   frostlands:{id:'frostlands',name:'Frozen Wastes',level:101,cost:1000000,bossId:'frost_boss',requires:'volcano'},
   abyssal:{id:'abyssal',name:'Abyssal Depths',level:130,cost:5000000,bossId:'abyssal_boss',requires:'frostlands'},
   ruins:{id:'ruins',name:'The Drowned Ruins',level:145,cost:15000000,bossId:'ruins_boss',requires:'abyssal'},
-  
-  
+
   haunted:{id:'haunted',name:'Haunted Hollow',level:1,cost:0,event:'halloween'},
   
   winter:{id:'winter',name:'Winter Wonderland',level:1,cost:0,event:'christmas'}
@@ -750,9 +731,7 @@ const EVENT_PETS = [
   
   {name:'Snowman', icon:'snowman', desc:'+12% DEF (min +240), +15 HP per tick, +10% Warmth',
    bonus:{def_pct:0.12, min:{def:240}, hp_per_tick:15, xmas_warmth:0.10}, eventOnly:true},
-  
-  
-  
+
   {name:'Elf', icon:'elf', desc:'+20% Snowflakes, food heals 25% more, +10% Cheer',
    bonus:{snowflakes:0.20, food_heal:0.25, xmas_cheer:0.10}, eventOnly:true},
   {name:'White Bear', icon:'bearpremium', desc:'+5% STR, RNG, MAG (min +100)',
@@ -799,9 +778,7 @@ const EVENT_PETS = [
    bonus:{tool_speed:0.10, production_speed:0.10}, cost:{gold:0}, iapOnly:true},
   {name:'Royal Slime', icon:'royal_slime', desc:'+6% STR, RNG, MAG (min +120), +15 HP per tick',
    bonus:{str_pct:0.06, rng_pct:0.06, mag_pct:0.06, min:{str:120, rng:120, mag:120}, hp_per_tick:15}, cost:{gold:0}, iapOnly:true},
-  
-  
-  
+
   {name:'Golden Polar Bear', icon:'golden_polar_bear', desc:'+8% minimum hit, +15% boss damage',
    bonus:{min_hit:0.08, boss_dmg:0.15}, cost:{gold:200000000}, after:{ev:'christmas', y:2026}},
   {name:'Aurora Polar Bear', icon:'aurora_polar_bear', desc:'+8% minimum hit, +15% boss damage',
@@ -832,28 +809,22 @@ const BOSS_PETS = [
   {name:'Relic Wraith Pet', id:'relic_wraith_pet', icon:'relic_wraith_pet',
    desc:'+20% DEF, +3% LS, +30 HP/tick', lore:'A guardian spirit that held its post long after everyone it protected was gone. At your side, it finally remembers what it was for.', bonus:{def_pct:0.20,lifesteal:0.03,hp_per_tick:30}, bossId:'ruins_boss', dropChance:0.00001,
    recolor:{name:'Mutated Relic Wraith Pet', icon:'relic_wraith_pet_1'}},
-  
-  
+
   {name:'Pokoli', id:'haunted_ghost', icon:'ghost_pet',
    desc:'+25% passive Halloween Candy, +2% LS, +15 HP/tick', lore:'It used to do something with trains... probably.', bonus:{halloween_candy:0.25,lifesteal:0.02,hp_per_tick:15}, bossId:'haunted_boss', dropChance:0.01},
-  
-  
+
   {name:'Polar Bear', id:'winter_polar_bear', icon:'polar_bear',
    desc:'+8% minimum hit, +15% boss damage', lore:'It has never once felt the cold.', bonus:{min_hit:0.08, boss_dmg:0.15}, bossId:'winter_boss', dropChance:1/5000,
    
    recolor:{name:'Ice Polar Bear', icon:'ice_polar_bear', desc:'Carved from winter ice', chance:1/20000, color:'var(--tx-60a5fa,#60a5fa)'}},
-  
-  
-  
+
   {name:'Reindeer', id:'winter_reindeer', icon:'reindeer',
    desc:'+25% passive Christmas Gifts, -20% Walk Time, +15 HP/tick', lore:'It knows the way to every rooftop.', bonus:{christmas_gifts:0.25,walk_speed:0.20,hp_per_tick:15}, bossId:'winter_boss', dropChance:0,
    recolor:{name:'Ice Reindeer', icon:'ice_reindeer', desc:'Its hooves ring like glass', chance:1/20000, color:'var(--tx-60a5fa,#60a5fa)'}},
   
   {name:'Vampire Lord Pet', id:'vampire_lord_pet', icon:'vampire_lord_pet',
    desc:'+25% ATK & STR, +5% LS', lore:'A sliver of Ashlyn\'s power.', bonus:{atk_pct:0.25,str_pct:0.25,lifesteal:0.05}, bossId:'world_boss_ashlyn', dropChance:0},
-  
-  
-  
+
   {name:'Elder Treant Pet', id:'treant_pet', icon:'treant_pet', skill:'woodcutting',
    desc:'+25% Woodcutting Speed, 2x Bird Nests, 10% chance for 3x Logs', lore:'A seed that remembers the oldest tree.', bonus:{skill_speed:0.25, treasure_find:1, wc_triple:0.10}, bossId:'skill_boss_treant', dropChance:0},
   {name:'Kraken Pet', id:'kraken_pet', icon:'kraken_pet', skill:'fishing',
@@ -961,9 +932,7 @@ const TOME_UNLOCKED_PRAYERS = [
   {id:'abyssal_pact', name:'Abyssal Pact', level:1, desc:'+30% ATK/STR/RNG/MAG, +5% LS, <span style="color:var(--tx-f87171,#f87171)">-25%</span> DR', effect:{atk:0.30, str:0.30, rng:0.30, mag:0.30, lifesteal:0.05, dmg_increase:0.25}},
   {id:'knights_vow', name:"Knight's Vow", level:1, desc:'+35% DEF, +35% DR', effect:{def:0.35, dmg_reduction:0.35}},
   {id:'wraith_pact', name:'Wraith Pact', level:1, desc:'+8% LS, +30 HP/tick', effect:{lifesteal:0.08, hp_regen:30}},
-  
-  
-  
+
   {id:'winters_grace', name:"Winter's Grace", level:1, winter:true, desc:"+10% Drop Rate, -10% Walk Time, and in Winter Wonderland +10% Warmth, +10% Cheer, ice pets twice as likely", effect:{luck:0.10, walk:0.10, xmas_warmth:0.10, xmas_cheer:0.10, ice_pets:1}}
 ];
 const BESTIARY_TIERS = [
@@ -982,27 +951,23 @@ const WORLD_BOSS = {
   id:'world_boss_ashlyn', name:'Vampire Lord Ashlyn',
   img:'Assets/WB/vampirelord.png', color:'#dc2626',
   attemptsPerWeek:5, attemptTicks:200,   
-  
-  
-  
-  
+
   hp:20000000000,
   milestones:[0.025,0.075,0.15,0.25,0.5,1],
   gearDropChance:0.004, petDropChance:0.005,   
   keyDropChance:0.05,                    
   gearMinRarity:14,                      
   weekDmgCap:100000000,                  
-  
-  
-  
-  
+
   cacheMinChance:0.05,
   cacheMaxChance:0.90,                   
   gearWeapons:["Ashlyn's Greatsword","Ashlyn's Longbow","Ashlyn's Staff"],
   
   gearMelee:["Ashlyn's Cuirass","Ashlyn's Greaves","Ashlyn's Gauntlets","Ashlyn's Boots"],
   gearRanged:["Ashlyn's Jerkin","Ashlyn's Chaps","Ashlyn's Bracers","Ashlyn's Hunting Boots"],
-  gearMagic:["Ashlyn's Robe","Ashlyn's Silk Pants","Ashlyn's Silk Gloves","Ashlyn's Silk Boots"]
+  gearMagic:["Ashlyn's Robe","Ashlyn's Silk Pants","Ashlyn's Silk Gloves","Ashlyn's Silk Boots"],
+
+  gearAccessories:["Ashlyn's Ring","Ashlyn's Amulet"]
 };
 const ASHLYN_CHEST_SIZES = [
   {suffix:'Minor',  upTo:650000, minRarity:10},    
@@ -1055,8 +1020,7 @@ const FORGE_MATERIAL_TIER = {
   'Relic Crown':9,'Aeon Arrows':9,
   "Hunter's":9,"Alpha Hunter's":9,   
   'Tidegrave':9,'Wraithpiercer':9,'Relicbrand Staff':9,
-  
-  
+
   'Wraith Quiver':9,'Wraith Sigil':9,'Wraith Rune':9,
   
   "Ashlyn's":9,
@@ -1116,6 +1080,8 @@ const PNG_ICONS = {
   ashlyn_silk_pants: {path: 'wb', file: 'vampiremagepants.png'},
   ashlyn_silk_gloves: {path: 'wb', file: 'vampiremagegloves.png'},
   ashlyn_silk_boots: {path: 'wb', file: 'vampiremageboots.png'},
+  ashlyn_ring:       {path: 'wb', file: 'vampirering.png'},
+  ashlyn_amulet:     {path: 'wb', file: 'vampireamulet.png'},
   
   treants_chest: {path: 'swb', file: 'treantchest.png'},
   krakens_chest: {path: 'swb', file: 'krakenchest.png'},
@@ -1394,8 +1360,7 @@ const PNG_ICONS = {
   ice_golem: {path: 'monsters', file: 'frostlands/glacialgolem.png'},
   ice_lich: {path: 'monsters', file: 'frostlands/frozenlich.png'},
   boss_frost: {path: 'monsters', file: 'frostlands/frozenoverlord.png'},
-  
-  
+
   helmet_copper: {path: 'armor', file: 'helmet_copper.png'},
   platebody_copper: {path: 'armor', file: 'platebody_copper.png'},
   platelegs_copper: {path: 'armor', file: 'platelegs_copper.png'},
@@ -1757,8 +1722,7 @@ const PNG_ICONS = {
   abyssweave_amulet: {path: 'armor', file: 'abyssweave_amulet.png'},
   abyssweave_cape: {path: 'armor', file: 'cape_abyssweave.png'},
   abyssal_crown: {path: 'armor', file: 'abyssal_crown.png'},
-  
-  
+
   na_boots: {path: 'armor', file: 'na_boots.png'},
   na_gloves: {path: 'armor', file: 'na_gloves.png'},
   
@@ -1917,8 +1881,7 @@ const SVG = {
   shop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
   account: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>`,
   tools: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4" stroke-linecap="round"/></svg>`,
-  
-  
+
   axe: `<svg viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="10" fill="#8B4513"/><rect x="2" y="3" width="5" height="2" fill="#A0A0A0"/><rect x="1" y="4" width="2" height="3" fill="#C0C0C0"/></svg>`,
   pick: `<svg viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="9" fill="#8B4513"/><path d="M2,14 L8,10 L14,14 L14,12 L8,8 L2,12 Z" fill="#707070"/><path d="M3,13 L8,9.5 L13,13" stroke="#909090" stroke-width="1" fill="none"/></svg>`,
   fish: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="3" fill="#4682B4"/><polygon points="13,8 15,6 15,10" fill="#4682B4"/><circle cx="5" cy="7" r="1" fill="#000"/></svg>`,
@@ -1932,8 +1895,7 @@ const SVG = {
   magic: `<svg viewBox="0 0 16 16"><polygon points="8,1 9,6 14,6 10,9 12,14 8,11 4,14 6,9 2,6 7,6" fill="#9400D3"/></svg>`,
   prayer: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="3" rx="5" ry="2" fill="none" stroke="#FFD700" stroke-width="1.5"/><ellipse cx="8" cy="2.5" rx="4" ry="1.5" fill="none" stroke="#FFF8DC" stroke-width="0.5"/><path d="M6,6 L8,14 L10,6" fill="#A78BFA"/><path d="M6,6 Q8,8 10,6" fill="#A78BFA"/><circle cx="8" cy="7" r="1" fill="#D4B8FF"/></svg>`,
   potion: `<svg viewBox="0 0 16 16"><rect x="6" y="1" width="4" height="2" fill="#5A2D5A"/><path d="M6,3 L5,5 L5,12 Q8,14 11,12 L11,5 L10,3 Z" fill="#3A1E3A" stroke="#8C7C8C" stroke-width="0.7" stroke-linejoin="round"/><path d="M6,5 L6,11 Q8,12.5 10,11 L10,5 Z" fill="#A93FA5"/><rect x="6.35" y="5.6" width="0.5" height="4.4" fill="#FFFFFF" opacity="0.22"/><circle cx="7.1" cy="7.6" r="0.42" fill="#FFF" opacity="0.7"/><circle cx="9" cy="9.1" r="0.32" fill="#FFF" opacity="0.7"/></svg>`,
-  
-  
+
   chicken: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="9" rx="4" ry="3" fill="#F5F5DC"/><circle cx="8" cy="6" r="3" fill="#F5F5DC"/><rect x="7" y="8" width="2" height="1" fill="#FF6347"/><polygon points="8,4 7,3 9,3" fill="#DC143C"/><circle cx="7" cy="5" r="0.5" fill="#000"/></svg>`,
   rat: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="9" rx="4" ry="3" fill="#696969"/><circle cx="6" cy="7" r="2" fill="#696969"/><circle cx="5" cy="6" r="1" fill="#000"/><rect x="12" y="9" width="3" height="1" fill="#808080"/></svg>`,
   cow: `<svg viewBox="0 0 16 16"><rect x="4" y="6" width="8" height="6" fill="#F5F5DC"/><rect x="3" y="5" width="2" height="3" fill="#8B4513"/><rect x="11" y="5" width="2" height="3" fill="#8B4513"/><rect x="5" y="12" width="2" height="2" fill="#654321"/><rect x="9" y="12" width="2" height="2" fill="#654321"/><circle cx="6" cy="8" r="1" fill="#000"/><circle cx="10" cy="8" r="1" fill="#000"/></svg>`,
@@ -1956,14 +1918,12 @@ const SVG = {
   infernal: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#4B0000"/><polygon points="4,5 3,1 5,4" fill="#8B0000"/><polygon points="12,5 13,1 11,4" fill="#8B0000"/><circle cx="6" cy="7" r="1.5" fill="#FF4500"/><circle cx="10" cy="7" r="1.5" fill="#FF4500"/><rect x="6" y="10" width="4" height="2" fill="#FFD700"/></svg>`,
   fire_elem: `<svg viewBox="0 0 16 16"><polygon points="8,1 11,5 13,4 11,8 14,10 10,10 11,14 8,11 5,14 6,10 2,10 5,8 3,4 5,5" fill="#FF4500"/><polygon points="8,4 10,7 9,10 8,8 7,10 6,7" fill="#FFD700"/></svg>`,
   lava_golem: `<svg viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" fill="#4a2a1a"/><rect x="5" y="5" width="2" height="2" fill="#FF4500"/><rect x="9" y="5" width="2" height="2" fill="#FF4500"/><rect x="6" y="9" width="4" height="2" fill="#FF6347"/><rect x="3" y="12" width="3" height="2" fill="#3a1a0a"/><rect x="10" y="12" width="3" height="2" fill="#3a1a0a"/></svg>`,
-  
- 
+
   arrow_shafts: `<svg viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="14" fill="#8B4513"/><rect x="6" y="1" width="1" height="14" fill="#A0522D"/><polygon points="8,1 6,3 10,3" fill="#654321"/></svg>`,
   demon_ash: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0c0a0a" d="M7 6h2v1H7zM6 7h1v1H6zM9 7h1v1H9zM5 8h1v1H5zM10 8h1v1H10zM4 9h1v1H4zM11 9h1v1H11zM3 10h1v1H3zM12 10h1v1H12zM2 11h1v1H2zM13 11h1v1H13zM1 12h1v1H1zM14 12h1v1H14zM2 13h12v1H2z"/><path fill="#5e5454" d="M7 7h2v1H7zM6 8h2v1H6zM5 9h3v1H5zM4 10h2v1H4zM3 11h1v1H3zM2 12h1v1H2z"/><path fill="#ffb04a" d="M8 8h1v1H8z"/><path fill="#443c3c" d="M9 8h1v1H9zM8 9h1v1H8zM10 9h1v1H10zM6 10h1v1H6zM8 10h2v1H8zM4 11h5v1H4zM3 12h2v1H3zM6 12h1v1H6z"/><path fill="#ff5a2a" d="M9 9h1v1H9zM7 10h1v1H7zM10 11h1v1H10zM5 12h1v1H5z"/><path fill="#2e2828" d="M10 10h2v1H10zM9 11h1v1H9zM11 11h2v1H11zM7 12h4v1H7z"/><path fill="#1e1a1a" d="M11 12h3v1H11z"/></svg>`,
   ancient_seed: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1e1408" d="M9 1h2v1H9zM7 2h2v1H7zM11 2h1v1H11zM6 3h1v1H6zM9 3h2v1H9zM5 4h3v1H5zM9 4h2v1H9zM4 5h1v1H4zM11 5h1v1H11zM3 6h1v1H3zM12 6h1v1H12zM3 7h1v1H3zM12 7h1v1H12zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM4 12h1v1H4zM11 12h1v1H11zM5 13h1v1H5zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#6ad44a" d="M9 2h2v1H9zM7 3h2v1H7z"/><path fill="#3a8a2a" d="M8 4h1v1H8z"/><path fill="#d8aa6a" d="M5 5h4v1H5zM4 6h4v1H4zM4 7h2v1H4z"/><path fill="#b88a4c" d="M9 5h2v1H9zM8 6h3v1H8zM6 7h4v1H6zM4 8h4v1H4zM4 9h1v1H4zM6 9h1v1H6zM4 10h1v1H4z"/><path fill="#9a6c36" d="M11 6h1v1H11zM10 7h2v1H10zM8 8h4v1H8zM7 9h3v1H7zM5 10h1v1H5zM4 11h4v1H4zM5 12h1v1H5z"/><path fill="#7a5226" d="M5 9h1v1H5zM10 9h2v1H10zM6 10h6v1H6zM8 11h3v1H8zM6 12h4v1H6zM6 13h2v1H6z"/><path fill="#5a3a18" d="M11 11h1v1H11zM10 12h1v1H10zM8 13h2v1H8z"/></svg>`,
   empty_vial: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#141018" d="M7 1h2v1H7zM6 2h1v1H6zM9 2h1v1H9zM6 3h1v1H6zM9 3h1v1H9zM5 4h1v1H5zM10 4h1v1H10zM5 5h1v1H5zM10 5h1v1H10zM4 6h1v1H4zM11 6h1v1H11zM4 7h1v1H4zM11 7h1v1H11zM4 8h1v1H4zM11 8h1v1H11zM4 9h1v1H4zM11 9h1v1H11zM4 10h1v1H4zM11 10h1v1H11zM4 11h1v1H4zM11 11h1v1H11zM5 12h1v1H5zM10 12h1v1H10zM6 13h4v1H6z"/><path fill="#9a6a3c" d="M7 2h1v1H7z"/><path fill="#6a4424" d="M8 2h1v1H8zM7 3h2v1H7z"/><path fill="#5c6a7c" d="M6 4h4v1H6zM7 5h3v1H7zM6 6h4v1H6zM6 7h4v1H6zM6 8h4v1H6zM5 9h5v1H5zM5 10h5v1H5zM6 11h3v1H6z"/><path fill="#f2f8ff" d="M6 5h1v1H6zM5 6h1v1H5zM5 7h1v1H5z"/><path fill="#46525f" d="M10 6h1v1H10zM10 7h1v1H10zM10 8h1v1H10zM10 9h1v1H10zM10 10h1v1H10zM5 11h1v1H5zM9 11h2v1H9zM6 12h4v1H6z"/><path fill="#aab8c8" d="M5 8h1v1H5z"/></svg>`,
-  
-  
+
   raw_minnow: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18222e" d="M6 4h3v1H6zM5 5h1v1H5zM9 5h1v1H9zM14 5h1v1H14zM3 6h2v1H3zM9 6h2v1H9zM13 6h1v1H13zM15 6h1v1H15zM2 7h1v1H2zM11 7h2v1H11zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM2 10h1v1H2zM9 10h4v1H9zM14 10h1v1H14zM3 11h3v1H3zM8 11h1v1H8zM13 11h1v1H13zM15 11h1v1H15zM6 12h2v1H6zM14 12h1v1H14z"/><path fill="#7d97ab" d="M6 5h3v1H6zM14 6h1v1H14zM13 7h1v1H13zM12 8h2v1H12zM12 9h2v1H12zM13 10h1v1H13zM6 11h2v1H6zM14 11h1v1H14z"/><path fill="#5b7488" d="M5 6h4v1H5zM4 7h1v1H4zM9 7h2v1H9zM2 8h1v1H2z"/><path fill="#0e141b" d="M3 7h1v1H3z"/><path fill="#8ea8bc" d="M5 7h4v1H5z"/><path fill="#3a4c5c" d="M3 8h9v1H3z"/><path fill="#e2ecf3" d="M2 9h1v1H2zM5 9h7v1H5zM3 10h6v1H3z"/><path fill="#b8cbd8" d="M3 9h2v1H3z"/></svg>`,
   raw_perch: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18220e" d="M6 2h1v1H6zM8 2h1v1H8zM5 3h1v1H5zM7 3h1v1H7zM9 3h1v1H9zM4 4h1v1H4zM9 4h1v1H9zM4 5h1v1H4zM10 5h1v1H10zM14 5h1v1H14zM3 6h1v1H3zM10 6h1v1H10zM13 6h1v1H13zM15 6h1v1H15zM2 7h1v1H2zM11 7h2v1H11zM15 7h1v1H15zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM2 10h1v1H2zM10 10h3v1H10zM15 10h1v1H15zM3 11h1v1H3zM8 11h1v1H8zM11 11h1v1H11zM13 11h1v1H13zM15 11h1v1H15zM4 12h1v1H4zM7 12h1v1H7zM9 12h2v1H9zM14 12h1v1H14zM5 13h2v1H5z"/><path fill="#2f4016" d="M6 3h1v1H6zM8 3h1v1H8zM5 4h4v1H5zM9 5h1v1H9z"/><path fill="#2c3a14" d="M5 5h1v1H5zM7 5h1v1H7zM5 6h1v1H5zM7 6h1v1H7zM9 6h1v1H9zM5 7h1v1H5zM7 7h1v1H7zM9 7h1v1H9zM5 8h1v1H5zM7 8h1v1H7zM9 8h1v1H9zM5 9h1v1H5zM7 9h1v1H7z"/><path fill="#56702a" d="M6 5h1v1H6zM8 5h1v1H8zM4 6h1v1H4zM6 6h1v1H6zM8 6h1v1H8zM3 7h2v1H3zM10 7h1v1H10zM2 8h1v1H2zM11 8h1v1H11z"/><path fill="#7a9a34" d="M14 6h1v1H14zM13 7h2v1H13zM12 8h2v1H12zM12 9h2v1H12zM13 10h2v1H13zM14 11h1v1H14z"/><path fill="#8ba23c" d="M6 7h1v1H6zM8 7h1v1H8zM4 8h1v1H4z"/><path fill="#0d1208" d="M3 8h1v1H3z"/><path fill="#b9c35a" d="M6 8h1v1H6zM8 8h1v1H8zM10 8h1v1H10zM3 9h2v1H3zM6 9h1v1H6z"/><path fill="#e8e2a0" d="M2 9h1v1H2zM8 9h4v1H8zM3 10h7v1H3zM4 11h4v1H4z"/><path fill="#e2783a" d="M9 11h2v1H9zM5 12h2v1H5z"/></svg>`,
   raw_salmon: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a1418" d="M7 3h1v1H7zM6 4h1v1H6zM8 4h1v1H8zM4 5h2v1H4zM8 5h3v1H8zM14 5h1v1H14zM2 6h2v1H2zM11 6h1v1H11zM13 6h1v1H13zM15 6h1v1H15zM1 7h1v1H1zM11 7h2v1H11zM14 7h1v1H14zM0 8h1v1H0zM14 8h1v1H14zM0 9h1v1H0zM14 9h1v1H14zM0 10h1v1H0zM2 10h1v1H2zM9 10h4v1H9zM14 10h1v1H14zM1 11h1v1H1zM3 11h6v1H3zM13 11h1v1H13zM15 11h1v1H15zM14 12h1v1H14z"/><path fill="#8e7a84" d="M7 4h1v1H7zM6 5h2v1H6zM10 6h1v1H10zM14 6h1v1H14zM13 7h1v1H13zM12 8h2v1H12zM12 9h2v1H12zM13 10h1v1H13zM14 11h1v1H14z"/><path fill="#6f8496" d="M4 6h2v1H4zM7 6h2v1H7zM2 7h2v1H2zM5 7h3v1H5zM9 7h2v1H9zM1 8h1v1H1zM11 8h1v1H11z"/><path fill="#2a1a1c" d="M6 6h1v1H6zM9 6h1v1H9zM4 7h1v1H4zM8 7h1v1H8z"/><path fill="#c3c4cc" d="M2 8h1v1H2zM4 8h7v1H4z"/><path fill="#160a0c" d="M3 8h1v1H3z"/><path fill="#f8d8cc" d="M1 9h2v1H1zM9 9h3v1H9zM3 10h6v1H3z"/><path fill="#ec9a8c" d="M3 9h6v1H3zM1 10h1v1H1z"/></svg>`,
@@ -1975,8 +1935,7 @@ const SVG = {
   raw_anglerfish: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#120e0b" d="M3 2h3v1H3zM2 3h1v1H2zM6 3h1v1H6zM1 4h1v1H1zM3 4h3v1H3zM7 4h1v1H7zM0 5h1v1H0zM3 5h3v1H3zM7 5h1v1H7zM13 5h1v1H13zM1 6h3v1H1zM8 6h2v1H8zM12 6h1v1H12zM14 6h1v1H14zM2 7h1v1H2zM10 7h2v1H10zM13 7h1v1H13zM1 8h1v1H1zM13 8h1v1H13zM1 9h1v1H1zM13 9h1v1H13zM1 10h1v1H1zM11 10h1v1H11zM13 10h1v1H13zM1 11h1v1H1zM10 11h1v1H10zM12 11h1v1H12zM14 11h1v1H14zM2 12h1v1H2zM8 12h2v1H8zM13 12h1v1H13zM3 13h5v1H3z"/><path fill="#6e5e4c" d="M3 3h3v1H3zM2 4h1v1H2zM6 4h1v1H6zM6 5h1v1H6z"/><path fill="#ffe58a" d="M1 5h2v1H1z"/><path fill="#2e2620" d="M4 6h4v1H4zM3 7h7v1H3zM2 8h2v1H2zM10 8h1v1H10z"/><path fill="#3a3029" d="M13 6h1v1H13zM12 7h1v1H12zM11 8h2v1H11zM11 9h2v1H11zM12 10h1v1H12zM13 11h1v1H13z"/><path fill="#4a3e34" d="M4 8h1v1H4zM6 8h4v1H6zM3 9h1v1H3z"/><path fill="#ffd84a" d="M5 8h1v1H5z"/><path fill="#f2ead8" d="M2 9h1v1H2zM4 9h1v1H4zM3 11h1v1H3zM5 11h1v1H5z"/><path fill="#625446" d="M5 9h6v1H5zM6 10h2v1H6z"/><path fill="#1a0a08" d="M2 10h4v1H2z"/><path fill="#7e6e5c" d="M8 10h3v1H8zM2 11h1v1H2zM4 11h1v1H4zM6 11h4v1H6zM3 12h5v1H3z"/></svg>`,
   raw_kraken: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a0808" d="M5 1h6v1H5zM4 2h1v1H4zM11 2h1v1H11zM3 3h1v1H3zM12 3h1v1H12zM3 4h1v1H3zM12 4h1v1H12zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM4 7h1v1H4zM11 7h1v1H11zM3 8h1v1H3zM7 8h1v1H7zM12 8h1v1H12zM2 9h1v1H2zM4 9h1v1H4zM6 9h1v1H6zM8 9h1v1H8zM10 9h1v1H10zM12 9h2v1H12zM2 10h1v1H2zM5 10h1v1H5zM7 10h2v1H7zM10 10h2v1H10zM1 11h2v1H1zM4 11h1v1H4zM7 11h2v1H7zM10 11h1v1H10zM12 11h1v1H12zM1 12h1v1H1zM4 12h2v1H4zM7 12h1v1H7zM11 12h2v1H11z"/><path fill="#d0584a" d="M5 2h2v1H5zM4 3h1v1H4z"/><path fill="#a42828" d="M7 2h4v1H7zM5 3h6v1H5zM4 4h7v1H4zM6 5h3v1H6zM4 6h7v1H4zM6 7h4v1H6zM4 8h2v1H4zM8 8h1v1H8zM11 8h1v1H11zM3 9h1v1H3zM5 9h1v1H5zM7 9h1v1H7zM9 9h1v1H9zM11 9h1v1H11zM3 10h1v1H3zM6 10h1v1H6zM9 10h1v1H9zM12 10h1v1H12zM5 11h1v1H5zM11 11h1v1H11z"/><path fill="#6a1414" d="M11 3h1v1H11zM11 4h1v1H11zM11 5h1v1H11zM11 6h1v1H11zM5 7h1v1H5zM10 7h1v1H10zM6 8h1v1H6zM9 8h2v1H9z"/><path fill="#f6e0d8" d="M4 5h1v1H4zM9 5h1v1H9z"/><path fill="#1a0606" d="M5 5h1v1H5zM10 5h1v1H10z"/></svg>`,
   raw_frozen_tuna: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0e2236" d="M6 3h2v1H6zM14 3h1v1H14zM4 4h2v1H4zM8 4h2v1H8zM13 4h1v1H13zM15 4h1v1H15zM3 5h1v1H3zM10 5h1v1H10zM13 5h1v1H13zM15 5h1v1H15zM2 6h1v1H2zM11 6h2v1H11zM14 6h1v1H14zM1 7h1v1H1zM11 7h1v1H11zM13 7h1v1H13zM0 8h1v1H0zM13 8h1v1H13zM0 9h1v1H0zM11 9h1v1H11zM13 9h1v1H13zM1 10h1v1H1zM10 10h1v1H10zM12 10h1v1H12zM14 10h1v1H14zM2 11h1v1H2zM8 11h2v1H8zM11 11h1v1H11zM13 11h1v1H13zM15 11h1v1H15zM3 12h6v1H3zM10 12h1v1H10zM13 12h1v1H13zM15 12h1v1H15zM9 13h1v1H9zM14 13h1v1H14z"/><path fill="#f4fbff" d="M6 4h1v1H6zM4 5h5v1H4zM3 6h2v1H3zM8 6h2v1H8zM2 7h1v1H2z"/><path fill="#245a80" d="M7 4h1v1H7zM9 5h1v1H9zM10 6h1v1H10zM10 11h1v1H10zM9 12h1v1H9z"/><path fill="#3a7ca6" d="M14 4h1v1H14zM14 5h1v1H14zM13 6h1v1H13zM12 7h1v1H12zM12 8h1v1H12zM12 9h1v1H12zM13 10h1v1H13zM14 11h1v1H14zM14 12h1v1H14z"/><path fill="#2f6a92" d="M5 6h3v1H5zM3 7h2v1H3zM10 7h1v1H10zM1 8h1v1H1z"/><path fill="#4f92ba" d="M5 7h5v1H5zM2 8h1v1H2zM4 8h1v1H4z"/><path fill="#081624" d="M3 8h1v1H3z"/><path fill="#86c0dc" d="M5 8h7v1H5zM2 9h6v1H2z"/><path fill="#d6eef8" d="M1 9h1v1H1zM8 9h3v1H8zM2 10h8v1H2zM3 11h5v1H3z"/></svg>`,
-  
-  
+
   cooked_minnow: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#331d11" d="M6 4h3v1H6zM5 5h1v1H5zM9 5h1v1H9zM14 5h1v1H14zM3 6h2v1H3zM9 6h2v1H9zM13 6h1v1H13zM15 6h1v1H15zM2 7h1v1H2zM11 7h2v1H11zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM2 10h1v1H2zM9 10h4v1H9zM14 10h1v1H14zM3 11h3v1H3zM8 11h1v1H8zM13 11h1v1H13zM15 11h1v1H15zM6 12h2v1H6zM14 12h1v1H14z"/><path fill="#a07c55" d="M6 5h3v1H6zM14 6h1v1H14zM13 7h1v1H13zM12 8h2v1H12zM12 9h2v1H12zM13 10h1v1H13zM6 11h2v1H6zM14 11h1v1H14z"/><path fill="#957149" d="M5 6h4v1H5zM4 7h1v1H4zM9 7h2v1H9zM2 8h1v1H2z"/><path fill="#f2e6d0" d="M3 7h1v1H3z"/><path fill="#4a2410" d="M5 7h1v1H5zM8 7h1v1H8zM6 8h1v1H6zM9 8h1v1H9zM7 9h1v1H7zM10 9h1v1H10z"/><path fill="#be9e70" d="M6 7h2v1H6z"/><path fill="#66472e" d="M3 8h3v1H3zM7 8h2v1H7zM10 8h2v1H10z"/><path fill="#e9d4aa" d="M2 9h1v1H2zM5 9h2v1H5zM8 9h2v1H8zM11 9h1v1H11zM3 10h6v1H3z"/><path fill="#cbaa79" d="M3 9h2v1H3z"/></svg>`,
   cooked_perch: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#331d0b" d="M6 2h1v1H6zM8 2h1v1H8zM5 3h1v1H5zM7 3h1v1H7zM9 3h1v1H9zM4 4h1v1H4zM9 4h1v1H9zM4 5h1v1H4zM10 5h1v1H10zM14 5h1v1H14zM3 6h1v1H3zM10 6h1v1H10zM13 6h1v1H13zM15 6h1v1H15zM2 7h1v1H2zM11 7h2v1H11zM15 7h1v1H15zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM2 10h1v1H2zM10 10h3v1H10zM15 10h1v1H15zM3 11h1v1H3zM8 11h1v1H8zM11 11h1v1H11zM13 11h1v1H13zM15 11h1v1H15zM4 12h1v1H4zM7 12h1v1H7zM9 12h2v1H9zM14 12h1v1H14zM5 13h2v1H5z"/><path fill="#624317" d="M6 3h1v1H6zM8 3h1v1H8zM5 4h4v1H5zM9 5h1v1H9z"/><path fill="#36260d" d="M5 5h1v1H5zM7 5h1v1H7zM5 6h1v1H5zM7 6h1v1H7zM9 6h1v1H9zM7 7h1v1H7zM9 7h1v1H9zM5 8h1v1H5zM7 8h1v1H7zM5 9h1v1H5z"/><path fill="#6e521e" d="M6 5h1v1H6zM8 5h1v1H8zM4 6h1v1H4zM6 6h1v1H6zM8 6h1v1H8zM3 7h2v1H3zM10 7h1v1H10zM2 8h1v1H2zM11 8h1v1H11z"/><path fill="#9f7d2f" d="M14 6h1v1H14zM13 7h2v1H13zM12 8h2v1H12zM12 9h2v1H12zM13 10h2v1H13zM14 11h1v1H14z"/><path fill="#4a2410" d="M5 7h1v1H5zM8 7h1v1H8zM6 8h1v1H6zM9 8h1v1H9zM7 9h1v1H7zM10 9h1v1H10z"/><path fill="#a48031" d="M6 7h1v1H6zM4 8h1v1H4z"/><path fill="#f2e6d0" d="M3 8h1v1H3z"/><path fill="#cba750" d="M8 8h1v1H8zM10 8h1v1H10zM3 9h2v1H3zM6 9h1v1H6z"/><path fill="#ebd090" d="M2 9h1v1H2zM8 9h2v1H8zM11 9h1v1H11zM3 10h7v1H3zM4 11h4v1H4z"/><path fill="#c07330" d="M9 11h2v1H9zM5 12h2v1H5z"/></svg>`,
   cooked_salmon: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#371a0d" d="M7 3h1v1H7zM6 4h1v1H6zM8 4h1v1H8zM4 5h2v1H4zM8 5h3v1H8zM14 5h1v1H14zM2 6h2v1H2zM11 6h1v1H11zM13 6h1v1H13zM15 6h1v1H15zM1 7h1v1H1zM11 7h2v1H11zM14 7h1v1H14zM0 8h1v1H0zM14 8h1v1H14zM0 9h1v1H0zM14 9h1v1H14zM0 10h1v1H0zM2 10h1v1H2zM9 10h4v1H9zM14 10h1v1H14zM1 11h1v1H1zM3 11h6v1H3zM13 11h1v1H13zM15 11h1v1H15zM14 12h1v1H14z"/><path fill="#a57348" d="M7 4h1v1H7zM6 5h2v1H6zM10 6h1v1H10zM14 6h1v1H14zM13 7h1v1H13zM12 8h2v1H12zM12 9h2v1H12zM13 10h1v1H13zM14 11h1v1H14z"/><path fill="#9b764e" d="M4 6h2v1H4zM7 6h2v1H7zM2 7h2v1H2zM6 7h2v1H6zM9 7h2v1H9zM1 8h1v1H1zM11 8h1v1H11z"/><path fill="#351b10" d="M6 6h1v1H6zM9 6h1v1H9zM4 7h1v1H4z"/><path fill="#4a2410" d="M5 7h1v1H5zM8 7h1v1H8zM6 8h1v1H6zM9 8h1v1H9zM7 9h1v1H7zM10 9h1v1H10z"/><path fill="#cfa775" d="M2 8h1v1H2zM4 8h2v1H4zM7 8h2v1H7zM10 8h1v1H10z"/><path fill="#f2e6d0" d="M3 8h1v1H3z"/><path fill="#f0cd9e" d="M1 9h2v1H1zM9 9h1v1H9zM11 9h1v1H11zM3 10h6v1H3z"/><path fill="#dc9a60" d="M3 9h4v1H3zM8 9h1v1H8zM1 10h1v1H1z"/></svg>`,
@@ -2022,15 +1981,13 @@ const SVG = {
   blue_dragon: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="5" ry="3" fill="#1E90FF"/><circle cx="8" cy="5" r="3.5" fill="#4169E1"/><circle cx="6" cy="4" r="1" fill="#FFD700"/><circle cx="10" cy="4" r="1" fill="#FFD700"/><polygon points="3,6 1,3 4,5" fill="#0a4a8a"/><polygon points="13,6 15,3 12,5" fill="#0a4a8a"/><polygon points="8,2 6,0 10,0" fill="#4169E1"/><rect x="6" y="7" width="4" height="1" fill="#0a3a7a"/></svg>`,
   red_dragon: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="5" ry="3" fill="#B22222"/><circle cx="8" cy="5" r="3.5" fill="#DC143C"/><circle cx="6" cy="4" r="1" fill="#FFD700"/><circle cx="10" cy="4" r="1" fill="#FFD700"/><polygon points="3,6 1,3 4,5" fill="#8B0000"/><polygon points="13,6 15,3 12,5" fill="#8B0000"/><polygon points="8,2 6,0 10,0" fill="#DC143C"/><rect x="6" y="7" width="4" height="1" fill="#6a0a0a"/><polygon points="7,8 8,10 9,8" fill="#FF4500"/></svg>`,
   black_dragon: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="5" ry="3" fill="#1a1a1a"/><circle cx="8" cy="5" r="3.5" fill="#2a2a2a"/><circle cx="6" cy="4" r="1.2" fill="#8B0000"/><circle cx="10" cy="4" r="1.2" fill="#8B0000"/><polygon points="3,6 1,2 4,5" fill="#0a0a0a"/><polygon points="13,6 15,2 12,5" fill="#0a0a0a"/><polygon points="8,1 6,-1 10,-1" fill="#2a2a2a"/><rect x="6" y="7" width="4" height="1" fill="#3a3a3a"/><path d="M6,8 Q8,10 10,8" stroke="#4a0a4a" fill="none" stroke-width="0.5"/></svg>`,
-  
-  
+
   boss_meadow: `<svg viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="9" fill="#556B2F"/><polygon points="4,4 2,1 5,3" fill="#6B8E23"/><polygon points="12,4 14,1 11,3" fill="#6B8E23"/><circle cx="6" cy="6" r="1.5" fill="#FF0000"/><circle cx="10" cy="6" r="1.5" fill="#FF0000"/><rect x="6" y="9" width="4" height="2" fill="#3a5a1a"/><rect x="2" y="6" width="2" height="4" fill="#556B2F"/><rect x="12" y="6" width="2" height="4" fill="#556B2F"/></svg>`,
   boss_forest: `<svg viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="10" fill="#556B2F"/><rect x="4" y="3" width="8" height="8" fill="#228B22"/><circle cx="6" cy="6" r="1.5" fill="#8B0000"/><circle cx="10" cy="6" r="1.5" fill="#8B0000"/><rect x="5" y="9" width="6" height="2" fill="#2F4F2F"/><rect x="2" y="5" width="2" height="5" fill="#228B22"/><rect x="12" y="5" width="2" height="5" fill="#228B22"/></svg>`,
   boss_dungeon: `<svg viewBox="0 0 16 16"><circle cx="8" cy="6" r="4" fill="#F5F5DC"/><rect x="5" y="4" width="2" height="2" fill="#8B0000"/><rect x="9" y="4" width="2" height="2" fill="#8B0000"/><rect x="6" y="10" width="4" height="4" fill="#F5F5DC"/><polygon points="8,1 6,3 10,3" fill="#FFD700"/><rect x="4" y="8" width="2" height="3" fill="#F5F5DC"/><rect x="10" y="8" width="2" height="3" fill="#F5F5DC"/></svg>`,
   boss_shadow: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="9" rx="5" ry="4" fill="#1a1a2a"/><circle cx="8" cy="5" r="3" fill="#2a2a3a"/><circle cx="6" cy="5" r="1.5" fill="#6a2a8a"/><circle cx="10" cy="5" r="1.5" fill="#6a2a8a"/><polygon points="5,3 4,0 6,2" fill="#4a2a5a"/><polygon points="11,3 12,0 10,2" fill="#4a2a5a"/></svg>`,
   boss_volcano: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#8B0000"/><polygon points="5,4 4,0 6,3" fill="#FF4500"/><polygon points="11,4 12,0 10,3" fill="#FF4500"/><circle cx="6" cy="7" r="1.5" fill="#FFD700"/><circle cx="10" cy="7" r="1.5" fill="#FFD700"/><rect x="6" y="10" width="4" height="2" fill="#FF4500"/><path d="M3,12 Q8,14 13,12" stroke="#FFD700" fill="none" stroke-width="1"/></svg>`,
-  
-  
+
   copper_sword: `<svg viewBox="0 0 16 16"><rect x="7" y="2" width="2" height="8" fill="#CD7F32"/><rect x="6" y="3" width="4" height="1" fill="#E9A950"/><rect x="5" y="10" width="6" height="2" fill="#8B5A00"/><rect x="6" y="12" width="4" height="2" fill="#8B4513"/></svg>`,
   iron_sword: `<svg viewBox="0 0 16 16"><rect x="7" y="2" width="2" height="8" fill="#808080"/><rect x="6" y="3" width="4" height="1" fill="#A0A0A0"/><rect x="5" y="10" width="6" height="2" fill="#505050"/><rect x="6" y="12" width="4" height="2" fill="#8B4513"/></svg>`,
   steel_sword: `<svg viewBox="0 0 16 16"><rect x="7" y="2" width="2" height="8" fill="#B0B0B0"/><rect x="6" y="3" width="4" height="1" fill="#D0D0D0"/><rect x="5" y="10" width="6" height="2" fill="#707070"/><rect x="6" y="12" width="4" height="2" fill="#8B4513"/></svg>`,
@@ -2038,8 +1995,7 @@ const SVG = {
   copper_plate: `<svg viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="10" fill="#CD7F32"/><rect x="5" y="4" width="6" height="1" fill="#E9A950"/><rect x="3" y="5" width="10" height="6" fill="#8B5A00"/><rect x="6" y="6" width="4" height="4" fill="#CD7F32"/></svg>`,
   copper_legs: `<svg viewBox="0 0 16 16"><rect x="4" y="2" width="8" height="6" fill="#CD7F32"/><rect x="4" y="8" width="3" height="6" fill="#8B5A00"/><rect x="9" y="8" width="3" height="6" fill="#8B5A00"/><rect x="5" y="3" width="6" height="1" fill="#E9A950"/></svg>`,
   copper_shield: `<svg viewBox="0 0 16 16"><path d="M8,2 L14,4 L14,8 Q14,12 8,14 Q2,12 2,8 L2,4 Z" fill="#CD7F32"/><path d="M8,4 L12,5.5 L12,8 Q12,11 8,12.5 Q4,11 4,8 L4,5.5 Z" fill="#E9A950"/></svg>`,
-  
-  
+
   log: `<svg viewBox="0 0 16 16"><ellipse cx="4.2" cy="8" rx="2.55" ry="4.45" fill="#5A2B0D"/><rect x="4.2" y="3.55" width="7.6" height="8.9" fill="#5A2B0D"/><ellipse cx="11.8" cy="8" rx="2.55" ry="4.45" fill="#5A2B0D"/><ellipse cx="4.2" cy="8" rx="2.1" ry="4" fill="#6B3410"/><rect x="4.2" y="4" width="7.6" height="8" fill="#8B4513"/><ellipse cx="11.8" cy="8" rx="2.1" ry="4" fill="#C68642"/><ellipse cx="11.8" cy="8" rx="1.42" ry="2.7" fill="#96602C"/><ellipse cx="11.8" cy="8" rx="0.82" ry="1.56" fill="#C68642"/><ellipse cx="11.8" cy="8" rx="0.3" ry="0.56" fill="#96602C"/></svg>`,
   ore: `<svg viewBox="0 0 16 16"><path d="M3.2,11.2 L5.2,5.4 L8,3.4 L10.8,5.4 L12.8,11.2 L8,13.2 Z" fill="#6E6E78" stroke="#3C3C44" stroke-width="0.9" stroke-linejoin="round"/><path d="M5.4,9.6 L6.4,6.4 L8,5.4 L9.6,6.4 L10.6,9.6 L8,10.6 Z" fill="#8E8E9A"/><circle cx="7.1" cy="7.9" r="1.25" fill="#B8B8C4"/><circle cx="9.2" cy="9.3" r="0.8" fill="#B8B8C4"/></svg>`,
   bar: `<svg viewBox="0 0 16 16"><polygon points="3.4,7.6 10.2,7.6 12.4,5.7 5.6,5.7" fill="#E9A950" stroke="#7A4A1C" stroke-width="0.7" stroke-linejoin="round"/><polygon points="10.2,7.6 11.2,11.3 13.4,9.4 12.4,5.7" fill="#8F5823" stroke="#7A4A1C" stroke-width="0.7" stroke-linejoin="round"/><polygon points="2.4,11.3 11.2,11.3 10.2,7.6 3.4,7.6" fill="#CD7F32" stroke="#7A4A1C" stroke-width="0.7" stroke-linejoin="round"/></svg>`,
@@ -2049,8 +2005,7 @@ const SVG = {
   leather: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1e1206" d="M3 2h9v1H3zM2 3h1v1H2zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM2 12h1v1H2zM13 12h1v1H13zM3 13h10v1H3z"/><path fill="#c88848" d="M3 3h7v1H3zM3 4h5v1H3zM3 5h1v1H3z"/><path fill="#a86a34" d="M10 3h1v1H10zM8 4h3v1H8zM5 5h1v1H5zM7 5h1v1H7zM9 5h1v1H9zM12 5h1v1H12zM3 6h10v1H3zM3 7h1v1H3zM5 7h7v1H5zM3 8h6v1H3zM3 9h1v1H3zM5 9h2v1H5zM3 10h1v1H3z"/><path fill="#e0b07a" d="M11 3h1v1H11zM11 4h2v1H11zM11 5h1v1H11z"/><path fill="#f2d6a8" d="M4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8zM10 5h1v1H10zM4 7h1v1H4zM12 7h1v1H12zM4 9h1v1H4zM12 9h1v1H12zM4 11h1v1H4zM6 11h1v1H6zM8 11h1v1H8zM10 11h1v1H10z"/><path fill="#8a5226" d="M9 8h4v1H9zM7 9h5v1H7zM4 10h9v1H4zM3 11h1v1H3zM5 11h1v1H5zM7 11h1v1H7zM9 11h1v1H9zM3 12h5v1H3z"/><path fill="#6a3c1a" d="M11 11h2v1H11zM8 12h5v1H8z"/></svg>`,
   reinforced_leather: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#140a04" d="M3 2h9v1H3zM2 3h1v1H2zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM2 12h1v1H2zM13 12h1v1H13zM3 13h10v1H3z"/><path fill="#965a30" d="M3 3h7v1H3zM3 4h1v1H3zM5 4h3v1H5zM3 5h1v1H3z"/><path fill="#7c4622" d="M10 3h1v1H10zM8 4h3v1H8zM5 5h1v1H5zM7 5h1v1H7zM9 5h1v1H9zM12 5h1v1H12zM3 6h10v1H3zM3 7h1v1H3zM5 7h7v1H5zM3 9h1v1H3zM5 9h2v1H5zM3 10h1v1H3z"/><path fill="#c08a58" d="M11 3h1v1H11zM12 4h1v1H12zM11 5h1v1H11z"/><path fill="#e2e8f0" d="M4 4h1v1H4zM8 8h1v1H8z"/><path fill="#8a94a6" d="M11 4h1v1H11zM4 12h1v1H4zM12 12h1v1H12z"/><path fill="#d8b888" d="M4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8zM10 5h1v1H10zM4 7h1v1H4zM12 7h1v1H12zM4 9h1v1H4zM12 9h1v1H12zM4 11h1v1H4zM6 11h1v1H6zM8 11h1v1H8zM10 11h1v1H10z"/><path fill="#2e1a0a" d="M3 8h5v1H3zM9 8h4v1H9z"/><path fill="#623618" d="M7 9h5v1H7zM4 10h9v1H4zM3 11h1v1H3zM5 11h1v1H5zM7 11h1v1H7zM9 11h1v1H9zM3 12h1v1H3zM5 12h3v1H5z"/><path fill="#4a2810" d="M11 11h2v1H11zM8 12h4v1H8z"/></svg>`,
   venom: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0c140a" d="M4 1h6v1H4zM3 2h1v1H3zM10 2h1v1H10zM4 3h1v1H4zM10 3h1v1H10zM4 4h1v1H4zM10 4h1v1H10zM5 5h1v1H5zM9 5h1v1H9zM5 6h1v1H5zM9 6h1v1H9zM6 7h1v1H6zM9 7h1v1H9zM6 8h1v1H6zM8 8h1v1H8zM6 9h1v1H6zM8 9h1v1H8zM6 10h1v1H6zM8 10h1v1H8zM7 11h1v1H7zM6 12h1v1H6zM8 12h1v1H8zM5 13h1v1H5zM9 13h1v1H9zM5 14h1v1H5zM9 14h1v1H9zM6 15h3v1H6z"/><path fill="#fffaf0" d="M4 2h3v1H4zM5 3h2v1H5zM5 4h2v1H5zM6 5h1v1H6zM6 6h1v1H6z"/><path fill="#e2dcc8" d="M7 2h3v1H7zM7 3h3v1H7zM7 4h3v1H7zM7 5h2v1H7zM7 6h2v1H7zM7 7h2v1H7zM7 8h1v1H7zM7 9h1v1H7zM7 10h1v1H7z"/><path fill="#7cf03a" d="M7 12h1v1H7zM7 13h1v1H7zM6 14h2v1H6z"/><path fill="#d6ffb0" d="M6 13h1v1H6z"/><path fill="#3aa81a" d="M8 13h1v1H8zM8 14h1v1H8z"/></svg>`,
-  
-  
+
   logs: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#190c05" d="M10 2h2v1H10zM9 3h1v1H9zM12 3h1v1H12zM2 4h8v1H2zM12 4h2v1H12zM1 5h1v1H1zM14 5h1v1H14zM0 6h1v1H0zM15 6h1v1H15zM0 7h1v1H0zM15 7h1v1H15zM0 8h1v1H0zM15 8h1v1H15zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM1 11h1v1H1zM14 11h1v1H14zM2 12h12v1H2z"/><path fill="#a26c36" d="M10 3h1v1H10zM5 5h9v1H5z"/><path fill="#7c4a21" d="M11 3h1v1H11zM10 4h1v1H10zM8 6h7v1H8zM6 7h4v1H6zM13 7h2v1H13z"/><path fill="#5c3417" d="M11 4h1v1H11zM6 8h9v1H6zM6 9h1v1H6zM9 9h6v1H9z"/><path fill="#3b1f0c" d="M2 5h1v1H2zM4 5h1v1H4zM1 6h1v1H1zM5 6h1v1H5zM1 7h1v1H1zM5 7h1v1H5zM1 9h1v1H1zM5 9h1v1H5zM1 10h1v1H1zM5 10h6v1H5zM13 10h2v1H13zM2 11h1v1H2zM4 11h10v1H4z"/><path fill="#e8c48a" d="M3 5h1v1H3zM2 6h3v1H2zM2 7h1v1H2zM1 8h1v1H1zM5 8h1v1H5zM2 10h3v1H2zM3 11h1v1H3z"/><path fill="#2c1708" d="M6 6h2v1H6zM10 7h3v1H10zM7 9h2v1H7zM11 10h2v1H11z"/><path fill="#a87038" d="M3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3z"/><path fill="#c8965a" d="M4 7h1v1H4zM2 8h1v1H2zM4 8h1v1H4zM2 9h1v1H2zM4 9h1v1H4z"/></svg>`,
   birch_logs: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#24221d" d="M2 4h12v1H2zM1 5h1v1H1zM14 5h1v1H14zM0 6h1v1H0zM15 6h1v1H15zM0 7h1v1H0zM15 7h1v1H15zM0 8h1v1H0zM15 8h1v1H15zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM1 11h1v1H1zM14 11h1v1H14zM2 12h12v1H2z"/><path fill="#9c9786" d="M2 5h1v1H2zM4 5h1v1H4zM1 6h1v1H1zM5 6h1v1H5zM1 7h1v1H1zM5 7h1v1H5zM1 9h1v1H1zM5 9h1v1H5zM1 10h1v1H1zM5 10h4v1H5zM11 10h4v1H11zM2 11h1v1H2zM4 11h10v1H4z"/><path fill="#f2e6c8" d="M3 5h1v1H3zM2 6h3v1H2zM2 7h1v1H2zM1 8h1v1H1zM5 8h1v1H5zM2 10h3v1H2zM3 11h1v1H3z"/><path fill="#fbf9f1" d="M5 5h9v1H5z"/><path fill="#1f1f1f" d="M6 6h2v1H6zM12 6h1v1H12zM10 7h2v1H10zM7 9h2v1H7zM12 9h2v1H12zM9 10h2v1H9z"/><path fill="#ebe7da" d="M8 6h4v1H8zM13 6h2v1H13zM6 7h4v1H6zM12 7h3v1H12z"/><path fill="#c0a070" d="M3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3z"/><path fill="#d8c49a" d="M4 7h1v1H4zM2 8h1v1H2zM4 8h1v1H4zM2 9h1v1H2zM4 9h1v1H4z"/><path fill="#cfcab9" d="M6 8h9v1H6zM6 9h1v1H6zM9 9h3v1H9zM14 9h1v1H14z"/></svg>`,
   aspen_logs: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#27271f" d="M2 4h12v1H2zM1 5h1v1H1zM14 5h1v1H14zM0 6h1v1H0zM15 6h1v1H15zM0 7h1v1H0zM15 7h1v1H15zM0 8h1v1H0zM15 8h1v1H15zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM1 11h1v1H1zM14 11h1v1H14zM2 12h12v1H2z"/><path fill="#97998a" d="M2 5h1v1H2zM4 5h1v1H4zM1 6h1v1H1zM5 6h1v1H5zM1 7h1v1H1zM5 7h1v1H5zM1 9h1v1H1zM5 9h1v1H5zM1 10h1v1H1zM5 10h10v1H5zM2 11h1v1H2zM4 11h10v1H4z"/><path fill="#f0e2c0" d="M3 5h1v1H3zM2 6h3v1H2zM2 7h1v1H2zM1 8h1v1H1zM5 8h1v1H5zM2 10h3v1H2zM3 11h1v1H3z"/><path fill="#f3f5ea" d="M5 5h9v1H5z"/><path fill="#dfe2d3" d="M6 6h5v1H6zM12 6h3v1H12zM6 7h1v1H6zM8 7h2v1H8zM11 7h1v1H11zM13 7h2v1H13z"/><path fill="#3a3b30" d="M11 6h1v1H11zM7 7h1v1H7zM10 7h1v1H10zM12 7h1v1H12zM6 8h1v1H6zM8 8h1v1H8zM11 8h1v1H11zM7 9h1v1H7z"/><path fill="#bfa070" d="M3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3z"/><path fill="#d6c08e" d="M4 7h1v1H4zM2 8h1v1H2zM4 8h1v1H4zM2 9h1v1H2zM4 9h1v1H4z"/><path fill="#c4c7b7" d="M7 8h1v1H7zM9 8h2v1H9zM12 8h3v1H12zM6 9h1v1H6zM8 9h7v1H8z"/></svg>`,
@@ -2068,8 +2023,7 @@ const SVG = {
   titanium_ore: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0f1011" d="M5 3h6v1H5zM3 4h2v1H3zM11 4h2v1H11zM2 5h1v1H2zM13 5h1v1H13zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM1 11h1v1H1zM14 11h1v1H14zM2 12h2v1H2zM12 12h2v1H12zM4 13h8v1H4z"/><path fill="#70777d" d="M5 4h4v1H5zM3 5h3v1H3zM2 6h1v1H2z"/><path fill="#555b61" d="M9 4h2v1H9zM6 5h1v1H6zM8 5h4v1H8zM3 6h3v1H3zM2 7h3v1H2zM2 8h2v1H2zM1 9h2v1H1z"/><path fill="#ffffff" d="M7 5h1v1H7zM12 6h1v1H12z"/><path fill="#3f4449" d="M12 5h1v1H12zM8 6h4v1H8zM13 6h1v1H13zM8 7h3v1H8zM7 8h2v1H7zM6 9h2v1H6zM1 10h1v1H1zM5 10h1v1H5zM2 11h1v1H2z"/><path fill="#e2f0e6" d="M6 6h1v1H6zM5 7h1v1H5zM11 7h1v1H11zM4 8h1v1H4zM10 8h1v1H10zM3 9h1v1H3zM9 9h1v1H9zM2 10h1v1H2zM8 10h1v1H8z"/><path fill="#9dbca5" d="M7 6h1v1H7zM6 7h1v1H6zM12 7h1v1H12zM5 8h1v1H5zM11 8h1v1H11zM4 9h1v1H4zM10 9h1v1H10zM3 10h1v1H3zM9 10h1v1H9zM8 11h1v1H8z"/><path fill="#43614b" d="M7 7h1v1H7zM6 8h1v1H6zM12 8h1v1H12zM5 9h1v1H5zM11 9h1v1H11zM4 10h1v1H4zM10 10h1v1H10zM3 11h1v1H3zM9 11h1v1H9z"/><path fill="#2e3236" d="M13 7h1v1H13zM9 8h1v1H9zM13 8h1v1H13zM8 9h1v1H8zM12 9h2v1H12zM6 10h2v1H6zM11 10h1v1H11zM4 11h4v1H4zM4 12h4v1H4z"/><path fill="#212427" d="M14 9h1v1H14zM12 10h3v1H12zM10 11h4v1H10zM8 12h4v1H8z"/></svg>`,
   mythril_ore: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#17121b" d="M5 3h6v1H5zM3 4h2v1H3zM11 4h2v1H11zM2 5h1v1H2zM13 5h1v1H13zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM1 11h1v1H1zM14 11h1v1H14zM2 12h2v1H2zM12 12h2v1H12zM4 13h8v1H4z"/><path fill="#8a7c91" d="M5 4h4v1H5zM3 5h3v1H3zM2 6h1v1H2z"/><path fill="#6c5f74" d="M9 4h2v1H9zM6 5h1v1H6zM8 5h4v1H8zM3 6h3v1H3zM2 7h4v1H2zM2 8h1v1H2zM4 8h1v1H4zM1 9h1v1H1zM2 10h1v1H2z"/><path fill="#fbefff" d="M7 5h1v1H7zM12 6h1v1H12zM3 8h1v1H3zM8 9h1v1H8z"/><path fill="#54485c" d="M12 5h1v1H12zM9 6h3v1H9zM13 6h1v1H13zM6 7h1v1H6zM8 7h3v1H8zM5 8h4v1H5zM5 9h3v1H5zM1 10h1v1H1zM5 10h1v1H5zM2 11h2v1H2z"/><path fill="#d8a9f0" d="M6 6h1v1H6zM11 7h1v1H11zM2 9h1v1H2zM7 10h1v1H7z"/><path fill="#a965d0" d="M7 6h1v1H7zM12 7h1v1H12zM3 9h1v1H3zM8 10h1v1H8z"/><path fill="#6c2f8f" d="M8 6h1v1H8zM7 7h1v1H7zM13 7h1v1H13zM12 8h1v1H12zM4 9h1v1H4zM3 10h1v1H3zM9 10h1v1H9zM8 11h1v1H8z"/><path fill="#3f3446" d="M9 8h3v1H9zM13 8h1v1H13zM9 9h5v1H9zM6 10h1v1H6zM10 10h2v1H10zM4 11h4v1H4zM4 12h4v1H4z"/><path fill="#2e2534" d="M14 9h1v1H14zM12 10h3v1H12zM10 11h4v1H10zM8 12h4v1H8z"/><path fill="#3b1450" d="M4 10h1v1H4zM9 11h1v1H9z"/></svg>`,
   gold_nugget: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#3a2404" d="M6 3h2v1H6zM4 4h2v1H4zM8 4h4v1H8zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM3 9h1v1H3zM13 9h1v1H13zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM11 11h1v1H11zM4 12h3v1H4zM8 12h3v1H8zM7 13h1v1H7z"/><path fill="#fff1b0" d="M6 4h2v1H6zM4 5h3v1H4zM8 5h1v1H8zM4 6h2v1H4zM3 7h1v1H3z"/><path fill="#f9cb3e" d="M7 5h1v1H7zM9 5h3v1H9zM6 6h4v1H6zM4 7h2v1H4zM7 7h1v1H7zM3 8h4v1H3zM4 9h1v1H4z"/><path fill="#d99a16" d="M10 6h3v1H10zM8 7h3v1H8zM12 7h1v1H12zM7 8h4v1H7zM5 9h4v1H5zM4 10h4v1H4zM4 11h2v1H4z"/><path fill="#b07812" d="M6 7h1v1H6zM11 7h1v1H11zM11 8h2v1H11zM9 9h4v1H9zM8 10h4v1H8zM6 11h4v1H6zM7 12h1v1H7z"/><path fill="#8a5a0c" d="M10 11h1v1H10z"/></svg>`,
-  
-  
+
   copper_bar: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a1406" d="M5 5h9v1H5zM4 6h1v1H4zM14 6h1v1H14zM3 7h1v1H3zM14 7h1v1H14zM2 8h1v1H2zM14 8h1v1H14zM2 9h1v1H2zM14 9h1v1H14zM2 10h1v1H2zM14 10h1v1H14zM2 11h1v1H2zM13 11h1v1H13zM3 12h10v1H3z"/><path fill="#f6b47c" d="M5 6h9v1H5zM6 7h7v1H6z"/><path fill="#ffe0b8" d="M4 7h2v1H4z"/><path fill="#a8501e" d="M13 7h1v1H13zM3 11h9v1H3z"/><path fill="#e89458" d="M3 8h9v1H3z"/><path fill="#6a2c0e" d="M12 8h2v1H12zM12 9h2v1H12zM12 10h2v1H12zM12 11h1v1H12z"/><path fill="#cc6e34" d="M3 9h9v1H3zM3 10h6v1H3zM11 10h1v1H11z"/><path fill="#3a8a6a" d="M9 10h2v1H9z"/></svg>`,
   iron_bar: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#141210" d="M5 5h9v1H5zM4 6h1v1H4zM14 6h1v1H14zM3 7h1v1H3zM14 7h1v1H14zM2 8h1v1H2zM14 8h1v1H14zM2 9h1v1H2zM14 9h1v1H14zM2 10h1v1H2zM14 10h1v1H14zM2 11h1v1H2zM13 11h1v1H13zM3 12h10v1H3z"/><path fill="#a49d94" d="M5 6h9v1H5zM6 7h7v1H6z"/><path fill="#d6d0c8" d="M4 7h2v1H4z"/><path fill="#55504a" d="M13 7h1v1H13zM7 9h1v1H7zM9 10h1v1H9zM3 11h9v1H3z"/><path fill="#8a847c" d="M3 8h9v1H3z"/><path fill="#34302c" d="M12 8h2v1H12zM12 9h2v1H12zM12 10h2v1H12zM12 11h1v1H12z"/><path fill="#6e6862" d="M3 9h4v1H3zM8 9h4v1H8zM3 10h6v1H3zM10 10h2v1H10z"/></svg>`,
   steel_bar: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#10141a" d="M5 5h9v1H5zM4 6h1v1H4zM14 6h1v1H14zM3 7h1v1H3zM14 7h1v1H14zM2 8h1v1H2zM14 8h1v1H14zM2 9h1v1H2zM14 9h1v1H14zM2 10h1v1H2zM14 10h1v1H14zM2 11h1v1H2zM13 11h1v1H13zM3 12h10v1H3z"/><path fill="#c2d0dc" d="M5 6h9v1H5zM6 7h7v1H6z"/><path fill="#ffffff" d="M4 7h2v1H4zM4 8h7v1H4z"/><path fill="#5d6b7a" d="M13 7h1v1H13zM3 11h9v1H3z"/><path fill="#a2b2c2" d="M3 8h1v1H3zM11 8h1v1H11z"/><path fill="#384452" d="M12 8h2v1H12zM12 9h2v1H12zM12 10h2v1H12zM12 11h1v1H12z"/><path fill="#7d8d9e" d="M3 9h9v1H3zM3 10h9v1H3z"/></svg>`,
@@ -2078,41 +2032,35 @@ const SVG = {
   mythril_bar: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1c0a28" d="M5 5h9v1H5zM4 6h1v1H4zM14 6h1v1H14zM3 7h1v1H3zM14 7h1v1H14zM2 8h1v1H2zM14 8h1v1H14zM2 9h1v1H2zM14 9h1v1H14zM2 10h1v1H2zM14 10h1v1H14zM2 11h1v1H2zM13 11h1v1H13zM3 12h10v1H3z"/><path fill="#dcb4f6" d="M5 6h9v1H5zM6 7h7v1H6z"/><path fill="#fff4ff" d="M4 7h2v1H4zM10 9h1v1H10z"/><path fill="#7c3caa" d="M13 7h1v1H13zM3 11h9v1H3z"/><path fill="#c690ec" d="M3 8h9v1H3z"/><path fill="#4e2070" d="M12 8h2v1H12zM12 9h2v1H12zM12 10h2v1H12zM12 11h1v1H12z"/><path fill="#a060d0" d="M3 9h7v1H3zM11 9h1v1H11zM3 10h9v1H3z"/></svg>`,
   shadowsteel_ore: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#08070c" d="M5 3h6v1H5zM3 4h2v1H3zM11 4h2v1H11zM2 5h1v1H2zM13 5h1v1H13zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM1 11h1v1H1zM14 11h1v1H14zM2 12h2v1H2zM12 12h2v1H12zM4 13h8v1H4z"/><path fill="#544e66" d="M5 4h4v1H5zM3 5h3v1H3zM2 6h1v1H2z"/><path fill="#3f3a4d" d="M9 4h2v1H9zM8 5h4v1H8zM3 6h2v1H3zM2 7h4v1H2zM4 8h1v1H4zM1 9h1v1H1zM2 10h1v1H2z"/><path fill="#a898d8" d="M6 5h1v1H6zM11 6h1v1H11zM2 8h1v1H2zM7 9h1v1H7z"/><path fill="#e4dcff" d="M7 5h1v1H7zM8 9h1v1H8z"/><path fill="#2f2b3a" d="M12 5h1v1H12zM9 6h2v1H9zM12 6h2v1H12zM9 7h1v1H9zM5 8h4v1H5zM5 9h2v1H5zM1 10h1v1H1zM3 10h3v1H3zM2 11h2v1H2z"/><path fill="#6a58a0" d="M5 6h3v1H5zM10 7h1v1H10zM3 8h1v1H3zM6 10h2v1H6z"/><path fill="#3a2c5e" d="M8 6h1v1H8zM6 7h2v1H6zM11 7h1v1H11zM2 9h2v1H2zM8 10h2v1H8zM7 11h1v1H7z"/><path fill="#1c1430" d="M8 7h1v1H8zM11 8h1v1H11zM4 9h1v1H4zM8 11h1v1H8z"/><path fill="#221f2b" d="M12 7h2v1H12zM9 8h2v1H9zM12 8h2v1H12zM9 9h5v1H9zM10 10h2v1H10zM4 11h3v1H4zM9 11h1v1H9zM4 12h4v1H4z"/><path fill="#17151e" d="M14 9h1v1H14zM12 10h3v1H12zM10 11h4v1H10zM8 12h4v1H8z"/></svg>`,
   shadowsteel_bar: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#08060e" d="M5 5h9v1H5zM4 6h1v1H4zM14 6h1v1H14zM3 7h1v1H3zM14 7h1v1H14zM2 8h1v1H2zM14 8h1v1H14zM2 9h1v1H2zM14 9h1v1H14zM2 10h1v1H2zM14 10h1v1H14zM2 11h1v1H2zM13 11h1v1H13zM3 12h10v1H3z"/><path fill="#7466a8" d="M5 6h9v1H5zM6 7h7v1H6z"/><path fill="#d4c8f6" d="M4 7h2v1H4zM6 9h1v1H6zM9 10h1v1H9z"/><path fill="#2c2446" d="M13 7h1v1H13zM3 11h9v1H3z"/><path fill="#544a82" d="M3 8h9v1H3z"/><path fill="#1e1830" d="M12 8h2v1H12zM12 9h2v1H12zM12 10h2v1H12zM12 11h1v1H12z"/><path fill="#3c3260" d="M3 9h3v1H3zM7 9h5v1H7zM3 10h6v1H3zM10 10h2v1H10z"/></svg>`,
-  
-  
+
   nightmare: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="5" ry="4" fill="#1a1a2e" opacity="0.8"/><circle cx="8" cy="7" r="4" fill="#2d2d4a"/><circle cx="6" cy="6" r="1.5" fill="#ff0000"/><circle cx="10" cy="6" r="1.5" fill="#ff0000"/><path d="M5,9 Q8,11 11,9" stroke="#4a4a6a" stroke-width="1"/></svg>`,
   soul_devourer: `<svg viewBox="0 0 16 16"><path d="M8,2 Q12,4 13,8 Q12,12 8,14 Q4,12 3,8 Q4,4 8,2" fill="#2d2d4a"/><circle cx="6" cy="7" r="1.5" fill="#9966ff"/><circle cx="10" cy="7" r="1.5" fill="#9966ff"/><path d="M5,10 L7,11 L8,10 L9,11 L11,10" stroke="#cc99ff" stroke-width="1" fill="none"/><path d="M4,5 L6,6 M12,5 L10,6" stroke="#6a6a8e" stroke-width="0.5"/></svg>`,
   abyss_walker: `<svg viewBox="0 0 16 16"><rect x="5" y="3" width="6" height="10" fill="#1a1a2e"/><circle cx="8" cy="6" r="2" fill="#4a4a6a"/><circle cx="8" cy="6" r="1" fill="#9966ff"/><path d="M3,8 L5,7 M13,8 L11,7" stroke="#2d2d4a" stroke-width="2"/><path d="M6,12 L6,15 M10,12 L10,15" stroke="#1a1a2e" stroke-width="2"/></svg>`,
   magma_serpent: `<svg viewBox="0 0 16 16"><path d="M2,10 Q4,6 8,8 Q12,10 14,6" stroke="#FF4500" stroke-width="3" fill="none"/><circle cx="14" cy="6" r="2" fill="#FF6347"/><circle cx="13" cy="5" r="0.8" fill="#FFD700"/><path d="M3,9 L4,11 M7,7 L8,9 M11,9 L12,7" stroke="#FFD700" stroke-width="0.5"/></svg>`,
   inferno_titan: `<svg viewBox="0 0 16 16"><rect x="5" y="4" width="6" height="8" fill="#8B0000"/><circle cx="8" cy="6" r="2.5" fill="#DC143C"/><circle cx="7" cy="5.5" r="0.8" fill="#FFD700"/><circle cx="9" cy="5.5" r="0.8" fill="#FFD700"/><path d="M3,7 L5,6 L5,10 L3,9" fill="#DC143C"/><path d="M13,7 L11,6 L11,10 L13,9" fill="#DC143C"/><path d="M6,2 L8,4 L10,2" stroke="#FF4500" stroke-width="1" fill="none"/></svg>`,
   ash_demon: `<svg viewBox="0 0 16 16"><path d="M8,2 L5,5 L3,4 L5,8 L3,12 L8,10 L13,12 L11,8 L13,4 L11,5 Z" fill="#4a4a4a"/><circle cx="7" cy="6" r="1" fill="#FF4500"/><circle cx="9" cy="6" r="1" fill="#FF4500"/><path d="M6,8 L8,9 L10,8" stroke="#666" stroke-width="0.8"/><path d="M5,3 L6,5 M11,3 L10,5" stroke="#FF6347" stroke-width="0.5"/></svg>`,
-  
-  
+
   green_dragonhide: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0c1a0c" d="M3 2h1v1H3zM12 2h1v1H12zM2 3h1v1H2zM4 3h8v1H4zM13 3h1v1H13zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM2 12h1v1H2zM5 12h6v1H5zM13 12h1v1H13zM3 13h2v1H3zM11 13h2v1H11z"/><path fill="#22501c" d="M3 3h1v1H3zM12 3h1v1H12zM5 4h1v1H5zM8 4h1v1H8zM11 4h1v1H11zM4 5h1v1H4zM7 5h1v1H7zM10 5h1v1H10zM3 6h1v1H3zM6 6h1v1H6zM9 6h1v1H9zM12 6h1v1H12zM5 7h1v1H5zM8 7h1v1H8zM11 7h1v1H11zM4 8h1v1H4zM7 8h1v1H7zM10 8h1v1H10zM3 9h1v1H3zM6 9h1v1H6zM9 9h1v1H9zM12 9h1v1H12zM5 10h1v1H5zM8 10h1v1H8zM11 10h2v1H11zM4 11h1v1H4zM7 11h1v1H7zM10 11h3v1H10zM3 12h1v1H3zM11 12h2v1H11z"/><path fill="#8fd46a" d="M3 4h2v1H3zM6 4h1v1H6zM3 5h1v1H3z"/><path fill="#62b04a" d="M7 4h1v1H7zM9 4h2v1H9zM5 5h2v1H5zM8 5h2v1H8zM4 6h2v1H4zM7 6h2v1H7zM3 7h2v1H3zM6 7h1v1H6zM3 8h1v1H3zM5 8h1v1H5z"/><path fill="#468a36" d="M12 4h1v1H12zM11 5h2v1H11zM10 6h2v1H10zM7 7h1v1H7zM9 7h2v1H9zM12 7h1v1H12zM6 8h1v1H6zM8 8h2v1H8zM4 9h2v1H4zM7 9h2v1H7zM3 10h2v1H3zM6 10h2v1H6zM3 11h1v1H3zM5 11h1v1H5z"/><path fill="#326a28" d="M11 8h2v1H11zM10 9h2v1H10zM9 10h2v1H9zM6 11h1v1H6zM8 11h2v1H8zM4 12h1v1H4z"/></svg>`,
   blue_dragonhide: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a1428" d="M3 2h1v1H3zM12 2h1v1H12zM2 3h1v1H2zM4 3h8v1H4zM13 3h1v1H13zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM2 12h1v1H2zM5 12h6v1H5zM13 12h1v1H13zM3 13h2v1H3zM11 13h2v1H11z"/><path fill="#1c3470" d="M3 3h1v1H3zM12 3h1v1H12zM5 4h1v1H5zM8 4h1v1H8zM11 4h1v1H11zM4 5h1v1H4zM7 5h1v1H7zM10 5h1v1H10zM3 6h1v1H3zM6 6h1v1H6zM9 6h1v1H9zM12 6h1v1H12zM5 7h1v1H5zM8 7h1v1H8zM11 7h1v1H11zM4 8h1v1H4zM7 8h1v1H7zM10 8h1v1H10zM3 9h1v1H3zM6 9h1v1H6zM9 9h1v1H9zM12 9h1v1H12zM5 10h1v1H5zM8 10h1v1H8zM11 10h2v1H11zM4 11h1v1H4zM7 11h1v1H7zM10 11h3v1H10zM3 12h1v1H3zM11 12h2v1H11z"/><path fill="#8ab8ff" d="M3 4h2v1H3zM6 4h1v1H6zM3 5h1v1H3z"/><path fill="#5a8ae8" d="M7 4h1v1H7zM9 4h2v1H9zM5 5h2v1H5zM8 5h2v1H8zM4 6h2v1H4zM7 6h2v1H7zM3 7h2v1H3zM6 7h1v1H6zM3 8h1v1H3zM5 8h1v1H5z"/><path fill="#3c66c4" d="M12 4h1v1H12zM11 5h2v1H11zM10 6h2v1H10zM7 7h1v1H7zM9 7h2v1H9zM12 7h1v1H12zM6 8h1v1H6zM8 8h2v1H8zM4 9h2v1H4zM7 9h2v1H7zM3 10h2v1H3zM6 10h2v1H6zM3 11h1v1H3zM5 11h1v1H5z"/><path fill="#2a4a98" d="M11 8h2v1H11zM10 9h2v1H10zM9 10h2v1H9zM6 11h1v1H6zM8 11h2v1H8zM4 12h1v1H4z"/></svg>`,
   red_dragonhide: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#200808" d="M3 2h1v1H3zM12 2h1v1H12zM2 3h1v1H2zM4 3h8v1H4zM13 3h1v1H13zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM2 12h1v1H2zM5 12h6v1H5zM13 12h1v1H13zM3 13h2v1H3zM11 13h2v1H11z"/><path fill="#621a16" d="M3 3h1v1H3zM12 3h1v1H12zM5 4h1v1H5zM8 4h1v1H8zM11 4h1v1H11zM4 5h1v1H4zM7 5h1v1H7zM10 5h1v1H10zM3 6h1v1H3zM6 6h1v1H6zM9 6h1v1H9zM12 6h1v1H12zM5 7h1v1H5zM8 7h1v1H8zM11 7h1v1H11zM4 8h1v1H4zM7 8h1v1H7zM10 8h1v1H10zM3 9h1v1H3zM6 9h1v1H6zM9 9h1v1H9zM12 9h1v1H12zM5 10h1v1H5zM8 10h1v1H8zM11 10h2v1H11zM4 11h1v1H4zM7 11h1v1H7zM10 11h3v1H10zM3 12h1v1H3zM11 12h2v1H11z"/><path fill="#ff8a7a" d="M3 4h2v1H3zM6 4h1v1H6zM3 5h1v1H3z"/><path fill="#e05a4a" d="M7 4h1v1H7zM9 4h2v1H9zM5 5h2v1H5zM8 5h2v1H8zM4 6h2v1H4zM7 6h2v1H7zM3 7h2v1H3zM6 7h1v1H6zM3 8h1v1H3zM5 8h1v1H5z"/><path fill="#b43a30" d="M12 4h1v1H12zM11 5h2v1H11zM10 6h2v1H10zM7 7h1v1H7zM9 7h2v1H9zM12 7h1v1H12zM6 8h1v1H6zM8 8h2v1H8zM4 9h2v1H4zM7 9h2v1H7zM3 10h2v1H3zM6 10h2v1H6zM3 11h1v1H3zM5 11h1v1H5z"/><path fill="#8a2822" d="M11 8h2v1H11zM10 9h2v1H10zM9 10h2v1H9zM6 11h1v1H6zM8 11h2v1H8zM4 12h1v1H4z"/></svg>`,
   black_dragonhide: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#4a4a58" d="M3 2h1v1H3zM12 2h1v1H12zM2 3h1v1H2zM4 3h8v1H4zM13 3h1v1H13zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM2 12h1v1H2zM5 12h6v1H5zM13 12h1v1H13zM3 13h2v1H3zM11 13h2v1H11z"/><path fill="#16161c" d="M3 3h1v1H3zM12 3h1v1H12zM5 4h1v1H5zM8 4h1v1H8zM11 4h1v1H11zM4 5h1v1H4zM7 5h1v1H7zM10 5h1v1H10zM3 6h1v1H3zM6 6h1v1H6zM9 6h1v1H9zM12 6h1v1H12zM5 7h1v1H5zM8 7h1v1H8zM11 7h1v1H11zM4 8h1v1H4zM7 8h1v1H7zM10 8h1v1H10zM3 9h1v1H3zM6 9h1v1H6zM9 9h1v1H9zM12 9h1v1H12zM5 10h1v1H5zM8 10h1v1H8zM11 10h2v1H11zM4 11h1v1H4zM7 11h1v1H7zM10 11h3v1H10zM3 12h1v1H3zM11 12h2v1H11z"/><path fill="#6a6a7a" d="M3 4h2v1H3zM6 4h1v1H6zM3 5h1v1H3z"/><path fill="#4a4a58" d="M7 4h1v1H7zM9 4h2v1H9zM5 5h2v1H5zM8 5h2v1H8zM4 6h2v1H4zM7 6h2v1H7zM3 7h2v1H3zM6 7h1v1H6zM3 8h1v1H3zM5 8h1v1H5z"/><path fill="#33333e" d="M12 4h1v1H12zM11 5h2v1H11zM10 6h2v1H10zM7 7h1v1H7zM9 7h2v1H9zM12 7h1v1H12zM6 8h1v1H6zM8 8h2v1H8zM4 9h2v1H4zM7 9h2v1H7zM3 10h2v1H3zM6 10h2v1H6zM3 11h1v1H3zM5 11h1v1H5z"/><path fill="#24242c" d="M11 8h2v1H11zM10 9h2v1H10zM9 10h2v1H9zM6 11h1v1H6zM8 11h2v1H8zM4 12h1v1H4z"/></svg>`,
-  
-  
+
   raw_chicken: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a1418" d="M5 2h4v1H5zM3 3h2v1H3zM9 3h2v1H9zM2 4h1v1H2zM11 4h1v1H11zM2 5h1v1H2zM11 5h1v1H11zM1 6h1v1H1zM12 6h1v1H12zM1 7h1v1H1zM12 7h1v1H12zM2 8h1v1H2zM11 8h1v1H11zM2 9h1v1H2zM11 9h1v1H11zM3 10h2v1H3zM12 10h1v1H12zM5 11h5v1H5zM13 11h2v1H13zM10 12h1v1H10zM15 12h1v1H15zM11 13h1v1H11zM15 13h1v1H15zM11 14h1v1H11zM15 14h1v1H15zM12 15h3v1H12z"/><path fill="#ffd6d6" d="M5 3h3v1H5zM3 4h3v1H3zM3 5h2v1H3zM2 6h1v1H2z"/><path fill="#f4b0b0" d="M8 3h1v1H8zM6 4h5v1H6zM5 5h5v1H5zM3 6h5v1H3zM2 7h4v1H2zM3 8h1v1H3z"/><path fill="#e08888" d="M10 5h1v1H10zM8 6h4v1H8zM6 7h5v1H6zM4 8h5v1H4zM3 9h4v1H3z"/><path fill="#c06464" d="M11 7h1v1H11zM9 8h2v1H9zM7 9h4v1H7zM5 10h4v1H5z"/><path fill="#fff6ea" d="M9 10h3v1H9zM10 11h3v1H10zM11 12h4v1H11zM12 13h3v1H12zM12 14h3v1H12z"/></svg>`,
   cooked_chicken: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a1404" d="M5 2h4v1H5zM3 3h2v1H3zM9 3h2v1H9zM2 4h1v1H2zM11 4h1v1H11zM2 5h1v1H2zM11 5h1v1H11zM1 6h1v1H1zM12 6h1v1H12zM1 7h1v1H1zM12 7h1v1H12zM2 8h1v1H2zM11 8h1v1H11zM2 9h1v1H2zM11 9h1v1H11zM3 10h2v1H3zM12 10h1v1H12zM5 11h5v1H5zM13 11h2v1H13zM10 12h1v1H10zM15 12h1v1H15zM11 13h1v1H11zM15 13h1v1H15zM11 14h1v1H11zM15 14h1v1H15zM12 15h3v1H12z"/><path fill="#f6c66a" d="M5 3h3v1H5zM3 4h3v1H3zM3 5h2v1H3zM2 6h1v1H2z"/><path fill="#e09a3a" d="M8 3h1v1H8zM6 4h5v1H6zM5 5h5v1H5zM3 6h1v1H3zM5 6h2v1H5zM2 7h3v1H2zM3 8h1v1H3z"/><path fill="#b86a1e" d="M10 5h1v1H10zM8 6h4v1H8zM6 7h2v1H6zM9 7h2v1H9zM4 8h2v1H4zM7 8h2v1H7zM3 9h4v1H3z"/><path fill="#5a2a0a" d="M4 6h1v1H4zM7 6h1v1H7zM5 7h1v1H5zM8 7h1v1H8zM6 8h1v1H6zM9 8h1v1H9zM7 9h1v1H7zM10 9h1v1H10z"/><path fill="#8a4a12" d="M11 7h1v1H11zM10 8h1v1H10zM8 9h2v1H8zM5 10h4v1H5z"/><path fill="#fff6ea" d="M9 10h3v1H9zM10 11h3v1H10zM11 12h4v1H11zM12 13h3v1H12zM12 14h3v1H12z"/></svg>`,
   raw_shrimp: `<svg viewBox="0 0 16 16"><path d="M4,8 Q8,4 12,8 Q10,12 6,10 Z" fill="#FFA07A"/><circle cx="5" cy="9" r="0.5" fill="#000"/></svg>`,
   cooked_shrimp: `<svg viewBox="0 0 16 16"><path d="M4,8 Q8,4 12,8 Q10,12 6,10 Z" fill="#FF6347"/><circle cx="5" cy="9" r="0.5" fill="#000"/></svg>`,
-  
-  
+
   copper_axe: `<svg viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="10" fill="#8B4513"/><rect x="2" y="3" width="5" height="2" fill="#CD7F32"/><rect x="1" y="4" width="2" height="3" fill="#E9A950"/></svg>`,
   copper_pick: `<svg viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="9" fill="#8B4513"/><path d="M2,14 L8,10 L14,14 L14,12 L8,8 L2,12 Z" fill="#CD7F32"/><path d="M3,13 L8,9.5 L13,13" stroke="#E9A950" stroke-width="1" fill="none"/></svg>`,
   basic_rod: `<svg viewBox="0 0 16 16"><rect x="2" y="7" width="10" height="2" fill="#8B4513"/><line x1="12" y1="8" x2="14" y2="12" stroke="#666" stroke-width="1"/><circle cx="14" cy="12" r="1" fill="#888"/></svg>`,
-  
-  
+
   copper_gloves: `<svg viewBox="0 0 16 16"><path d="M3,6 L5,4 L7,4 L7,8 L5,10 L3,10 Z" fill="#CD7F32"/><path d="M9,6 L11,4 L13,4 L13,10 L11,10 L9,8 Z" fill="#CD7F32"/><rect x="5" y="10" width="6" height="4" fill="#B87333"/></svg>`,
   iron_gloves: `<svg viewBox="0 0 16 16"><path d="M3,6 L5,4 L7,4 L7,8 L5,10 L3,10 Z" fill="#A0A0A0"/><path d="M9,6 L11,4 L13,4 L13,10 L11,10 L9,8 Z" fill="#A0A0A0"/><rect x="5" y="10" width="6" height="4" fill="#808080"/></svg>`,
   steel_gloves: `<svg viewBox="0 0 16 16"><path d="M3,6 L5,4 L7,4 L7,8 L5,10 L3,10 Z" fill="#71797E"/><path d="M9,6 L11,4 L13,4 L13,10 L11,10 L9,8 Z" fill="#71797E"/><rect x="5" y="10" width="6" height="4" fill="#5a6268"/></svg>`,
   cobalt_gloves: `<svg viewBox="0 0 16 16"><path d="M3,6 L5,4 L7,4 L7,8 L5,10 L3,10 Z" fill="#0047AB"/><path d="M9,6 L11,4 L13,4 L13,10 L11,10 L9,8 Z" fill="#0047AB"/><rect x="5" y="10" width="6" height="4" fill="#00308F"/></svg>`,
   titanium_gloves: `<svg viewBox="0 0 16 16"><path d="M3,6 L5,4 L7,4 L7,8 L5,10 L3,10 Z" fill="#3a7a3a"/><path d="M9,6 L11,4 L13,4 L13,10 L11,10 L9,8 Z" fill="#3a7a3a"/><rect x="5" y="10" width="6" height="4" fill="#2a6a2a"/></svg>`,
   mythril_gloves: `<svg viewBox="0 0 16 16"><path d="M3,6 L5,4 L7,4 L7,8 L5,10 L3,10 Z" fill="#9a4a9a"/><path d="M9,6 L11,4 L13,4 L13,10 L11,10 L9,8 Z" fill="#9a4a9a"/><rect x="5" y="10" width="6" height="4" fill="#7a3a7a"/></svg>`,
-  
-  
+
   copper_ring: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#CD7F32" stroke-width="3"/><circle cx="8" cy="8" r="2" fill="#1a1a1a"/></svg>`,
   iron_ring: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#A0A0A0" stroke-width="3"/><circle cx="8" cy="8" r="2" fill="#1a1a1a"/></svg>`,
   gold_ring: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#FFD700" stroke-width="3"/><circle cx="8" cy="8" r="2" fill="#1a1a1a"/></svg>`,
@@ -2122,8 +2070,7 @@ const SVG = {
   diamond_ring: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#E5E4E2" stroke-width="2"/><polygon points="8,2 6,5 10,5" fill="#B9F2FF"/><polygon points="6,5 10,5 8,7" fill="#E0FFFF"/><circle cx="8" cy="8" r="2" fill="#1a1a1a"/></svg>`,
   void_ring: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#4a4a6e" stroke-width="2"/><circle cx="8" cy="4" r="2.5" fill="#6600cc"/><circle cx="8" cy="8" r="2" fill="#1a1a1a"/><path d="M6,3 L10,5 M10,3 L6,5" stroke="#9966ff" stroke-width="0.5"/></svg>`,
   infernal_ring: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#8B0000" stroke-width="2"/><circle cx="8" cy="4" r="2.5" fill="#FF4500"/><circle cx="8" cy="8" r="2" fill="#1a1a1a"/><path d="M6,3 Q8,2 10,3" stroke="#FFD700" stroke-width="0.8" fill="none"/></svg>`,
-  
-  
+
   copper_amulet: `<svg viewBox="0 0 16 16"><circle cx="8" cy="10" r="3" fill="#CD7F32"/><path d="M8,7 L8,2" stroke="#8B4513" stroke-width="1.5"/><circle cx="8" cy="2" r="1" fill="#8B4513"/></svg>`,
   iron_amulet: `<svg viewBox="0 0 16 16"><circle cx="8" cy="10" r="3" fill="#A0A0A0"/><path d="M8,7 L8,2" stroke="#696969" stroke-width="1.5"/><circle cx="8" cy="2" r="1" fill="#696969"/></svg>`,
   gold_amulet: `<svg viewBox="0 0 16 16"><circle cx="8" cy="10" r="3" fill="#FFD700"/><path d="M8,7 L8,2" stroke="#DAA520" stroke-width="1.5"/><circle cx="8" cy="2" r="1" fill="#DAA520"/></svg>`,
@@ -2145,15 +2092,13 @@ const SVG = {
   abyssweave_ring: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#0a1a2e" stroke-width="3"/><circle cx="8" cy="8" r="5" fill="none" stroke="#06b6d4" stroke-width="1.5"/><circle cx="8" cy="3" r="1.5" fill="#0e3a4a"/><circle cx="8" cy="3" r="0.8" fill="#67e8f9"/><path d="M6,3 Q8,1 10,3" stroke="#06b6d4" stroke-width="0.5" fill="none"/></svg>`,
   abyssweave_amulet: `<svg viewBox="0 0 16 16"><polygon points="8,4 10,9 8,12 6,9" fill="#0a1a2e"/><polygon points="8,5 9.5,9 8,11 6.5,9" fill="#0e3a4a"/><circle cx="8" cy="8" r="1.2" fill="#06b6d4"/><circle cx="8" cy="8" r="0.6" fill="#a5f3fc"/><path d="M8,4 L8,2" stroke="#0e3a4a" stroke-width="1.5"/><circle cx="8" cy="1.5" r="1" fill="#0a1a2e"/></svg>`,
   abyssweave_cape: `<svg viewBox="0 0 16 16"><path d="M4,2 L12,2 L14,14 L8,12 L2,14 Z" fill="#0a1a2e"/><path d="M5,3 L11,3 L12,12 L8,10 L4,12 Z" fill="#0e3a4a"/><path d="M6,5 Q8,4 10,5 Q8,7 6,5" fill="#06b6d4"/><path d="M7,8 L9,8 M8,7 L8,9" stroke="#67e8f9" stroke-width="0.5"/></svg>`,
-  
-  
+
   leather_cape: `<svg viewBox="0 0 16 16"><path d="M4,2 L12,2 L14,14 L8,12 L2,14 Z" fill="#8B4513"/><path d="M5,3 L11,3 L12,12 L8,10 L4,12 Z" fill="#A0522D"/></svg>`,
   wool_cape: `<svg viewBox="0 0 16 16"><path d="M4,2 L12,2 L14,14 L8,12 L2,14 Z" fill="#E8E8E8"/><path d="M5,3 L11,3 L12,12 L8,10 L4,12 Z" fill="#F5F5F5"/></svg>`,
   silk_cape: `<svg viewBox="0 0 16 16"><path d="M4,2 L12,2 L14,14 L8,12 L2,14 Z" fill="#DC143C"/><path d="M5,3 L11,3 L12,12 L8,10 L4,12 Z" fill="#FF6347"/></svg>`,
   shadow_cape: `<svg viewBox="0 0 16 16"><path d="M4,2 L12,2 L14,14 L8,12 L2,14 Z" fill="#1a1a2e"/><path d="M5,3 L11,3 L12,12 L8,10 L4,12 Z" fill="#2d2d4a"/><path d="M6,5 L10,5 M7,8 L9,8" stroke="#4a4a6a" stroke-width="0.5"/></svg>`,
   infernal_cape: `<svg viewBox="0 0 16 16"><path d="M4,2 L12,2 L14,14 L8,12 L2,14 Z" fill="#8B0000"/><path d="M5,3 L11,3 L12,12 L8,10 L4,12 Z" fill="#DC143C"/><path d="M6,6 Q8,4 10,6 Q8,8 6,6" fill="#FF4500"/></svg>`,
-  
-  
+
   ectoplasm: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a1e14" d="M5 3h6v1H5zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM3 11h1v1H3zM5 11h1v1H5zM11 11h1v1H11zM13 11h1v1H13zM4 12h1v1H4zM6 12h1v1H6zM8 12h1v1H8zM10 12h1v1H10zM12 12h1v1H12zM7 13h1v1H7zM9 13h1v1H9z"/><path fill="#e2ffe6" d="M5 4h2v1H5zM4 5h1v1H4zM6 6h1v1H6zM5 7h1v1H5z"/><path fill="#a8f8b8" d="M7 4h4v1H7zM5 5h5v1H5zM4 6h2v1H4zM7 6h2v1H7zM3 7h2v1H3zM6 7h1v1H6zM3 8h2v1H3zM3 9h1v1H3z"/><path fill="#6ae68a" d="M10 5h2v1H10zM9 6h3v1H9zM7 7h5v1H7zM5 8h5v1H5zM4 9h4v1H4zM3 10h4v1H3zM4 11h1v1H4z"/><path fill="#3ac066" d="M12 7h1v1H12zM10 8h3v1H10zM8 9h5v1H8zM7 10h4v1H7zM6 11h3v1H6zM7 12h1v1H7z"/><path fill="#1e8a46" d="M11 10h2v1H11zM9 11h2v1H9zM12 11h1v1H12zM9 12h1v1H9z"/></svg>`,
   vital_essence: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#061a22" d="M7 1h2v1H7zM6 2h1v1H6zM9 2h1v1H9zM6 3h1v1H6zM9 3h1v1H9zM5 4h2v1H5zM9 4h1v1H9zM4 5h1v1H4zM10 5h1v1H10zM3 6h1v1H3zM11 6h1v1H11zM3 7h1v1H3zM12 7h1v1H12zM2 8h1v1H2zM12 8h1v1H12zM2 9h1v1H2zM12 9h1v1H12zM2 10h1v1H2zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM3 12h1v1H3zM11 12h1v1H11zM4 13h2v1H4zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#7a6040" d="M7 2h1v1H7z"/><path fill="#4a3a2a" d="M8 2h1v1H8zM7 3h2v1H7z"/><path fill="#2a4a58" d="M7 4h2v1H7zM5 5h5v1H5zM4 6h7v1H4z"/><path fill="#e2fbff" d="M4 7h2v1H4zM3 8h3v1H3zM3 9h3v1H3z"/><path fill="#3ad8f0" d="M6 7h6v1H6zM6 8h2v1H6zM9 8h3v1H9zM6 9h1v1H6zM8 9h1v1H8zM10 9h1v1H10zM3 10h5v1H3zM9 10h1v1H9zM4 11h5v1H4zM4 12h4v1H4zM6 13h1v1H6z"/><path fill="#e6fdff" d="M8 8h1v1H8zM7 9h1v1H7zM9 9h1v1H9zM8 10h1v1H8z"/><path fill="#1a9ab8" d="M11 9h1v1H11zM10 10h2v1H10zM9 11h3v1H9zM8 12h3v1H8zM7 13h3v1H7z"/></svg>`,
   rotten_flesh: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#141a0c" d="M4 3h8v1H4zM3 4h1v1H3zM12 4h1v1H12zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h3v1H3zM11 12h2v1H11zM6 13h5v1H6z"/><path fill="#b4c48a" d="M4 4h3v1H4zM3 5h2v1H3zM3 6h1v1H3z"/><path fill="#94a46a" d="M7 4h5v1H7zM5 5h6v1H5zM4 6h5v1H4zM2 7h3v1H2zM2 8h4v1H2zM2 9h2v1H2z"/><path fill="#768a52" d="M11 5h2v1H11zM9 6h1v1H9zM11 6h2v1H11zM7 7h4v1H7zM12 7h1v1H12zM6 8h5v1H6zM4 9h2v1H4zM7 9h2v1H7zM3 10h5v1H3zM3 11h3v1H3z"/><path fill="#44562e" d="M10 6h1v1H10zM6 9h1v1H6zM12 10h1v1H12zM11 11h2v1H11zM9 12h2v1H9z"/><path fill="#6a4a6a" d="M5 7h2v1H5zM11 7h1v1H11zM9 10h2v1H9z"/><path fill="#5a6e3e" d="M13 7h1v1H13zM11 8h3v1H11zM9 9h5v1H9zM8 10h1v1H8zM11 10h1v1H11zM6 11h5v1H6zM6 12h3v1H6z"/></svg>`,
@@ -2255,8 +2200,7 @@ const SVG = {
   abyssal_combat_xp_potion: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a0518" d="M7 0h2v1H7zM6 1h1v1H6zM9 1h1v1H9zM6 2h1v1H6zM9 2h1v1H9zM5 3h2v1H5zM9 3h2v1H9zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM3 7h1v1H3zM12 7h1v1H12zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM4 12h1v1H4zM11 12h1v1H11zM5 13h1v1H5zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#5a2fd0" d="M7 1h2v1H7zM8 2h1v1H8z"/><path fill="#9a7aff" d="M7 2h1v1H7z"/><path fill="#2a1a48" d="M7 3h2v1H7zM5 4h6v1H5zM5 5h7v1H5z"/><path fill="#b8a0e8" d="M4 5h1v1H4zM4 6h1v1H4zM4 7h1v1H4z"/><path fill="#cbd5e1" d="M5 6h6v1H5zM5 7h3v1H5zM9 7h2v1H9zM4 8h3v1H4zM8 8h1v1H8zM10 8h1v1H10zM4 9h2v1H4zM7 9h1v1H7zM9 9h1v1H9zM4 10h3v1H4zM8 10h1v1H8zM10 10h1v1H10zM4 11h2v1H4zM7 11h3v1H7zM6 12h3v1H6z"/><path fill="#64748b" d="M11 6h1v1H11zM11 7h1v1H11zM11 8h1v1H11zM11 9h1v1H11zM11 10h1v1H11zM11 11h1v1H11zM5 12h1v1H5zM9 12h2v1H9zM6 13h4v1H6z"/><path fill="#1e3a8a" d="M8 7h1v1H8zM7 8h1v1H7zM9 8h1v1H9zM6 9h1v1H6zM8 9h1v1H8zM10 9h1v1H10zM7 10h1v1H7zM9 10h1v1H9zM6 11h1v1H6zM10 11h1v1H10z"/></svg>`,
   abyssal_fortune_potion: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a0518" d="M7 0h2v1H7zM6 1h1v1H6zM9 1h1v1H9zM6 2h1v1H6zM9 2h1v1H9zM5 3h2v1H5zM9 3h2v1H9zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM3 7h1v1H3zM12 7h1v1H12zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM4 12h1v1H4zM11 12h1v1H11zM5 13h1v1H5zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#5a2fd0" d="M7 1h2v1H7zM8 2h1v1H8z"/><path fill="#9a7aff" d="M7 2h1v1H7z"/><path fill="#2a1a48" d="M7 3h2v1H7zM5 4h6v1H5zM5 5h7v1H5z"/><path fill="#b8a0e8" d="M4 5h1v1H4zM4 6h1v1H4zM4 7h1v1H4z"/><path fill="#fbbf24" d="M5 6h6v1H5zM5 7h2v1H5zM10 7h1v1H10zM4 8h2v1H4zM8 8h1v1H8zM4 9h2v1H4zM7 9h1v1H7zM9 9h1v1H9zM4 10h2v1H4zM8 10h1v1H8zM4 11h3v1H4zM6 12h3v1H6z"/><path fill="#a16207" d="M11 6h1v1H11zM11 7h1v1H11zM11 8h1v1H11zM11 9h1v1H11zM11 10h1v1H11zM10 11h2v1H10zM5 12h1v1H5zM9 12h2v1H9zM6 13h4v1H6z"/><path fill="#5a3a04" d="M7 7h3v1H7zM6 8h2v1H6zM9 8h2v1H9zM6 9h1v1H6zM8 9h1v1H8zM10 9h1v1H10zM6 10h2v1H6zM9 10h2v1H9zM7 11h3v1H7z"/></svg>`,
   supreme_fortune_potion: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#140e06" d="M5 0h1v1H5zM10 0h1v1H10zM5 1h1v1H5zM10 1h1v1H10zM6 2h1v1H6zM9 2h1v1H9zM5 3h2v1H5zM9 3h2v1H9zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM2 6h1v1H2zM13 6h1v1H13zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM1 10h1v1H1zM14 10h1v1H14zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM12 12h1v1H12zM4 13h1v1H4zM11 13h1v1H11zM5 14h6v1H5z"/><path fill="#d4a024" d="M6 0h4v1H6zM7 1h3v1H7zM7 2h2v1H7zM5 13h1v1H5zM7 13h4v1H7z"/><path fill="#ffe08a" d="M6 1h1v1H6zM6 13h1v1H6z"/><path fill="#3e3a34" d="M7 3h2v1H7zM6 4h5v1H6zM5 5h7v1H5z"/><path fill="#fff1c8" d="M5 4h1v1H5zM4 5h1v1H4zM3 6h1v1H3zM2 7h1v1H2zM2 8h1v1H2z"/><path fill="#fbbf24" d="M4 6h8v1H4zM3 7h4v1H3zM10 7h3v1H10zM3 8h3v1H3zM8 8h1v1H8zM11 8h2v1H11zM2 9h4v1H2zM7 9h1v1H7zM9 9h1v1H9zM11 9h2v1H11zM2 10h4v1H2zM8 10h1v1H8zM11 10h1v1H11zM3 11h4v1H3zM10 11h1v1H10zM5 12h5v1H5z"/><path fill="#a16207" d="M12 6h1v1H12zM13 7h1v1H13zM13 8h1v1H13zM13 9h1v1H13zM12 10h2v1H12zM11 11h2v1H11zM4 12h1v1H4zM10 12h2v1H10z"/><path fill="#5a3a04" d="M7 7h3v1H7zM6 8h2v1H6zM9 8h2v1H9zM6 9h1v1H6zM8 9h1v1H8zM10 9h1v1H10zM6 10h2v1H6zM9 10h2v1H9zM7 11h3v1H7z"/></svg>`,
- 
-  
+
   abyssal_attack_potion: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a0518" d="M7 0h2v1H7zM6 1h1v1H6zM9 1h1v1H9zM6 2h1v1H6zM9 2h1v1H9zM5 3h2v1H5zM9 3h2v1H9zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM3 7h1v1H3zM12 7h1v1H12zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM4 12h1v1H4zM11 12h1v1H11zM5 13h1v1H5zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#5a2fd0" d="M7 1h2v1H7zM8 2h1v1H8z"/><path fill="#9a7aff" d="M7 2h1v1H7z"/><path fill="#2a1a48" d="M7 3h2v1H7zM5 4h6v1H5zM5 5h7v1H5z"/><path fill="#b8a0e8" d="M4 5h1v1H4zM4 6h1v1H4zM4 7h1v1H4z"/><path fill="#fb923c" d="M5 6h6v1H5zM5 7h4v1H5zM4 8h4v1H4zM10 8h1v1H10zM4 9h2v1H4zM7 9h1v1H7zM9 9h2v1H9zM4 10h3v1H4zM8 10h3v1H8zM4 11h2v1H4zM7 11h1v1H7zM9 11h1v1H9zM6 12h3v1H6z"/><path fill="#c2410c" d="M11 6h1v1H11zM11 7h1v1H11zM11 8h1v1H11zM11 9h1v1H11zM11 10h1v1H11zM10 11h2v1H10zM5 12h1v1H5zM9 12h2v1H9zM6 13h4v1H6z"/><path fill="#fff1e0" d="M9 7h2v1H9zM8 8h2v1H8zM6 9h1v1H6zM8 9h1v1H8zM7 10h1v1H7zM6 11h1v1H6zM8 11h1v1H8z"/></svg>`,
   abyssal_strength_potion: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a0518" d="M7 0h2v1H7zM6 1h1v1H6zM9 1h1v1H9zM6 2h1v1H6zM9 2h1v1H9zM5 3h2v1H5zM9 3h2v1H9zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM3 7h1v1H3zM12 7h1v1H12zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM4 12h1v1H4zM11 12h1v1H11zM5 13h1v1H5zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#5a2fd0" d="M7 1h2v1H7zM8 2h1v1H8z"/><path fill="#9a7aff" d="M7 2h1v1H7z"/><path fill="#2a1a48" d="M7 3h2v1H7zM5 4h6v1H5zM5 5h7v1H5z"/><path fill="#b8a0e8" d="M4 5h1v1H4zM4 6h1v1H4zM4 7h1v1H4z"/><path fill="#ef4444" d="M5 6h6v1H5zM5 7h6v1H5zM4 8h2v1H4zM7 8h3v1H7zM4 9h2v1H4zM4 10h2v1H4zM7 10h3v1H7zM4 11h6v1H4zM6 12h3v1H6z"/><path fill="#991b1b" d="M11 6h1v1H11zM11 7h1v1H11zM11 8h1v1H11zM11 9h1v1H11zM11 10h1v1H11zM10 11h2v1H10zM5 12h1v1H5zM9 12h2v1H9zM6 13h4v1H6z"/><path fill="#ffe4e4" d="M6 8h1v1H6zM10 8h1v1H10zM6 9h5v1H6zM6 10h1v1H6zM10 10h1v1H10z"/></svg>`,
   abyssal_defense_potion: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a0518" d="M7 0h2v1H7zM6 1h1v1H6zM9 1h1v1H9zM6 2h1v1H6zM9 2h1v1H9zM5 3h2v1H5zM9 3h2v1H9zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM3 7h1v1H3zM12 7h1v1H12zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM4 12h1v1H4zM11 12h1v1H11zM5 13h1v1H5zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#5a2fd0" d="M7 1h2v1H7zM8 2h1v1H8z"/><path fill="#9a7aff" d="M7 2h1v1H7z"/><path fill="#2a1a48" d="M7 3h2v1H7zM5 4h6v1H5zM5 5h7v1H5z"/><path fill="#b8a0e8" d="M4 5h1v1H4zM4 6h1v1H4zM4 7h1v1H4z"/><path fill="#3b82f6" d="M5 6h6v1H5zM5 7h1v1H5zM4 8h2v1H4zM4 9h2v1H4zM4 10h3v1H4zM10 10h1v1H10zM4 11h4v1H4zM9 11h1v1H9zM6 12h3v1H6z"/><path fill="#1e40af" d="M11 6h1v1H11zM11 7h1v1H11zM11 8h1v1H11zM11 9h1v1H11zM11 10h1v1H11zM10 11h2v1H10zM5 12h1v1H5zM9 12h2v1H9zM6 13h4v1H6z"/><path fill="#e0ecff" d="M6 7h5v1H6zM6 8h5v1H6zM6 9h5v1H6zM7 10h3v1H7zM8 11h1v1H8z"/></svg>`,
@@ -2365,13 +2309,11 @@ const SVG = {
   heart_slime_jelly: `<svg viewBox="0 0 16 16"><path d="M8,13 Q3,9 3,6 Q3,3 6,3 Q7.5,3 8,4.5 Q8.5,3 10,3 Q13,3 13,6 Q13,9 8,13Z" fill="#ff6b8a" opacity="0.9"/><path d="M8,11 Q5,8 5,6.5 Q5,5 6.5,5 Q7.2,5 8,6 Q8.8,5 9.5,5 Q11,5 11,6.5 Q11,8 8,11Z" fill="#ff9eb5" opacity="0.7"/><circle cx="6.5" cy="5.5" r="0.6" fill="#fff" opacity="0.6"/></svg>`,
   ancient_bone: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#26200e" d="M10 0h1v1H10zM9 1h1v1H9zM11 1h2v1H11zM8 2h1v1H8zM13 2h1v1H13zM8 3h1v1H8zM14 3h1v1H14zM8 4h1v1H8zM14 4h1v1H14zM7 5h1v1H7zM14 5h1v1H14zM6 6h1v1H6zM14 6h1v1H14zM5 7h1v1H5zM11 7h3v1H11zM2 8h3v1H2zM10 8h1v1H10zM1 9h1v1H1zM9 9h1v1H9zM0 10h1v1H0zM8 10h1v1H8zM1 11h1v1H1zM7 11h1v1H7zM1 12h1v1H1zM7 12h1v1H7zM2 13h1v1H2zM7 13h1v1H7zM3 14h4v1H3z"/><path fill="#f0e2b0" d="M10 1h1v1H10zM9 2h1v1H9zM12 3h1v1H12zM11 4h1v1H11zM2 9h1v1H2zM1 10h1v1H1zM4 11h1v1H4zM3 12h1v1H3z"/><path fill="#dccb90" d="M10 2h3v1H10zM9 3h2v1H9zM9 4h1v1H9zM12 4h2v1H12zM8 5h1v1H8zM11 5h2v1H11zM7 6h2v1H7zM11 6h1v1H11zM6 7h1v1H6zM5 8h2v1H5zM3 9h3v1H3zM2 10h2v1H2zM2 11h1v1H2zM5 11h2v1H5zM2 12h1v1H2zM4 12h2v1H4zM4 13h1v1H4z"/><path fill="#bfae72" d="M11 3h1v1H11zM10 4h1v1H10zM10 5h1v1H10zM13 5h1v1H13zM9 6h1v1H9zM12 6h1v1H12zM8 7h1v1H8zM4 10h2v1H4zM3 11h1v1H3zM6 12h1v1H6zM5 13h1v1H5z"/><path fill="#9a8a52" d="M13 3h1v1H13zM13 6h1v1H13zM9 7h2v1H9zM8 8h2v1H8zM7 9h2v1H7zM6 10h2v1H6zM3 13h1v1H3zM6 13h1v1H6z"/><path fill="#6a5a30" d="M9 5h1v1H9zM10 6h1v1H10zM7 7h1v1H7zM7 8h1v1H7zM6 9h1v1H6z"/></svg>`,
   bowstring: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a2014" d="M5 4h6v1H5zM4 5h1v1H4zM11 5h1v1H11zM3 6h1v1H3zM6 6h4v1H6zM12 6h1v1H12zM3 7h1v1H3zM5 7h1v1H5zM10 7h1v1H10zM12 7h2v1H12zM3 8h1v1H3zM5 8h1v1H5zM10 8h1v1H10zM12 8h1v1H12zM14 8h1v1H14zM3 9h1v1H3zM5 9h1v1H5zM7 9h1v1H7zM12 9h1v1H12zM14 9h1v1H14zM3 10h1v1H3zM11 10h1v1H11zM14 10h1v1H14zM4 11h1v1H4zM7 11h4v1H7zM14 11h1v1H14zM5 12h1v1H5zM12 12h2v1H12zM15 12h1v1H15zM6 13h6v1H6zM13 13h1v1H13zM15 13h1v1H15zM14 14h1v1H14z"/><path fill="#efdcb4" d="M5 5h6v1H5zM4 6h2v1H4zM10 6h2v1H10zM4 7h1v1H4zM6 7h4v1H6zM11 7h1v1H11zM4 8h1v1H4zM6 8h1v1H6z"/><path fill="#fff4dc" d="M7 8h2v1H7zM8 9h2v1H8z"/><path fill="#d4bc8a" d="M9 8h1v1H9zM11 8h1v1H11zM4 9h1v1H4zM6 9h1v1H6zM10 9h2v1H10zM4 10h7v1H4zM12 10h1v1H12zM5 11h2v1H5zM11 11h2v1H11zM6 12h6v1H6z"/><path fill="#a8905e" d="M13 8h1v1H13zM13 9h1v1H13zM13 10h1v1H13zM13 11h1v1H13zM14 12h1v1H14zM14 13h1v1H14z"/></svg>`,
-  
-  
+
   arrow: `<svg viewBox="0 0 16 16"><rect x="2" y="7" width="10" height="2" fill="#8B4513"/><polygon points="12,5 12,11 15,8" fill="#A0A0A0"/><path d="M2,6 L1,8 L2,10" stroke="#654321" fill="none"/></svg>`,
   potion: `<svg viewBox="0 0 16 16"><rect x="6" y="1" width="4" height="2" fill="#5A2D5A"/><path d="M6,3 L5,5 L5,12 Q8,14 11,12 L11,5 L10,3 Z" fill="#3A1E3A" stroke="#8C7C8C" stroke-width="0.7" stroke-linejoin="round"/><path d="M6,5 L6,11 Q8,12.5 10,11 L10,5 Z" fill="#A93FA5"/><rect x="6.35" y="5.6" width="0.5" height="4.4" fill="#FFFFFF" opacity="0.22"/><circle cx="7.1" cy="7.6" r="0.42" fill="#FFF" opacity="0.7"/><circle cx="9" cy="9.1" r="0.32" fill="#FFF" opacity="0.7"/></svg>`,
   player: `<svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" fill="#D2B48C"/><rect x="5" y="8" width="6" height="6" fill="#4682B4"/><rect x="4" y="9" width="2" height="4" fill="#D2B48C"/><rect x="10" y="9" width="2" height="4" fill="#D2B48C"/></svg>`,
-  
-  
+
   frozen_pelt: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0e2230" d="M3 2h1v1H3zM5 2h1v1H5zM9 2h1v1H9zM12 2h2v1H12zM2 3h1v1H2zM4 3h1v1H4zM6 3h3v1H6zM10 3h2v1H10zM14 3h1v1H14zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM1 6h1v1H1zM13 6h1v1H13zM2 7h1v1H2zM14 7h1v1H14zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM1 10h1v1H1zM13 10h1v1H13zM2 11h1v1H2zM14 11h1v1H14zM2 12h1v1H2zM5 12h3v1H5zM9 12h2v1H9zM13 12h1v1H13zM2 13h1v1H2zM4 13h1v1H4zM8 13h1v1H8zM10 13h1v1H10zM12 13h1v1H12zM3 14h1v1H3zM11 14h1v1H11z"/><path fill="#ffffff" d="M3 3h1v1H3zM3 4h4v1H3zM3 5h2v1H3zM3 6h1v1H3zM5 6h1v1H5zM10 7h1v1H10zM6 10h1v1H6z"/><path fill="#c2e0ee" d="M5 3h1v1H5zM9 3h1v1H9zM13 3h1v1H13zM7 4h2v1H7zM12 4h1v1H12zM7 5h2v1H7zM11 5h2v1H11zM2 6h1v1H2zM7 6h6v1H7zM7 7h3v1H7zM11 7h3v1H11zM6 8h5v1H6zM4 9h5v1H4zM2 10h4v1H2zM7 10h2v1H7zM3 11h3v1H3zM7 11h2v1H7zM13 11h1v1H13zM3 12h1v1H3zM8 12h1v1H8zM3 13h1v1H3zM11 13h1v1H11z"/><path fill="#e6f4fc" d="M12 3h1v1H12zM9 4h3v1H9zM5 5h2v1H5zM9 5h2v1H9zM4 6h1v1H4zM6 6h1v1H6zM3 7h4v1H3zM3 8h1v1H3zM5 8h1v1H5zM3 9h1v1H3z"/><path fill="#a5f3fc" d="M4 8h1v1H4zM11 10h1v1H11z"/><path fill="#94c4dc" d="M11 8h2v1H11zM9 9h4v1H9zM9 10h2v1H9zM6 11h1v1H6zM9 11h2v1H9zM4 12h1v1H4z"/><path fill="#6aa4c4" d="M12 10h1v1H12zM11 11h2v1H11zM11 12h2v1H11z"/></svg>`,
   frost_bone: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0e2230" d="M9 1h3v1H9zM8 2h1v1H8zM12 2h1v1H12zM8 3h1v1H8zM13 3h1v1H13zM8 4h1v1H8zM14 4h1v1H14zM7 5h1v1H7zM14 5h1v1H14zM6 6h1v1H6zM13 6h1v1H13zM5 7h1v1H5zM10 7h3v1H10zM2 8h3v1H2zM9 8h1v1H9zM1 9h1v1H1zM8 9h1v1H8zM1 10h1v1H1zM7 10h1v1H7zM1 11h1v1H1zM7 11h1v1H7zM2 12h1v1H2zM7 12h1v1H7zM3 13h1v1H3zM6 13h1v1H6zM4 14h2v1H4z"/><path fill="#ffffff" d="M9 2h2v1H9zM9 3h1v1H9zM11 4h1v1H11zM10 5h1v1H10zM2 9h1v1H2zM5 10h1v1H5zM4 11h1v1H4z"/><path fill="#e6f6fc" d="M11 2h1v1H11zM10 3h1v1H10zM9 4h1v1H9zM12 4h2v1H12zM8 5h2v1H8zM11 5h2v1H11zM7 6h2v1H7zM11 6h1v1H11zM6 7h2v1H6zM5 8h2v1H5zM3 9h2v1H3zM2 10h2v1H2zM2 11h1v1H2zM5 11h2v1H5zM4 12h2v1H4zM4 13h1v1H4z"/><path fill="#bfe2f0" d="M11 3h2v1H11zM10 4h1v1H10zM13 5h1v1H13zM12 6h1v1H12zM5 9h2v1H5zM4 10h1v1H4zM3 11h1v1H3zM3 12h1v1H3zM6 12h1v1H6zM5 13h1v1H5z"/><path fill="#a5f3fc" d="M9 6h1v1H9zM7 8h1v1H7zM6 10h1v1H6z"/><path fill="#8cc4dc" d="M10 6h1v1H10zM9 7h1v1H9zM8 8h1v1H8zM7 9h1v1H7z"/><path fill="#ffffff" d="M8 7h1v1H8z"/></svg>`,
   giant_frost_bone: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0e2230" d="M9 0h4v1H9zM8 1h1v1H8zM13 1h1v1H13zM7 2h1v1H7zM14 2h1v1H14zM8 3h1v1H8zM14 3h1v1H14zM8 4h1v1H8zM15 4h1v1H15zM7 5h1v1H7zM15 5h1v1H15zM6 6h1v1H6zM15 6h1v1H15zM2 7h2v1H2zM5 7h1v1H5zM11 7h4v1H11zM1 8h1v1H1zM4 8h1v1H4zM10 8h1v1H10zM0 9h1v1H0zM9 9h1v1H9zM0 10h1v1H0zM8 10h1v1H8zM0 11h1v1H0zM7 11h1v1H7zM0 12h1v1H0zM7 12h1v1H7zM1 13h1v1H1zM7 13h1v1H7zM2 14h2v1H2zM7 14h1v1H7zM4 15h3v1H4z"/><path fill="#ffffff" d="M9 1h2v1H9zM8 2h2v1H8zM12 3h1v1H12zM11 4h1v1H11zM2 8h2v1H2zM1 9h2v1H1zM1 10h1v1H1zM3 11h2v1H3zM3 12h1v1H3z"/><path fill="#e6f6fc" d="M11 1h2v1H11zM10 2h2v1H10zM9 3h2v1H9zM13 3h1v1H13zM9 4h1v1H9zM12 4h3v1H12zM8 5h1v1H8zM11 5h3v1H11zM7 6h1v1H7zM11 6h2v1H11zM6 7h1v1H6zM5 8h1v1H5zM3 9h2v1H3zM2 10h2v1H2zM1 11h2v1H1zM5 11h2v1H5zM1 12h1v1H1zM4 12h2v1H4zM3 13h2v1H3z"/><path fill="#bfe2f0" d="M12 2h2v1H12zM11 3h1v1H11zM10 4h1v1H10zM9 5h1v1H9zM14 5h1v1H14zM8 6h1v1H8zM13 6h1v1H13zM7 7h2v1H7zM6 8h1v1H6zM5 9h1v1H5zM4 10h2v1H4zM2 12h1v1H2zM6 12h1v1H6zM2 13h1v1H2zM5 13h2v1H5zM4 14h2v1H4z"/><path fill="#a5f3fc" d="M10 5h1v1H10zM9 6h1v1H9zM7 8h2v1H7zM6 9h1v1H6z"/><path fill="#8cc4dc" d="M10 6h1v1H10zM14 6h1v1H14zM9 7h2v1H9zM9 8h1v1H9zM7 9h2v1H7zM6 10h2v1H6zM6 14h1v1H6z"/></svg>`,
@@ -2397,8 +2339,7 @@ const SVG = {
   cooked_dragon_meat: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#200a02" d="M4 3h8v1H4zM3 4h1v1H3zM12 4h2v1H12zM2 5h1v1H2zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM0 8h1v1H0zM14 8h1v1H14zM0 9h1v1H0zM14 9h1v1H14zM1 10h1v1H1zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM11 12h2v1H11zM4 13h7v1H4z"/><path fill="#b06a30" d="M4 4h2v1H4zM3 5h1v1H3zM2 6h1v1H2z"/><path fill="#f0d0a0" d="M6 4h6v1H6zM4 5h2v1H4zM12 5h1v1H12zM3 6h1v1H3zM13 6h1v1H13z"/><path fill="#884818" d="M6 5h6v1H6zM13 5h1v1H13zM5 6h2v1H5zM8 6h2v1H8zM12 6h1v1H12zM2 7h3v1H2zM6 7h2v1H6zM9 7h1v1H9zM1 8h3v1H1zM5 8h1v1H5zM7 8h2v1H7zM1 9h4v1H1zM6 9h1v1H6zM3 10h2v1H3z"/><path fill="#3a1404" d="M4 6h1v1H4zM7 6h1v1H7zM5 7h1v1H5zM6 8h1v1H6zM7 9h1v1H7zM10 9h1v1H10z"/><path fill="#fff0dc" d="M10 6h2v1H10zM10 7h1v1H10z"/><path fill="#e0aa70" d="M8 7h1v1H8zM4 8h1v1H4zM9 8h1v1H9zM5 9h1v1H5zM11 9h1v1H11zM12 10h1v1H12zM7 11h2v1H7z"/><path fill="#7a4a28" d="M11 7h1v1H11z"/><path fill="#5e2e0c" d="M12 7h2v1H12zM10 8h4v1H10zM8 9h2v1H8zM12 9h2v1H12zM5 10h7v1H5zM4 11h3v1H4zM9 11h4v1H9zM6 12h5v1H6z"/><path fill="#3a1206" d="M2 10h1v1H2zM3 11h1v1H3zM4 12h2v1H4z"/></svg>`,
   raw_frost_dragon_meat: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#121e2a" d="M4 3h8v1H4zM3 4h1v1H3zM12 4h2v1H12zM2 5h1v1H2zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM0 8h1v1H0zM14 8h1v1H14zM0 9h1v1H0zM14 9h1v1H14zM1 10h1v1H1zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM11 12h2v1H11zM4 13h7v1H4z"/><path fill="#e2b6c4" d="M4 4h2v1H4zM3 5h1v1H3zM2 6h1v1H2z"/><path fill="#ffffff" d="M6 4h6v1H6zM4 5h2v1H4zM12 5h1v1H12zM3 6h1v1H3zM13 6h1v1H13z"/><path fill="#c890a4" d="M6 5h6v1H6zM13 5h1v1H13zM4 6h6v1H4zM12 6h1v1H12zM2 7h6v1H2zM9 7h1v1H9zM1 8h3v1H1zM5 8h4v1H5zM1 9h4v1H1zM6 9h2v1H6zM3 10h2v1H3z"/><path fill="#ffffff" d="M10 6h2v1H10zM10 7h1v1H10z"/><path fill="#fbeef2" d="M8 7h1v1H8zM4 8h1v1H4zM9 8h1v1H9zM5 9h1v1H5zM11 9h1v1H11zM12 10h1v1H12zM7 11h2v1H7z"/><path fill="#a888a0" d="M11 7h1v1H11z"/><path fill="#9e6a80" d="M12 7h2v1H12zM10 8h4v1H10zM8 9h3v1H8zM12 9h2v1H12zM5 10h7v1H5zM4 11h3v1H4zM9 11h4v1H9zM6 12h5v1H6z"/><path fill="#7ab8d8" d="M2 10h1v1H2zM3 11h1v1H3zM4 12h2v1H4z"/></svg>`,
   cooked_frost_dragon_meat: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1208" d="M4 3h8v1H4zM3 4h1v1H3zM12 4h2v1H12zM2 5h1v1H2zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM0 8h1v1H0zM14 8h1v1H14zM0 9h1v1H0zM14 9h1v1H14zM1 10h1v1H1zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM11 12h2v1H11zM4 13h7v1H4z"/><path fill="#c89a5a" d="M4 4h2v1H4zM3 5h1v1H3zM2 6h1v1H2z"/><path fill="#f6e2c0" d="M6 4h6v1H6zM4 5h2v1H4zM12 5h1v1H12zM3 6h1v1H3zM13 6h1v1H13z"/><path fill="#a07034" d="M6 5h6v1H6zM13 5h1v1H13zM5 6h2v1H5zM8 6h2v1H8zM12 6h1v1H12zM2 7h3v1H2zM6 7h2v1H6zM9 7h1v1H9zM1 8h3v1H1zM5 8h1v1H5zM7 8h2v1H7zM1 9h4v1H1zM6 9h1v1H6zM3 10h2v1H3z"/><path fill="#4a2008" d="M4 6h1v1H4zM7 6h1v1H7zM5 7h1v1H5zM6 8h1v1H6zM7 9h1v1H7zM10 9h1v1H10z"/><path fill="#fff4e0" d="M10 6h2v1H10zM10 7h1v1H10z"/><path fill="#f2d8a8" d="M8 7h1v1H8zM4 8h1v1H4zM9 8h1v1H9zM5 9h1v1H5zM11 9h1v1H11zM12 10h1v1H12zM7 11h2v1H7z"/><path fill="#8a6a40" d="M11 7h1v1H11z"/><path fill="#7a4c1c" d="M12 7h2v1H12zM10 8h4v1H10zM8 9h2v1H8zM12 9h2v1H12zM5 10h7v1H5zM4 11h3v1H4zM9 11h4v1H9zM6 12h5v1H6z"/><path fill="#5a8aa8" d="M2 10h1v1H2zM3 11h1v1H3zM4 12h2v1H4z"/></svg>`,
-  
-  
+
   glyphstone: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1b1824" d="M6 1h4v1H6zM5 2h1v1H5zM10 2h1v1H10zM3 3h2v1H3zM11 3h2v1H11zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h2v1H3zM11 12h2v1H11zM5 13h1v1H5zM10 13h1v1H10zM6 14h4v1H6z"/><path fill="#b0aac4" d="M6 2h4v1H6zM5 3h4v1H5zM3 4h4v1H3zM3 5h2v1H3zM3 6h1v1H3z"/><path fill="#8f89a3" d="M9 3h2v1H9zM7 4h1v1H7zM9 4h3v1H9zM5 5h2v1H5zM9 5h2v1H9zM4 6h4v1H4zM3 7h4v1H3zM3 8h3v1H3zM3 9h1v1H3z"/><path fill="#b79cff" d="M8 4h1v1H8zM7 5h2v1H7zM8 6h2v1H8zM6 8h1v1H6zM8 8h1v1H8zM10 8h1v1H10zM8 9h1v1H8zM8 10h1v1H8zM7 11h1v1H7zM9 11h1v1H9z"/><path fill="#6d677f" d="M12 4h1v1H12zM11 5h2v1H11zM10 6h3v1H10zM7 7h1v1H7zM9 7h4v1H9zM7 8h1v1H7zM9 8h1v1H9zM4 9h4v1H4zM3 10h5v1H3zM3 11h3v1H3z"/><path fill="#f3efff" d="M8 7h1v1H8z"/><path fill="#4f4961" d="M11 8h2v1H11zM9 9h4v1H9zM9 10h3v1H9zM6 11h1v1H6zM8 11h1v1H8zM10 11h1v1H10zM5 12h4v1H5zM6 13h1v1H6z"/><path fill="#373245" d="M12 10h1v1H12zM11 11h2v1H11zM9 12h2v1H9zM7 13h3v1H7z"/></svg>`,
   minor_imbued_glyph: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#121018" d="M4 2h8v1H4zM3 3h1v1H3zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM12 12h1v1H12zM4 13h8v1H4z"/><path fill="#8a8496" d="M4 3h6v1H4zM3 4h1v1H3zM3 5h1v1H3zM3 6h1v1H3zM3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3zM3 10h1v1H3z"/><path fill="#6a6476" d="M10 3h2v1H10zM4 4h8v1H4zM4 5h3v1H4zM8 5h3v1H8zM4 6h3v1H4zM8 6h3v1H8zM4 7h2v1H4zM9 7h2v1H9zM4 8h3v1H4zM8 8h3v1H8zM4 9h3v1H4zM8 9h3v1H8zM4 10h7v1H4zM3 11h1v1H3z"/><path fill="#55505e" d="M12 4h1v1H12zM11 5h2v1H11zM11 6h2v1H11zM11 7h2v1H11zM11 8h2v1H11zM11 9h2v1H11zM11 10h2v1H11zM4 11h7v1H4z"/><path fill="#a8b4d0" d="M7 5h1v1H7zM7 6h1v1H7zM6 7h3v1H6zM7 8h1v1H7zM7 9h1v1H7z"/><path fill="#423e4a" d="M11 11h2v1H11zM4 12h8v1H4z"/></svg>`,
   lesser_imbued_glyph: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#121018" d="M4 2h8v1H4zM3 3h1v1H3zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM12 12h1v1H12zM4 13h8v1H4z"/><path fill="#8a8496" d="M4 3h6v1H4zM3 4h1v1H3zM3 5h1v1H3zM3 6h1v1H3zM3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3zM3 10h1v1H3z"/><path fill="#6a6476" d="M10 3h2v1H10zM5 4h2v1H5zM8 4h2v1H8zM11 4h1v1H11zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8zM10 5h1v1H10zM4 6h2v1H4zM9 6h2v1H9zM4 7h3v1H4zM8 7h3v1H8zM4 8h3v1H4zM8 8h3v1H8zM4 9h3v1H4zM8 9h3v1H8zM4 10h2v1H4zM9 10h2v1H9zM3 11h1v1H3z"/><path fill="#6aa0ff" d="M4 4h1v1H4zM7 4h1v1H7zM10 4h1v1H10zM5 5h1v1H5zM7 5h1v1H7zM9 5h1v1H9zM6 6h3v1H6zM7 7h1v1H7zM7 8h1v1H7zM7 9h1v1H7zM6 10h3v1H6z"/><path fill="#55505e" d="M12 4h1v1H12zM11 5h2v1H11zM11 6h2v1H11zM11 7h2v1H11zM11 8h2v1H11zM11 9h2v1H11zM11 10h2v1H11zM4 11h7v1H4z"/><path fill="#423e4a" d="M11 11h2v1H11zM4 12h8v1H4z"/></svg>`,
@@ -2409,8 +2350,7 @@ const SVG = {
   abyssal_imbued_glyph: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0c0618" d="M4 2h8v1H4zM3 3h1v1H3zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM12 12h1v1H12zM4 13h8v1H4z"/><path fill="#5a4e80" d="M4 3h6v1H4zM3 4h1v1H3zM3 5h1v1H3zM3 6h1v1H3zM3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3zM3 10h1v1H3z"/><path fill="#423866" d="M10 3h2v1H10zM4 4h2v1H4zM9 4h3v1H9zM4 5h1v1H4zM6 5h3v1H6zM10 5h1v1H10zM5 6h2v1H5zM8 6h2v1H8zM5 7h1v1H5zM9 7h1v1H9zM5 8h2v1H5zM8 8h2v1H8zM4 9h1v1H4zM6 9h3v1H6zM10 9h1v1H10zM4 10h2v1H4zM9 10h2v1H9zM3 11h1v1H3z"/><path fill="#b48cff" d="M6 4h3v1H6zM5 5h1v1H5zM9 5h1v1H9zM4 6h1v1H4zM7 6h1v1H7zM10 6h1v1H10zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM4 8h1v1H4zM7 8h1v1H7zM10 8h1v1H10zM5 9h1v1H5zM9 9h1v1H9zM6 10h3v1H6z"/><path fill="#332a52" d="M12 4h1v1H12zM11 5h2v1H11zM11 6h2v1H11zM11 7h2v1H11zM11 8h2v1H11zM11 9h2v1H11zM11 10h2v1H11zM4 11h7v1H4z"/><path fill="#241e3e" d="M11 11h2v1H11zM4 12h8v1H4z"/></svg>`,
   tidal_imbued_glyph: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#041420" d="M4 2h8v1H4zM3 3h1v1H3zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM12 12h1v1H12zM4 13h8v1H4z"/><path fill="#4a7a92" d="M4 3h6v1H4zM3 4h1v1H3zM3 5h1v1H3zM3 6h1v1H3zM3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3zM3 10h1v1H3z"/><path fill="#346074" d="M10 3h2v1H10zM5 4h1v1H5zM7 4h1v1H7zM9 4h1v1H9zM11 4h1v1H11zM4 5h1v1H4zM10 5h1v1H10zM6 6h1v1H6zM8 6h1v1H8zM4 7h1v1H4zM10 7h1v1H10zM6 8h1v1H6zM8 8h1v1H8zM4 9h1v1H4zM10 9h1v1H10zM5 10h1v1H5zM7 10h1v1H7zM9 10h1v1H9zM3 11h1v1H3z"/><path fill="#40e8ff" d="M4 4h1v1H4zM6 4h1v1H6zM8 4h1v1H8zM10 4h1v1H10zM5 5h5v1H5zM4 6h2v1H4zM7 6h1v1H7zM9 6h2v1H9zM5 7h5v1H5zM4 8h2v1H4zM7 8h1v1H7zM9 8h2v1H9zM5 9h5v1H5zM4 10h1v1H4zM6 10h1v1H6zM8 10h1v1H8zM10 10h1v1H10z"/><path fill="#264c5e" d="M12 4h1v1H12zM11 5h2v1H11zM11 6h2v1H11zM11 7h2v1H11zM11 8h2v1H11zM11 9h2v1H11zM11 10h2v1H11zM4 11h7v1H4z"/><path fill="#1a3a4a" d="M11 11h2v1H11zM4 12h8v1H4z"/></svg>`,
   aeon_imbued_glyph: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#021612" d="M4 2h8v1H4zM3 3h1v1H3zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM12 12h1v1H12zM4 13h8v1H4z"/><path fill="#3e7a74" d="M4 3h6v1H4zM3 4h1v1H3zM3 5h1v1H3zM3 6h1v1H3zM3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3zM3 10h1v1H3z"/><path fill="#2a5e58" d="M10 3h2v1H10zM4 4h3v1H4zM8 4h4v1H8zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8zM10 5h1v1H10zM4 6h2v1H4zM9 6h2v1H9zM4 8h2v1H4zM9 8h2v1H9zM4 9h1v1H4zM6 9h1v1H6zM8 9h1v1H8zM10 9h1v1H10zM4 10h3v1H4zM8 10h3v1H8zM3 11h1v1H3z"/><path fill="#6af0dc" d="M7 4h1v1H7zM5 5h1v1H5zM7 5h1v1H7zM9 5h1v1H9zM6 6h3v1H6zM4 7h3v1H4zM8 7h3v1H8zM6 8h3v1H6zM5 9h1v1H5zM7 9h1v1H7zM9 9h1v1H9zM7 10h1v1H7z"/><path fill="#1e4a46" d="M12 4h1v1H12zM11 5h2v1H11zM11 6h2v1H11zM11 7h2v1H11zM11 8h2v1H11zM11 9h2v1H11zM11 10h2v1H11zM4 11h7v1H4z"/><path fill="#ffd860" d="M7 7h1v1H7z"/><path fill="#143834" d="M11 11h2v1H11zM4 12h8v1H4z"/></svg>`,
-  
-  
+
   spark: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="#FFD700"/><path d="M8,4 L9,7 L8,8 L7,7 Z" fill="#FFA500"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
   fire_bolt: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="#FF4500"/><circle cx="8" cy="8" r="2.5" fill="#FF6347"/><polygon points="8,2 9,6 8,8 7,6" fill="#FFD700"/><circle cx="8" cy="8" r="1" fill="#FFF"/></svg>`,
   flame_wave: `<svg viewBox="0 0 16 16"><path d="M2,10 Q4,6 6,10 Q8,6 10,10 Q12,6 14,10" stroke="#FF4500" stroke-width="2" fill="none"/><path d="M3,12 Q5,8 7,12 Q9,8 11,12 Q13,8 15,12" stroke="#FFA500" stroke-width="1.5" fill="none"/><circle cx="8" cy="8" r="2" fill="#FFD700"/></svg>`,
@@ -2419,8 +2359,7 @@ const SVG = {
   pyroclasm: `<svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5" fill="#8B0000"/><polygon points="8,2 10,7 8,9 6,7" fill="#FF4500"/><polygon points="5,9 7,11 5,13" fill="#DC143C"/><polygon points="11,9 9,11 11,13" fill="#DC143C"/><circle cx="8" cy="9" r="2" fill="#FFD700"/><circle cx="8" cy="9" r="1" fill="#FFF"/></svg>`,
   flame_tempest: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#8B0000"/><path d="M8,2 L10,6 L8,8 L6,6 Z" fill="#FF4500"/><path d="M12,8 L10,10 L12,12" fill="#DC143C"/><path d="M4,8 L6,10 L4,12" fill="#DC143C"/><circle cx="8" cy="8" r="3" fill="#FFD700"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
   dragon_fire: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#B22222"/><polygon points="8,1 11,5 8,7 5,5" fill="#FF4500"/><polygon points="4,8 6,10 4,12" fill="#DC143C"/><polygon points="12,8 10,10 12,12" fill="#DC143C"/><polygon points="8,9 10,11 8,13 6,11" fill="#FFA500"/><circle cx="8" cy="8" r="2" fill="#FFD700"/></svg>`,
-  
-  
+
   ice_shard: `<svg viewBox="0 0 16 16"><polygon points="8,2 10,8 8,14 6,8" fill="#87CEEB"/><polygon points="2,8 8,10 14,8 8,6" fill="#B0E0E6"/><polygon points="8,4 10,8 8,12 6,8" fill="#E0FFFF"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
   frost_nova: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#4682B4"/><polygon points="8,2 10,6 8,8 6,6" fill="#87CEEB"/><polygon points="12,8 10,10 12,12" fill="#87CEEB"/><polygon points="4,8 6,10 4,12" fill="#87CEEB"/><polygon points="8,14 10,10 8,8 6,10" fill="#87CEEB"/><circle cx="8" cy="8" r="2" fill="#E0FFFF"/></svg>`,
   blizzard: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#4682B4"/><polygon points="8,1 9,7 8,8 7,7" fill="#B0E0E6"/><polygon points="13,5 9,8 10,9" fill="#B0E0E6"/><polygon points="13,11 9,8 10,7" fill="#B0E0E6"/><polygon points="8,15 9,9 8,8 7,9" fill="#B0E0E6"/><polygon points="3,11 7,8 6,7" fill="#B0E0E6"/><polygon points="3,5 7,8 6,9" fill="#B0E0E6"/><circle cx="8" cy="8" r="2" fill="#E0FFFF"/></svg>`,
@@ -2428,16 +2367,14 @@ const SVG = {
   frozen_orb: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#4682B4"/><circle cx="8" cy="8" r="4" fill="#87CEEB"/><polygon points="8,4 9,7 8,8 7,7" fill="#E0FFFF"/><polygon points="11,8 8,9 8,7" fill="#E0FFFF"/><polygon points="8,12 9,9 8,8 7,9" fill="#E0FFFF"/><polygon points="5,8 8,9 8,7" fill="#E0FFFF"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
   absolute_zero: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#191970"/><circle cx="8" cy="8" r="5" fill="#4682B4"/><polygon points="8,1 9,7 8,8 7,7" fill="#87CEEB"/><polygon points="15,8 9,9 8,8 9,7" fill="#87CEEB"/><polygon points="8,15 9,9 8,8 7,9" fill="#87CEEB"/><polygon points="1,8 7,9 8,8 7,7" fill="#87CEEB"/><circle cx="8" cy="8" r="2.5" fill="#E0FFFF"/><circle cx="8" cy="8" r="1" fill="#FFF"/></svg>`,
   glacial_fury: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#191970"/><polygon points="8,1 11,6 8,8 5,6" fill="#4682B4"/><polygon points="14,8 10,10 8,8 10,6" fill="#4682B4"/><polygon points="8,15 11,10 8,8 5,10" fill="#4682B4"/><polygon points="2,8 6,10 8,8 6,6" fill="#4682B4"/><circle cx="8" cy="8" r="3" fill="#87CEEB"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
-  
-  
+
   lightning_strike: `<svg viewBox="0 0 16 16"><polygon points="8,1 7,7 9,7 6,15 9,9 7,9" fill="#FFD700"/><polygon points="8,2 7.5,7 8.5,7 7,13 8.5,9 7.5,9" fill="#FFF"/></svg>`,
   chain_lightning: `<svg viewBox="0 0 16 16"><polygon points="6,1 5,5 7,5 4,9" fill="#FFD700"/><polygon points="8,6 7,9 9,9 6,13" fill="#FFA500"/><polygon points="10,8 9,11 11,11 8,15" fill="#FF8C00"/><path d="M6,1 L8,6 L10,8" stroke="#FFF" stroke-width="1" fill="none"/></svg>`,
   thunder_storm: `<svg viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="6" ry="3" fill="#4B0082"/><polygon points="6,6 5,10 7,10 4,14" fill="#FFD700"/><polygon points="10,6 9,10 11,10 8,14" fill="#FFA500"/><circle cx="5" cy="3" r="1" fill="#E6E6FA"/><circle cx="11" cy="3" r="1" fill="#E6E6FA"/></svg>`,
   arc_surge: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#4B0082"/><polygon points="8,2 7,7 9,7 6,12" fill="#FFD700"/><polygon points="10,5 9,8 11,8 8,11" fill="#FFA500"/><polygon points="6,5 5,8 7,8 4,11" fill="#FFA500"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
   plasma_bolt: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#8A2BE2"/><circle cx="8" cy="8" r="3" fill="#9370DB"/><polygon points="8,3 7,7 9,7 7,11" fill="#FFD700"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
   voltaic_barrage: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#4B0082"/><polygon points="5,3 4,6 6,6 3,9" fill="#FFD700"/><polygon points="8,2 7,6 9,6 6,10" fill="#FFA500"/><polygon points="11,3 10,6 12,6 9,9" fill="#FFD700"/><polygon points="8,9 7,12 9,12 6,15" fill="#FF8C00"/><circle cx="8" cy="8" r="1" fill="#FFF"/></svg>`,
-  
-  
+
   void_bolt: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#1a0033"/><circle cx="8" cy="8" r="4" fill="#4B0082"/><polygon points="8,3 9,7 8,8 7,7" fill="#8A2BE2"/><polygon points="12,8 8,9 8,7" fill="#8A2BE2"/><polygon points="8,13 9,9 8,8 7,9" fill="#8A2BE2"/><polygon points="4,8 8,9 8,7" fill="#8A2BE2"/><circle cx="8" cy="8" r="1.5" fill="#9370DB"/></svg>`,
   cataclysm: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#1a0033"/><circle cx="8" cy="8" r="5" fill="#4B0082"/><polygon points="8,1 10,5 8,8 6,5" fill="#8A2BE2"/><polygon points="15,8 11,10 8,8 11,6" fill="#8A2BE2"/><polygon points="8,15 10,11 8,8 6,11" fill="#8A2BE2"/><polygon points="1,8 5,10 8,8 5,6" fill="#8A2BE2"/><circle cx="8" cy="8" r="2" fill="#9370DB"/></svg>`,
   celestial_storm: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#191970"/><circle cx="8" cy="8" r="5" fill="#4169E1"/><polygon points="8,2 9,6 8,8 7,6" fill="#FFD700"/><polygon points="13,6 10,8 11,9" fill="#87CEEB"/><polygon points="13,10 10,8 11,7" fill="#87CEEB"/><polygon points="8,14 9,10 8,8 7,10" fill="#FFD700"/><polygon points="3,10 6,8 5,7" fill="#87CEEB"/><polygon points="3,6 6,8 5,9" fill="#87CEEB"/><circle cx="8" cy="8" r="1.5" fill="#FFF"/></svg>`,
@@ -2469,8 +2406,7 @@ const CANDY_TIERS = {
 };
 const CANDY_TIER_AURA = {Small:'rgba(74,222,128,0.9)', Large:'rgba(249,115,22,0.9)', Grand:'rgba(168,85,247,0.95)'};
 const WEATHERS = {
-  
-  
+
   sunny:{name:'Sunny', icon:'Assets/Weather/sunny.png', color:'#fbbf24', desc:'+8% Melee Damage, +6% Gold', bonus:{melee_dmg:0.08, gold:0.06}},
   galewinds:{name:'Gale Winds', icon:'Assets/Weather/galewinds.png', color:'#34d399', desc:'+8% Melee Damage, +6% Gathering Speed', bonus:{melee_dmg:0.08, gather_speed:0.06}},
   cloudy:{name:'Cloudy', icon:'Assets/Weather/cloudy.png', color:'#94a3b8', desc:'+8% Ranged Damage, +6% Production Speed', bonus:{ranged_dmg:0.08, process_speed:0.06}},
@@ -2488,6 +2424,18 @@ const SEASONS = {
 };
 const XMAS_TIER_AURA = {Small:'#ef4444', Large:'var(--tx-e0f2fe,#e0f2fe)', Grand:'var(--tx-22c55e,#22c55e)'};
 const XMAS_TREATS = {gather:{name:'Candy Cane', icon:'candy_cane'}, process:{name:'Gingerbread', icon:'gingerbread'}, dmg:{name:'Hot Cocoa', icon:'hot_cocoa'}, xp:{name:'Christmas Chocolate', icon:'xmas_chocolate'}, thieve:{name:'Coal', icon:'xmas_coal'}};
+
+// The game registers these potion sprites by recoloring existing artwork.
+{
+  const recolor = (svg, colors) => colors.reduce((art, [from, to]) => art.replaceAll(from, to), svg);
+  const divinityColors = [['#cbd5e1', '#c084fc'], ['#64748b', '#7e22ce'], ['#1e3a8a', '#2e1065']];
+  const hunterColors = [['#fb923c', '#a3e635'], ['#c2410c', '#4d7c0f'], ['#fff1e0', '#f7fee7']];
+  for (const tier of ['', 'greater_', 'supreme_', 'aeon_']) {
+    SVG[tier + 'divinity_xp_potion'] = recolor(SVG[tier + 'combat_xp_potion'], divinityColors);
+    SVG[tier + 'hunters_potion'] = recolor(SVG[tier + 'attack_potion'], hunterColors);
+  }
+  SVG.drop_rate_potion = recolor(SVG.fortune_potion, [['#fbbf24', '#f472b6'], ['#a16207', '#be185d'], ['#5a3a04', '#831843']]);
+}
 for(const [_pn, _pd] of Object.entries(POTIONS)){
   const _min = POTION_MINUTES[_pn.split(' ')[0]] || 5;
   _pd.duration = _min * 60000;
@@ -2529,18 +2477,6 @@ for(const sl of XMAS_SLOTS) for(let i = 0; i < 3; i++) XMAS_BY_NAME[XMAS_SETS[i]
 for(const l of XMAS_LOOKS) for(let i = 0; i < 3; i++) XMAS_BY_NAME[XMAS_SETS[i] + ' ' + XMAS_LOOK_WORD[l]] = {slot:'weapon', s:i + 1, look:l};
 function xmasLook(){return "blade";}
 
-
-// The game registers these potion sprites by recoloring existing artwork.
-{
-  const recolor = (svg, colors) => colors.reduce((art, [from, to]) => art.replaceAll(from, to), svg);
-  const divinityColors = [['#cbd5e1', '#c084fc'], ['#64748b', '#7e22ce'], ['#1e3a8a', '#2e1065']];
-  const hunterColors = [['#fb923c', '#a3e635'], ['#c2410c', '#4d7c0f'], ['#fff1e0', '#f7fee7']];
-  for (const tier of ['', 'greater_', 'supreme_', 'aeon_']) {
-    SVG[tier + 'divinity_xp_potion'] = recolor(SVG[tier + 'combat_xp_potion'], divinityColors);
-    SVG[tier + 'hunters_potion'] = recolor(SVG[tier + 'attack_potion'], hunterColors);
-  }
-  SVG.drop_rate_potion = recolor(SVG.fortune_potion, [['#fbbf24', '#f472b6'], ['#a16207', '#be185d'], ['#5a3a04', '#831843']]);
-}
 ASHLYN_CHEST_SIZES.forEach(s => { s.name = s.suffix ? "Ashlyn's Chest".replace(' Chest', ' ' + s.suffix + ' Chest') : "Ashlyn's Chest"; });
 WORLD_BOSS.gearArmor = ["Ashlyn's Crown", ...WORLD_BOSS.gearMelee, ...WORLD_BOSS.gearRanged, ...WORLD_BOSS.gearMagic];
 const CANDY_DEFS = {};
@@ -2607,8 +2543,7 @@ function icon(name, size=20) {
 function itemIcon(itemName, size=20) {
   if (!itemName) return icon('potion', size);
 
-  
-  
+
   if (isAshlynChest(itemName)) return icon('ashlyn_cache', size);   
   if (itemName === 'Castle Key') return icon('castle_key', size);
   
@@ -2642,6 +2577,8 @@ function itemIcon(itemName, size=20) {
   if (itemName === "Ashlyn's Silk Pants") return icon('ashlyn_silk_pants', size);
   if (itemName === "Ashlyn's Silk Gloves") return icon('ashlyn_silk_gloves', size);
   if (itemName === "Ashlyn's Silk Boots") return icon('ashlyn_silk_boots', size);
+  if (itemName === "Ashlyn's Ring") return icon('ashlyn_ring', size);
+  if (itemName === "Ashlyn's Amulet") return icon('ashlyn_amulet', size);
   if (itemName === "Treant's Chest" || itemName === "Treant's Minor Chest" || itemName === "Treant's Grand Chest") return icon('treants_chest', size);
   if (itemName === "Kraken's Chest" || itemName === "Kraken's Minor Chest" || itemName === "Kraken's Grand Chest") return icon('krakens_chest', size);
   if (itemName === "Golem's Chest" || itemName === "Golem's Minor Chest" || itemName === "Golem's Grand Chest") return icon('golems_chest', size);
@@ -2729,8 +2666,7 @@ function itemIcon(itemName, size=20) {
   
   const key = itemName.toLowerCase().replace(/ /g,'_').replace(/'/g,'');
   if (PNG_ICONS[key]) return icon(key, size);
-  
-  
+
   if (itemName.includes('Production Potion')) return icon(key, size);
 
   
@@ -2748,13 +2684,11 @@ function itemIcon(itemName, size=20) {
   if (itemName.includes('Demon Ash')) return icon('demon_ash', size);
   if (itemName.includes('Ancient Seed')) return icon('ancient_seed', size);
   if (itemName.includes('Empty Vial')) return icon('empty_vial', size);
-  
-  
+
   if (itemName.includes('Heart Slime Jelly')) return icon('heart_slime_jelly', size);
   if (itemName.includes('Chocolate Bar')) return icon('chocolate_bar', size);
   if (itemName.includes('Chocolate Chunks')) return icon('chocolate_chunks', size);
-  
-  
+
   if (itemName === 'Raw Minnow') return icon('raw_minnow', size);
   if (itemName === 'Raw Perch') return icon('raw_perch', size);
   if (itemName === 'Raw Salmon') return icon('raw_salmon', size);
@@ -2765,8 +2699,7 @@ function itemIcon(itemName, size=20) {
   if (itemName === 'Raw Sea Snake') return icon('raw_leviathan', size);
   if (itemName === 'Raw Anglerfish') return icon('raw_anglerfish', size);
   if (itemName === 'Raw Octopus') return icon('raw_kraken', size);
-  
-  
+
   if (itemName === 'Cooked Minnow') return icon('cooked_minnow', size);
   if (itemName === 'Cooked Perch') return icon('cooked_perch', size);
   if (itemName === 'Cooked Salmon') return icon('cooked_salmon', size);
@@ -2802,8 +2735,7 @@ function itemIcon(itemName, size=20) {
       }
     }
   }
-  
-  
+
   if (lowerName.includes('leather boot')) return icon('leather_boots', size);
   if (lowerName.includes('leather glove')) return icon('na_gloves', size);
   
@@ -3028,8 +2960,7 @@ function itemIcon(itemName, size=20) {
 }
 function monsterIcon(m, size=20) {
   let h = icon(m.icon || m.id, size);
-  
-  
+
   if(typeof RWS_MON !== 'undefined' && typeof game !== 'undefined' && game && game.combatAnim !== false){
     const k = /src="(Assets\/Monsters\/([a-z0-9]+)\/([a-z0-9_]+)\.png)"/.exec(h);
     if(k && RWS_MON[k[2] + '/' + k[3]]) h = h.replace(k[0], `src="Assets/MonstersPx/${k[2]}/${k[3]}.png"`).replace(`onerror="this.style.display='none'"`, `onerror="this.onerror=null;this.src='${k[1]}'"`);
@@ -3054,13 +2985,194 @@ function isAshlynChest(name){ return !!ashlynChestSize(name); }
 // Presentation-only corrections for stale PNG aliases in the original bundle.
 Object.assign(PNG_ICONS,{helmet_abyssal:{path:'armor',file:'helm_abyssal.png'},platebody_abyssal:{path:'armor',file:'plate_abyssal.png'},platelegs_abyssal:{path:'armor',file:'legs_abyssal.png'},na_boots:{path:'armor',file:'leather_boots.png'},na_gloves:{path:'armor',file:'leather_gloves.png'}});
 delete PNG_ICONS.pawnshop;
+const EVENTS = {
+  valentines: {
+    id: 'valentines',
+    name: "Valentine's Day",
+    startMonth: 2, startDay: 1,
+    endMonth: 3, endDay: 8,
+    earnEndMonth: 3, earnEndDay: 1,
+    dropItem: 'Chocolate Bar',
+    dropPlural: 'Chocolate Bars',
+    dropChance: 0.03,
+    iconKey: 'chocolate_bar',
+    color: '#f472b6',
+    grad: '#f43f5e,#fbcfe8,#f472b6',
+    logLabel: "Valentine's Day",
+    blurb: 'Chocolate Bars build up from all activities, combat, gathering, crafting, and more!',
+    closeBlurb: 'Chocolate Bars can no longer be earned. Spend what you have before the shop closes!',
+    shopItems: [
+      {name:'Chocolate Bear', cost:75000, desc:'+5% STR, RNG, MAG (min +100)', type:'pet', sep:'Pets'},
+      {name:'Chocolate Turtle', cost:75000, desc:'+15% DEF (min +300)', type:'pet', sep:'Pets'},
+      {name:'Chocolate Rabbit', cost:75000, desc:'+10% Drop Rate', type:'pet', sep:'Pets'},
+      {name:'Chocolate Horse', cost:75000, desc:'+10% All XP', type:'pet', sep:'Pets'},
+      {name:'Chocolate Greataxe', cost:25000, type:'gear', sep:'Gear'},
+      {name:'Rose Crown', cost:25000, type:'gear', sep:'Gear'},
+      {name:'Heart Slime Jelly', cost:1, desc:'Heals 20 HP', type:'food', sep:'Food'},
+      {name:'Chocolate Chunks', cost:3, desc:'Heals 40 HP', type:'food', sep:'Food'},
+      {name:'Rose Attack Potion', cost:50, desc:'+1% ATK for 250 attacks', type:'potion'},
+      {name:'Rose Strength Potion', cost:50, desc:'+1% STR for 250 attacks', type:'potion'},
+      {name:'Rose Ranging Potion', cost:100, desc:'+1% RNG for 250 attacks', type:'potion'},
+      {name:'Rose Magic Potion', cost:100, desc:'+1% MAG for 250 attacks', type:'potion'},
+      {name:'Rose Gathering Potion', cost:100, desc:'+10% Gathering Speed for 140 actions', type:'potion'},
+      {name:'Rose Gathering XP Potion', cost:100, desc:'+10% Gathering XP for 140 actions', type:'potion'},
+      {name:'Rose Fortune Potion', cost:100, desc:'+20% Gold Drops for 250 attacks', type:'potion'}
+    ]
+  },
+  easter: {
+    id: 'easter',
+    name: 'Easter Event',
+    startMonth: 3, startDay: 22,
+    endMonth: 5, endDay: 10,
+    earnEndMonth: 5, earnEndDay: 3,
+    dropItem: 'Easter Egg',
+    dropChance: 0.03,
+    closeBlurb: 'Easter Eggs can no longer be earned. Spend what you have before the shop closes!',
+    dropPlural: 'Easter Eggs',
+    iconKey: 'easter_egg',
+    color: '#f472b6',
+    grad: '#60a5fa,#4ade80,#f472b6',
+    logLabel: 'Easter Event',
+    blurb: 'Eggs drop from all activities, combat, gathering, crafting, and more!',
+    shopItems: [
+      {name:'Easter Bunny', cost:30000, desc:'+10% Gathering Speed', type:'pet'},
+      {name:'Easter Chick', cost:30000, desc:'+25 HP per combat tick', type:'pet'},
+      {name:'Easter Lamb', cost:50000, desc:'+20% Divinity XP', type:'pet'},
+      {name:'Easter Duckling', cost:50000, desc:'+10% Production Speed', type:'pet'},
+      {name:'Easter Chocolate Egg', cost:5, desc:'Heals 100 HP', type:'food'},
+      {name:'Easter Attack Potion', cost:100, desc:'+85 ATK for 250 attacks', type:'potion'},
+      {name:'Easter Strength Potion', cost:100, desc:'+85 STR for 250 attacks', type:'potion'},
+      {name:'Easter Defense Potion', cost:100, desc:'+125 DEF for 250 attacks', type:'potion'},
+      {name:'Easter Ranging Potion', cost:100, desc:'+85 RNG for 250 attacks', type:'potion'},
+      {name:'Easter Magic Potion', cost:100, desc:'+85 MAG for 250 attacks', type:'potion'},
+      {name:'Easter Gathering Potion', cost:100, desc:'+25% Gathering Speed for 220 actions', type:'potion'},
+      {name:'Easter Gathering XP Potion', cost:100, desc:'+25% Gathering XP for 220 actions', type:'potion'}
+    ]
+  },
+  july4: {
+    id: 'july4',
+    name: '4th of July & Canada Day',
+    startMonth: 6, startDay: 27,
+    endMonth: 8, endDay: 4,
+    earnEndMonth: 7, earnEndDay: 28,
+    dropItem: 'Fireworks',
+    dropChance: 0.03,
+    iconKey: 'fireworks',
+    color: '#60a5fa',
+    grad: '#f87171,#f8fafc,#60a5fa',
+    logLabel: '4th of July & Canada Day',
+    blurb: 'Fireworks build up from all activities, combat, gathering, crafting, and more!',
+    closeBlurb: 'Fireworks can no longer be earned. Spend what you have before the shop closes!',
+    shopItems: [
+      {name:'American Eagle', cost:50000, desc:'-25% Walk Time in all zones', type:'pet', sep:'Pets'},
+      {name:'Canadian Moose', cost:50000, desc:'+10% DEF, +10 HP per tick, +1% LS, -20% Gold', type:'pet', sep:'Pets', grad:'#ef4444,#f8fafc,#ef4444'},
+      {name:'Fries', cost:2, desc:'Heals 30 HP', type:'food', sep:'Food'},
+      {name:'Maple Syrup', cost:3, desc:'Heals 45 HP', type:'food', sep:'Food', grad:'#ef4444,#f8fafc,#ef4444'},
+      {name:'Hotdog', cost:5, desc:'Heals 60 HP', type:'food', sep:'Food'},
+      {name:'Nanaimo Bar', cost:7, desc:'Heals 80 HP', type:'food', sep:'Food', grad:'#ef4444,#f8fafc,#ef4444'},
+      {name:'Hamburger', cost:10, desc:'Heals 100 HP', type:'food', sep:'Food'},
+      {name:'Poutine', cost:15, desc:'Heals 140 HP', type:'food', sep:'Food', grad:'#ef4444,#f8fafc,#ef4444'},
+      {name:'Firework Attack Potion', cost:50, desc:'+1% ATK for 250 attacks', type:'potion'},
+      {name:'Firework Strength Potion', cost:50, desc:'+1% STR for 250 attacks', type:'potion'},
+      {name:'Firework Ranging Potion', cost:100, desc:'+1% RNG for 250 attacks', type:'potion'},
+      {name:'Firework Magic Potion', cost:100, desc:'+1% MAG for 250 attacks', type:'potion'},
+      {name:'Firework Gathering Potion', cost:100, desc:'+10% Gathering Speed for 140 actions', type:'potion'},
+      {name:'Firework Gathering XP Potion', cost:100, desc:'+10% Gathering XP for 140 actions', type:'potion'},
+      {name:'Firework Fortune Potion', cost:100, desc:'+20% Gold Drops for 250 attacks', type:'potion'},
+      {name:'Firework Burst', cost:100000, desc:'Red, white and blue fireworks', type:'effect', fx:'fireworks', icon:'fireworks', sep:'Attack Effects'},
+      {name:'Maple Leaves', cost:100000, desc:'Falling maple leaves', type:'effect', fx:'maple', icon:'maple_leaf', sep:'Attack Effects', grad:'#ef4444,#f8fafc,#ef4444'}
+    ]
+  },
+  halloween: {
+    id: 'halloween',
+    name: 'Halloween',
+    startMonth: 9, startDay: 27,
+    endMonth: 11, endDay: 8,
+    earnEndMonth: 11, earnEndDay: 1,
+    offStrength: 0.5,
+    dropItem: 'Halloween Candy',
+    dropPlural: 'Halloween Candies',
+    dropChance: 0.03,
+    iconKey: 'halloween_candy',
+    color: '#f97316',
+    grad: '#f97316,#a855f7,#4ade80',
+    logLabel: 'Halloween',
+    blurb: 'Halloween Candy builds up from all activities, online or offline. The Haunted Portal opens the Haunted Hollow on the map',
+    closeBlurb: 'Halloween Candy can no longer be earned and the Hollow is closed. Spend what you have before the shop closes!',
+    shopItems: [
+      {name:'Haunted Portal', cost:15000, desc:'Opens the Haunted Hollow on the map: ten haunted monsters that drop candies, up to the Haunted Relic Wraith', type:'portal', icon:'haunted_portal', sep:'Portal'},
+      {name:'Black Cat', cost:100000, desc:'+10% Gathering Speed, +10% Production Speed', type:'pet', sep:'Pets'},
+      {name:'Pumpkin Slime', cost:150000, desc:'+6% STR, RNG, MAG (min +120), +15 HP per tick', type:'pet', sep:'Pets'},
+      {name:'Candy Apple', cost:3, desc:'Heals 40 HP', type:'food', sep:'Food'},
+      {name:'Pumpkin Pie', cost:8, desc:'Heals 90 HP', type:'food', sep:'Food'},
+      {name:'Ghost Cake', cost:15, desc:'Heals 140 HP', type:'food', sep:'Food'},
+      {name:'Small Gathering Candy', cost:150, desc:'+10% Gathering Speed for 30 min', type:'candy', icon:'candy_gather', sep:'Candies'},
+      {name:'Small Processing Candy', cost:150, desc:'+10% Production Speed for 30 min', type:'candy', icon:'candy_process', sep:'Candies'},
+      {name:'Small Combat Candy', cost:150, desc:'+5% Damage for 30 min', type:'candy', icon:'candy_dmg', sep:'Candies'},
+      {name:'Small XP Candy', cost:150, desc:'+10% All XP for 30 min', type:'candy', icon:'candy_xp', sep:'Candies'},
+      {name:'Haunted Attack Potion', cost:50, desc:'+1% ATK for 250 attacks', type:'potion'},
+      {name:'Haunted Strength Potion', cost:50, desc:'+1% STR for 250 attacks', type:'potion'},
+      {name:'Haunted Ranging Potion', cost:100, desc:'+1% RNG for 250 attacks', type:'potion'},
+      {name:'Haunted Magic Potion', cost:100, desc:'+1% MAG for 250 attacks', type:'potion'},
+      {name:'Haunted Gathering Potion', cost:100, desc:'+10% Gathering Speed for 140 actions', type:'potion'},
+      {name:'Haunted Gathering XP Potion', cost:100, desc:'+10% Gathering XP for 140 actions', type:'potion'},
+      {name:'Haunted Fortune Potion', cost:100, desc:'+20% Gold Drops for 250 attacks', type:'potion'},
+      {name:'Candy Burst', cost:100000, desc:'Candies bursting out of a monster', type:'effect', fx:'candy', icon:'fx_candy', sep:'Attack Effects'},
+      {name:'Haunting', cost:100000, desc:'Ghosts drifting out of a monster', type:'effect', fx:'ghosts', icon:'fx_ghost', sep:'Attack Effects'},
+      {name:'Cauldron Splash', cost:100000, desc:'Brew splashing up from a monster', type:'effect', fx:'cauldron', icon:'fx_cauldron', sep:'Attack Effects'}
+    ]
+  },
+
+  christmas: {
+    id: 'christmas',
+    name: 'Christmas',
+    startMonth: 11, startDay: 29,
+    startHour: 17,
+    endMonth: 1, endDay: 17,
+    earnEndMonth: 1, earnEndDay: 10,
+    offStrength: 0.5,
+    dropItem: 'Christmas Gift',
+    dropPlural: 'Christmas Gifts',
+    dropChance: 0.03,
+    iconKey: 'christmas_gift',
+    color: '#ef4444',
+    grad: '#ef4444,var(--tx-e0f2fe,#e0f2fe),var(--tx-22c55e,#22c55e)',
+    logLabel: 'Christmas',
+    blurb: 'Earn Gifts from any activity, even offline.',
+    closeBlurb: 'Gifts no longer drop. Spend them before the shop closes!',
+    shopItems: [
+      {name:'Snow Globe', cost:15000, desc:'Opens Winter Wonderland', type:'portal', icon:'snow_globe', sep:'Portal'},
+      {name:'Penguin', cost:100000, desc:'+10% All XP, +10% Drop Rate', type:'pet', sep:'Pets'},
+      {name:'Snowman', cost:150000, desc:'+12% DEF (min +240), +15 HP per tick, +10% Warmth', type:'pet', sep:'Pets'},
+      {name:'Elf', cost:200000, desc:'+20% Snowflakes, food heals 25% more, +10% Cheer', type:'pet', sep:'Pets'},
+      {name:'Sugar Cookies', cost:3, desc:'Heals 40 HP', type:'food', sep:'Food'},
+      {name:'Yule Log', cost:8, desc:'Heals 80 HP', type:'food', sep:'Food'},
+      {name:'Roast Turkey', cost:15, desc:'Heals 140 HP', type:'food', sep:'Food'},
+      {name:'Small Candy Cane', cost:150, desc:'+10% Gathering Speed for 30 min', type:'candy', icon:'candy_cane', sep:'Treats'},
+      {name:'Small Gingerbread', cost:150, desc:'+10% Production Speed for 30 min', type:'candy', icon:'gingerbread', sep:'Treats'},
+      {name:'Small Hot Cocoa', cost:150, desc:'+5% Damage for 30 min', type:'candy', icon:'hot_cocoa', sep:'Treats'},
+      {name:'Small Christmas Chocolate', cost:150, desc:'+10% All XP for 30 min', type:'candy', icon:'xmas_chocolate', sep:'Treats'},
+      {name:'Small Coal', cost:150, desc:'+10% Thieving Speed, +6% Thieving Success for 30 min', type:'candy', icon:'xmas_coal', sep:'Treats'},
+      {name:'Snowburst', cost:100000, desc:'Snowflakes bursting out of a monster', type:'effect', fx:'snowburst', icon:'fx_snowburst', sep:'Attack Effects'},
+      {name:'Ornaments', cost:100000, desc:'Ornaments bouncing out of a monster', type:'effect', fx:'ornaments', icon:'fx_ornaments', sep:'Attack Effects'},
+      {name:'Gift Pop', cost:100000, desc:'A gift popping open on a monster', type:'effect', fx:'giftpop', icon:'fx_giftpop', sep:'Attack Effects'},
+      {name:'Coal Burst', cost:150000, desc:'Lumps of coal tumbling out of a monster', type:'effect', fx:'coal', icon:'fx_coal', sep:'Attack Effects'}
+    ]
+  }
+};
+const CHRISTMAS_PETS = new Set([
+  ...EVENTS.christmas.shopItems.filter(it => it.type === 'pet').map(it => it.name),
+  ...BOSS_PETS.filter(bp => (MONSTERS.winter || []).some(m => m.id === bp.bossId)).flatMap(bp => bp.recolor ? [bp.name, bp.recolor.name] : [bp.name])
+]);
+const XMAS_WINTER_PETS = new Set([...CHRISTMAS_PETS, ...EVENT_PETS.filter(p => p.after && p.after.ev === 'christmas').map(p => p.name)]);
 function create(game, env={}) {
 const serverNow=()=>env.now || 1;
 // Winter Wonderland uses a separate progression model in the Event Planner.
-const _xmFight=()=>false,_xmPet=()=>false,_xmCls=()=>null,eventZoneOpen=id=>id==='winter'&&!!env.winterOpen;
-let _xmForce=0, _xmFor=null;
+const _xmFight=()=>false,_xmCls=()=>null,eventZoneOpen=id=>id==='winter'&&!!env.winterOpen;
 const XMAS_WARMTH_DEF=5;
 const _XM_NAMES = new Set((MONSTERS.winter || []).map(m => m.name));
+let _xmForce = 0, _xmFor = null;
+
 const getWeatherBonuses=()=>env.weather || {};
 const getWeatherDmgMult=()=>1+(getWeatherBonuses()[getCombatStyle()+'_dmg'] || 0);
 const getCandyBonuses=()=>({xp:env.candyXP||0});
@@ -3087,8 +3199,7 @@ function getXPMultiplier(skillType = 'gathering', skillName = null){
     }
   }
   if(skillName === 'divinity'){ const _dxp = potionValue('divinity_xp'); if(_dxp) mult *= (1 + _dxp); }   
-  
-  
+
   if(skillType === 'combat'){
     const combatXpBonus = potionValue('combat_xp_boost');
     mult *= (1 + combatXpBonus);
@@ -3100,8 +3211,7 @@ function getXPMultiplier(skillType = 'gathering', skillName = null){
       mult *= (1 + gatheringXpBonus);
     }
   }
-  
-  
+
   const _gearXp = getGearSkillingBonus().xp;
   if(_gearXp && skillType !== 'combat') mult *= (1 + _gearXp);
   const _wb = getWeatherBonuses();
@@ -3215,8 +3325,7 @@ function getPlayerStats(){
     if(!itemName)continue;
     const item=EQUIPMENT[itemName];
     if(!item)continue;
-    
-    
+
     const rarityTier = game.equippedRarity[slot] || 1;
     const rarityMult = getRarityByTier(rarityTier).mult;
     
@@ -3236,10 +3345,7 @@ function getPlayerStats(){
   if(pb.rng)base.rng=base.rng*(1+pb.rng);
   if(pb.mag)base.mag=base.mag*(1+pb.mag);
   if(pb.rngBonus)base.rng+=pb.rngBonus;
-  
-  
-  
-  
+
   for(const[slot,itemName]of Object.entries(game.equip)){
     if(!itemName)continue;
     const item=EQUIPMENT[itemName];
@@ -3262,8 +3368,7 @@ function getPlayerStats(){
     if(item.drPenalty && !isUsingRanged() && !isUsingMagic()) base.drPenalty = (base.drPenalty||0) + item.drPenalty;
   }
   if(pb.lifesteal)base.lifesteal+=pb.lifesteal;
-  
-  
+
   if(game.equip.pet){
     const pet = getPetDef(game.equip.pet);
     if(pet && pet.bonus){
@@ -3273,8 +3378,7 @@ function getPlayerStats(){
       if(pet.bonus.rng) base.rng += pet.bonus.rng;
       if(pet.bonus.mag) base.mag += pet.bonus.mag;
       if(pet.bonus.lifesteal) base.lifesteal += pet.bonus.lifesteal;
-      
-      
+
       const _pm = pet.bonus.min || {};
       if(pet.bonus.atk_pct) base.atk += Math.max(base.atk * pet.bonus.atk_pct, _pm.atk || 0);
       if(pet.bonus.str_pct) base.str += Math.max(base.str * pet.bonus.str_pct, _pm.str || 0);
@@ -3284,8 +3388,7 @@ function getPlayerStats(){
     }
   }
 
-  
-  
+
   const _mb = getMuseumBonus();
   if(_mb.atk) base.atk = base.atk * (1 + _mb.atk);
   if(_mb.str) base.str = base.str * (1 + _mb.str);
@@ -3306,9 +3409,7 @@ function getPlayerStats(){
         if(effect.stat === 'def') base.def += effect.value;
         if(effect.stat === 'rng') base.rng += effect.value;
         if(effect.stat === 'mag' || effect.stat === 'magic') base.mag += effect.value;
-        
-        
-        
+
         const _potBoost = (stat, pct, flat) => Math.max(stat * pct, flat || 0);
         if(effect.stat === 'atk_pct') base.atk += _potBoost(base.atk, effect.value, effect.flat);
         if(effect.stat === 'str_pct') base.str += _potBoost(base.str, effect.value, effect.flat);
@@ -3320,9 +3421,7 @@ function getPlayerStats(){
     }
   }
 
-  
-  
-  
+
   const _vs = vampireSetBonus();
   if(_vs.statMult > 1){
     if(isUsingMagic()) base.mag = base.mag * _vs.statMult;
@@ -3350,8 +3449,7 @@ function getMinHitFrac(){
   else if(isUsingRanged()) lvl = getLevel(game.skills.ranged);
   else lvl = (getLevel(game.skills.attack) + getLevel(game.skills.strength)) / 2;
   let frac = Math.min(0.15, lvl * 0.001);
-  
-  
+
   if(!isUsingMagic()){
     const w = EQUIPMENT[game.equip && game.equip.weapon];
     if(w && w.minHit) frac += w.minHit;
@@ -3447,8 +3545,7 @@ function lodgeUnlocked(){ return (game.bossesKilled||[]).includes('meadow_boss')
 function getBestiaryBonus(monsterName){
   const kills = (game.killLog||{})[monsterName] || 0;
   const out = {drop:0, dmg:0, def:0, cheer:0, warmth:0, walk:0, label:'', tier:null};
-  
-  
+
   const xm = _XM_NAMES.has(monsterName);
   if(!lodgeUnlocked()) return out;
   for(const t of BESTIARY_TIERS){
@@ -3717,25 +3814,20 @@ function _ammoStep(quiet){
     if(!ammo){
       return tN('No arrows equipped!');
     }
-    
-    
+
     const currentTier = game.equippedRarity.ammo || 1;
-    
-    
+
     game.equip.ammo = null;
     delete game.equippedRarity.ammo;
-    
-    
+
     let foundReplacement = false;
-    
-    
+
     if(game.itemRarities && game.itemRarities[ammo]){
       const availableTiers = _ammoTiers(ammo);
 
       if(availableTiers.length > 0){
         const nextTier = availableTiers[0];
-        
-        
+
         game.itemRarities[ammo][nextTier]--;
         if(game.itemRarities[ammo][nextTier] <= 0){
           delete game.itemRarities[ammo][nextTier];
@@ -3743,18 +3835,15 @@ function _ammoStep(quiet){
             delete game.itemRarities[ammo];
           }
         }
-        
-        
+
         game.equip.ammo = ammo;
         game.equippedRarity.ammo = nextTier;
         foundReplacement = true;
-        
-        
+
         if(!quiet) updateEquippedAmmoSlot(ammo, nextTier);
       }
     }
-    
-    
+
     if(!foundReplacement && !_isKeptAmmoTier(ammo, 1) && game.inv[ammo] && game.inv[ammo] > 0){
       game.inv[ammo]--;
       if(game.inv[ammo] <= 0) delete game.inv[ammo];
@@ -3762,16 +3851,14 @@ function _ammoStep(quiet){
       game.equip.ammo = ammo;
       game.equippedRarity.ammo = 1;
       foundReplacement = true;
-      
-      
+
       if(!quiet) updateEquippedAmmoSlot(ammo, 1);
     }
     
     if(!foundReplacement){
       
       const availableArrows = [];
-      
-      
+
       if(game.itemRarities){
         for(const [arrowName, tiers] of Object.entries(game.itemRarities)){
           const eq = EQUIPMENT[arrowName];
@@ -3823,8 +3910,7 @@ function _ammoStep(quiet){
         game.equip.ammo = nextArrow.name;
         game.equippedRarity.ammo = nextArrow.tier;
         foundReplacement = true;
-        
-        
+
         if(!quiet) updateEquippedAmmoSlot(nextArrow.name, nextArrow.tier);
       }
     }
@@ -3833,16 +3919,13 @@ function _ammoStep(quiet){
       return tN('Out of arrows!');
     }
   }
-  
-  
+
   if(usingMagic){
     const spell = game.equip.ammo;
     if(!spell){
       return tN('No spell equipped!');
     }
-    
-    
-    
+
     const spellDef = EQUIPMENT[spell];
     if(!spellDef || !spellDef.infinite){
       const currentSpellTier = game.equippedRarity?.ammo || 1;
@@ -3865,25 +3948,21 @@ function _ammoStep(quiet){
       
       if(game.inv[spell] !== undefined && isNaN(game.inv[spell])) delete game.inv[spell];
     }
-    
-    
+
     if(!quiet && currentTab === 'items'){
       render();
     }
-    
-    
+
     if(spellDef && spellDef.infinite){
       
     } else if(_ammoTiers(spell).length || (!_isKeptAmmoTier(spell, 1) && game.inv[spell] > 0)){
-      
-      
+
       const _t = _ammoTiers(spell);
       if(_t.length) game.equippedRarity.ammo = _t[0];
     } else {
     
     game.equip.ammo = null;
-    
-    
+
     let foundReplacement = false;
     const availableSpells = [];
     
@@ -3942,18 +4021,20 @@ function _ammoStep(quiet){
   }
   return null;
 }
+function _petWorksVs(m){ return !(m ? _xmMon(m) : _xmFight()) || _xmPet(); }
+function _xmPet(){ return !!(game && game.equip && game.equip.pet && XMAS_WINTER_PETS.has(game.equip.pet)); }
+function _petRegen(){ return _xmFight() ? _xmPetRegen() : _petB('hp_per_tick'); }
+function _xmPetRegen(){ const r = _xmPet() ? _petB('hp_per_tick') : 0; return r ? Math.max(1, Math.round(r * ((game && game.maxHp) || 100) / 1000)) : 0; }
 function _recolorLine(r){ const d = r.desc || 'Something altered it along the way...'; return (r.chance != null && typeof tMisc === 'function') ? tMisc(d) : d; }
 function _prayerBonusesRaw(){
   if(!game.activePrayer)return {};
   const prayer=[...PRAYERS,...TOME_UNLOCKED_PRAYERS].find(p=>p.id===game.activePrayer);
   if(!prayer)return {};
-  
-  
+
   if(_xmFight() && !prayer.winter)return {};
   const divinityLv=getLevel(game.skills.divinity);
   if(divinityLv<prayer.level)return {};
-  
-  
+
   const bp = _xmFight() ? 0 : (equippedSkillPetBonus('divinity')?.blessing_power || 0);
   if(!bp) return prayer.effect;
   const boosted = {};
@@ -3965,11 +4046,8 @@ function _swingPen(m, def){ return m.atk / (m.atk + def * 0.43); }
 function _swingCut(m, def){ return (m.cutK && _xmMon(m)) ? 1 - m.cutK / (m.cutK + def / XMAS_WARMTH_DEF) : (def * 0.25) / (def * 0.25 + 100 + m.str * 0.20); }
 function _xmMon(m){ return !!(m && m.id && (m.id === 'winter_boss' || m.id.startsWith('x_'))); }
 function _isXmasFood(name){ return name === 'Sugar Cookies' || name === 'Yule Log' || name === 'Roast Turkey'; }
-function _foodOk(name){ return _xmFight() ? _isXmasFood(name) : !(_isXmasFood(name) && eventZoneOpen('winter')); }
+function _foodOk(name){ return !_xmFight() || _isXmasFood(name); }
 function _foodHeal(heal){ const k = 1 + _petB('food_heal'); return _xmFight() ? Math.max(1, Math.round(heal * k * ((game && game.maxHp) || 100) / 400)) : Math.round(heal * k); }
-function _petWorksVs(m){ return !(m ? _xmMon(m) : _xmFight()) || _xmPet(); }
-function _xmPetRegen(){ const r = _xmPet() ? _petB('hp_per_tick') : 0; return r ? Math.max(1, Math.round(r * ((game && game.maxHp) || 100) / 1000)) : 0; }
-function _petRegen(){ return _xmFight() ? _xmPetRegen() : _petB('hp_per_tick'); }
 // The manual museum input is the already computed bonus shown in the game.
 const collectionMuseumBonus=getMuseumBonus;
 getMuseumBonus=()=>env.museum || collectionMuseumBonus();
@@ -3992,8 +4070,7 @@ const document={querySelector:s=>s==='.monster-display-icon'?monsterElement:null
 const Math=Object.create(globalThis.Math); Math.random=()=>env.random ? env.random() : globalThis.Math.random();
 const rand=(a,b)=>globalThis.Math.floor(Math.random()*(b-a+1))+a;
 const noop=()=>{};
-const _noFoodHtml=()=>'';
-const _fightFoodRefresh=noop;
+const _fightFoodRefresh=noop, _noFoodHtml=()=>'';
 const sfxCombat=noop;
 const updateCombatSessionDisplay=noop,renderTab=noop,updateEquippedAmmoSlot=noop,updateFoodCountInDOM=noop,triggerCombatEffect=noop,triggerEnemyAttackFX=noop,updateHeader=noop,updateStatusBanner=noop,render=noop,saveGame=noop,autoEatWithDelay=noop,recalcProductionSpeed=noop;
 const getItemDisplay=x=>x,tN=x=>x,_nh=x=>x;
@@ -4009,8 +4086,7 @@ const setTimeout=(fn,delay)=>{pending={fn,delay};return 1;};
 const tickPotionEffects=()=>{const count=game.activeEffects.length; game.activeEffects=game.activeEffects.filter(e=>potionOn(e)||(e.expiresAt>serverNow()));return count!==game.activeEffects.length;};
 function fightTick(){
   if(!currentFight)return;
-  
-  
+
   if(isProcessingDeath){
     return;
   }
@@ -4022,8 +4098,7 @@ function fightTick(){
   }
 
   updateCombatSessionDisplay();
-  
-  
+
   if(currentFight.currentHp <= 0){
     if(fightInterval){
       clearInterval(fightInterval);
@@ -4031,8 +4106,7 @@ function fightTick(){
     }
     return;
   }
-  
-  
+
   const monsterIcon = document.querySelector('.monster-display-icon');
   if(monsterIcon && monsterIcon.classList.contains('monster-death')){
     if(fightInterval){
@@ -4041,8 +4115,7 @@ function fightTick(){
     }
     return; 
   }
-  
-  
+
   if(game.activeEffects && game.activeEffects.length > 0){
     const _expired = tickPotionEffects();
     
@@ -4051,12 +4124,10 @@ function fightTick(){
   }
   
   const pb=getPrayerBonuses();
-  
-  
+
   const _ammoErr = _ammoStep(false);
   if(_ammoErr){ notify(_ammoErr,'error'); endFight(); return; }
-  
-  
+
   const bestFood = getBestFood();
   if(game.autoEat && bestFood){
     const thresholdHp = Math.floor(game.maxHp * (game.autoEatThreshold / 100));
@@ -4068,8 +4139,7 @@ function fightTick(){
       game.hp = Math.min(game.maxHp, game.hp + _heal);
       if(healed > 0) showDamage(healed, 'heal');
       if(game.sessionLoot && game.sessionLoot.startTime) game.sessionLoot.foodEaten = (game.sessionLoot.foodEaten||0) + 1;
-      
-      
+
       if(currentTab === 'items'){
         updateFoodCountInDOM(bestFood.name, game.inv[bestFood.name]);
       }
@@ -4123,9 +4193,7 @@ function fightTick(){
       }
     }
   }
-  
-  
-  
+
   let totalRegen = 0;
   if(game.equip.pet && game.hp < game.maxHp) totalRegen += _petRegen();
   if(pb.hp_regen && game.hp < game.maxHp) totalRegen += Math.floor(pb.hp_regen);
@@ -4136,11 +4204,9 @@ function fightTick(){
   
   const stats=getPlayerStats();
   const maxHit=getMaxHit(stats);
-  
-  
+
   let lifestealPct=stats.lifesteal;
-  
-  
+
   if(currentFight.currentHp <= 0 || isProcessingDeath){
     if(fightInterval){
       clearInterval(fightInterval);
@@ -4157,8 +4223,7 @@ function fightTick(){
     }
     return;
   }
-  
-  
+
   const _hitCap=Math.max(1,maxHit-Math.floor(currentFight.def*0.3));
   let baseDmg=rand(getMinHit(_hitCap),_hitCap);
   if(currentFight.boss&&pb.boss_dmg){
@@ -4182,8 +4247,7 @@ function fightTick(){
     showDamage(lifestealAmt,'lifesteal');
   }
 
-  
-  
+
   if(currentFight._worldBoss){
     const _wb = wbState();
     if(window._wbAttemptWeek && _wb.week !== window._wbAttemptWeek){ endWorldBossAttempt('done'); return; }
@@ -4199,20 +4263,16 @@ function fightTick(){
   if(currentFight.currentHp<=0 && !currentFight._worldBoss){
     
     isProcessingDeath = true;
-    
-    
+
     const _killAt = performance.now();
-    
-    
+
     currentFight.currentHp = 0;
-    
-    
+
     if(fightInterval){
       clearInterval(fightInterval);
       fightInterval = null;
     }
-    
-    
+
     const monsterHpBar = document.querySelector('.monster-hp-fill');
     if(monsterHpBar){
       monsterHpBar.style.width = '0%';
@@ -4221,8 +4281,7 @@ function fightTick(){
     if(monsterHpText){
       monsterHpText.textContent = '0 / ' + currentFight.hp;
     }
-    
-    
+
     const monsterIcon = document.querySelector('.monster-display-icon');
     if(monsterIcon && currentTab === 'combat'){
       monsterIcon.classList.add('monster-death');
@@ -4246,8 +4305,7 @@ function fightTick(){
         if(game.autoFight){
           
           const delay = (1000 + Math.random() * 1000) * getZoneWalkMult(_fightZoneOf(currentFight));
-          
-          
+
           if(delay >= 250){
             const monsterName = document.querySelector('.monster-display-name');
             const monsterIcon = document.querySelector('.monster-display-icon');
@@ -4295,8 +4353,7 @@ function fightTick(){
           if(fightInterval){ clearInterval(fightInterval); fightInterval = null; }
           currentFight={...currentFight,currentHp:currentFight.hp};
           fightInterval=setInterval(fightTick,600);
-          
-          
+
           if(currentTab==='combat') renderTab('combat');
         }, Math.max(0, _killAt + delay - performance.now()));
       }else{
@@ -4309,9 +4366,7 @@ function fightTick(){
       return;
     }
   }
-  
-  
-  
+
   let penetrationChance = _swingPen(currentFight, stats.def);
   let attackPenetrates = Math.random() < penetrationChance;
   
@@ -4327,8 +4382,7 @@ function fightTick(){
     eDmg = Math.max(floorDmg, Math.floor(roll * (1 - defEffectiveness)));
     if(window.HUNT && currentFight._hon) eDmg = Math.max(1, Math.floor(eDmg * HUNT.swingMult()));   
     _rawEDmg = eDmg; 
-    
-    
+
     const _potionDR = getPotion('damage_reduction');
     const _netDR = (pb.dmg_reduction||0) + (_potionDR?.value||0) + (stats.museumDR||0) - (pb.dmg_increase||0) - (stats.drPenalty||0);
     if(_netDR !== 0){
@@ -4346,8 +4400,7 @@ function fightTick(){
   if(game.combatEffects!==false) triggerEnemyAttackFX();
   if(currentTab==='combat' && (_xmCls() || game.combatStyle)!=='magic') sfxCombat(eDmg===0 ? 'block' : _shieldedAmt>0 ? 'shield' : 'hurt', null, eDmg/game.maxHp);   
 
-  
-  
+
   if(game.hp<=0 && currentFight._worldBoss){
     game.hp=0;
     endWorldBossAttempt('died'); 
@@ -4362,8 +4415,7 @@ function fightTick(){
   if(game.hp<=0){
     game.hp=0;
     isProcessingDeath = true;
-    
-    
+
     if(game.sessionLoot.startTime){
       const elapsed = Date.now() - game.sessionLoot.startTime;
       const deathResults = {
@@ -4377,9 +4429,7 @@ function fightTick(){
         items: game.sessionLoot.items || {},
         itemRarities: game.sessionLoot.itemRarities || {}
       };
-      
-      
-      
+
       if(game.sessionLoot.xp > 0){
         if(isUsingMagic()){
           deathResults.xp.magic = Math.floor(game.sessionLoot.xp);
@@ -4395,8 +4445,7 @@ function fightTick(){
       }
       
       showOfflineModal(deathResults);
-      
-      
+
       game.sessionLoot = {gold:0,kills:0,items:{},itemRarities:{},xp:0,activeTicks:0,foodEaten:0,startTime:null};
     } else {
       notify(tN('You died!'),'error');
@@ -4439,8 +4488,7 @@ function fightTick(){
       monsterHpText.textContent = `${Math.max(0, Math.floor(currentFight.currentHp))} / ${currentFight.hp}`;
     }
   }
-  
-  
+
   if(currentTab==='items' && game.equip.ammo){
     const ammoName = game.equip.ammo;
     const tiers = game.itemRarities?.[ammoName];
@@ -4458,40 +4506,36 @@ function fightTick(){
 function beginFight(m){_fightSerial++;_pendingKill=null;currentFight={...m,currentHp:m.hp};if(env.hunt?.().enabled)currentFight._hon=true;isProcessingDeath=false;pending=null;if(m._worldBoss)window._wbTicksLeft=m.attemptTicks;}
 function activeStep(){pending=null;fightTick();return {delay:pending?.delay||0,dead:env.stop==='death',monsterHp:currentFight?.currentHp||0};}
 function resumeFight(){const p=pending;pending=null;if(p) p.fn();return {delay:pending?.delay||0,pending:!!pending};}
-// Apply the original gear selection to a caller-supplied, in-memory inventory.
 function autoEquip(style){
   const window={},tMisc=x=>x,tSkill=x=>x,notify=noop;
 function equipBestGear(style){
   game.combatStyle = style;
-  if(style==='melee') window._tutMeleePressed = true; 
+  if(style==='melee') window._tutMeleePressed = true;
 
-  
+
   const savedPet = game.equip.pet;
 
-  
+
   for(const slot of Object.keys(game.equip)){
-    if(slot === 'pet') continue; 
+    if(slot === 'pet') continue;
     if(game.equip[slot]){
       const item = game.equip[slot];
       const tier = game.equippedRarity[slot] || 1;
-      
-      
+
       if(itemHasRarity(item)){
         if(!game.itemRarities[item]) game.itemRarities[item] = {};
         game.itemRarities[item][tier] = (game.itemRarities[item][tier]||0)+1;
       } else {
         game.inv[item]=(game.inv[item]||0)+1;
       }
-      
+
       game.equip[slot]=null;
       delete game.equippedRarity[slot];
     }
   }
-  
-  
+
   const available = [];
-  
-  
+
   if(game.itemRarities){
     for(const[name, tiers] of Object.entries(game.itemRarities)){
       if(EQUIPMENT[name] && !_hunterLocked(name)){
@@ -4502,23 +4546,22 @@ function equipBestGear(style){
       }
     }
   }
-  
-  
+
   for(const[name,qty]of Object.entries(game.inv)){
     if(EQUIPMENT[name] && qty > 0 && !itemHasRarity(name)){
       available.push({name, ...EQUIPMENT[name]});
     }
   }
-  
+
   const _ammoUsable = (n) => itemHasRarity(n) ? _ammoTiers(n).length > 0 : !_isKeptAmmoTier(n, 1);
   for(let i = available.length - 1; i >= 0; i--) if(_isLockableAmmo(available[i].name) && !_ammoUsable(available[i].name)) available.splice(i, 1);
-  
+
   if(style === 'melee'){
-    
+
     const findBest = (slot, scoreFn) => {
       const items = available.filter(i => i.slot === slot && !i.ranged);
       if(items.length === 0) return null;
-      
+
       items.sort((a,b) => {
         const aTier = getBestRarityTier(a.name);
         const bTier = getBestRarityTier(b.name);
@@ -4529,16 +4572,14 @@ function equipBestGear(style){
       });
       return items[0];
     };
-    
-    
+
     const weapons = available.filter(i => i.slot === 'weapon' && !i.ranged);
     const shields = available.filter(i => i.slot === 'shield');
-    
+
     let best1h = null, best1hTier = 1, best1hMult = 1;
     let bestShield = null, bestShieldTier = 1, bestShieldMult = 1;
     let best2h = null, best2hTier = 1, best2hMult = 1;
-    
-    
+
     const oneHanders = weapons.filter(w => !w.twoHand);
     if(oneHanders.length > 0){
       oneHanders.forEach(w => {
@@ -4553,8 +4594,7 @@ function equipBestGear(style){
         }
       });
     }
-    
-    
+
     if(shields.length > 0){
       shields.forEach(s => {
         const tier = getBestRarityTier(s.name);
@@ -4568,8 +4608,7 @@ function equipBestGear(style){
         }
       });
     }
-    
-    
+
     const twoHanders = weapons.filter(w => w.twoHand);
     if(twoHanders.length > 0){
       twoHanders.forEach(w => {
@@ -4584,44 +4623,40 @@ function equipBestGear(style){
         }
       });
     }
-    
-    
+
     const _aewWpn = _getAutoEquipWeights();
     const _wScore = (it, mult) => it ? (((it.atk||0)+(it.str||0))*_aewWpn.O + (it.def||0)*_aewWpn.D + (it.lifesteal||0)*1000*_aewWpn.L) * mult : 0;
     const combo1hScore = _wScore(best1h, best1hMult) + _wScore(bestShield, bestShieldMult);
     const combo2hScore = _wScore(best2h, best2hMult);
 
-    
+
     if(best2h && (!best1h || combo2hScore > combo1hScore)){
       equipItemSilent(best2h.name);
     } else if(best1h){
       equipItemSilent(best1h.name);
       if(bestShield) equipItemSilent(bestShield.name);
     }
-    
-    
-    
+
     const _aewMelee = _getAutoEquipWeights();
     for(const slot of ['helm','body','legs','boots','gloves','cape','amulet']){
       const best = findBest(slot, i => ((i.atk||0)+(i.str||0))*_aewMelee.O + (i.def||0)*_aewMelee.D + (i.lifesteal||0)*1000*_aewMelee.L);
       if(best) equipItemSilent(best.name);
     }
-    
-    
+
     const _sigils = available.filter(i => i.sigil);
     if(_sigils.length){
       _sigils.sort((a,b) => ((b.meleeMult||0) + (getRarityByTier(getBestRarityTier(b.name)).mult-1)*(b.meleeScale||0)) - ((a.meleeMult||0) + (getRarityByTier(getBestRarityTier(a.name)).mult-1)*(a.meleeScale||0)));
       equipItemSilent(_sigils[0].name);
     }
 
-    
+
     equipBestRings('melee');
   } else if(style === 'ranged'){
-    
+
     const findBest = (slot, scoreFn) => {
       const items = available.filter(i => i.slot === slot);
       if(items.length === 0) return null;
-      
+
       items.sort((a,b) => {
         const aTier = getBestRarityTier(a.name);
         const bTier = getBestRarityTier(b.name);
@@ -4632,8 +4667,7 @@ function equipBestGear(style){
       });
       return items[0].name;
     };
-    
-    
+
     const rangedWeapons = available.filter(i => i.slot === 'weapon' && i.ranged);
     if(rangedWeapons.length > 0){
       rangedWeapons.sort((a,b) => {
@@ -4645,8 +4679,7 @@ function equipBestGear(style){
       });
       equipItemSilent(rangedWeapons[0].name);
     }
-    
-    
+
     if(game.ammoWorstFirst){
       const arrows = available.filter(i => i.slot === 'ammo' && i.rngBonus);
       if(arrows.length > 0){
@@ -4655,34 +4688,37 @@ function equipBestGear(style){
           return (_ammoPickTier(a.name, true) || 1) - (_ammoPickTier(b.name, true) || 1);
         });
         const worstArrow = arrows[0];
-        equipItemSilent(worstArrow.name, _ammoPickTier(worstArrow.name, true));   
+        equipItemSilent(worstArrow.name, _ammoPickTier(worstArrow.name, true));
       }
     } else {
-      const bestAmmo = findBest('ammo', i => i.rngBonus ? i.rngBonus : -Infinity);
-      if(bestAmmo && EQUIPMENT[bestAmmo]?.rngBonus) equipItemSilent(bestAmmo, _ammoPickTier(bestAmmo, false));   
+
+      const arrows = available.filter(i => i.slot === 'ammo' && i.rngBonus);
+      const tierOf = n => (_isLockableAmmo(n) ? _ammoPickTier(n, false) : getBestRarityTier(n)) || 1;
+      const val = i => i.rngBonus * getRarityByTier(tierOf(i.name)).mult;
+      arrows.sort((a, b) => (val(b) - val(a)) || (tierOf(b.name) - tierOf(a.name)) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+      if(arrows.length) equipItemSilent(arrows[0].name, _ammoPickTier(arrows[0].name, false));
     }
-    
+
     const _aewRanged = _getAutoEquipWeights();
     for(const slot of ['helm','body','legs','boots','gloves','cape','amulet']){
       const best = findBest(slot, i => (i.rng||0)*_aewRanged.O + (i.def||0)*_aewRanged.D + (i.lifesteal||0)*1000*_aewRanged.L);
       if(best) equipItemSilent(best);
     }
-    
-    
+
     const _quivers = available.filter(i => i.quiver);
     if(_quivers.length){
       _quivers.sort((a,b) => ((b.rangedMult||0) + (getRarityByTier(getBestRarityTier(b.name)).mult-1)*(b.rangedScale||0)) - ((a.rangedMult||0) + (getRarityByTier(getBestRarityTier(a.name)).mult-1)*(a.rangedScale||0)));
       equipItemSilent(_quivers[0].name);
     }
 
-    
+
     equipBestRings('ranged');
   } else if(style === 'magic'){
-    
+
     const findBest = (slot, scoreFn) => {
       const items = available.filter(i => i.slot === slot);
       if(items.length === 0) return null;
-      
+
       items.sort((a,b) => {
         const aTier = getBestRarityTier(a.name);
         const bTier = getBestRarityTier(b.name);
@@ -4693,16 +4729,14 @@ function equipBestGear(style){
       });
       return items[0].name;
     };
-    
-    
+
     const magicWeapons = available.filter(i => i.slot === 'weapon' && i.magic);
     const magicShields = available.filter(i => i.slot === 'shield');
-    
+
     let best1hWand = null, best1hTier = 1, best1hMult = 1;
     let bestTome = null, bestTomeTier = 1, bestTomeMult = 1;
     let best2hStaff = null, best2hTier = 1, best2hMult = 1;
-    
-    
+
     const oneHandMagic = magicWeapons.filter(w => !w.twoHand);
     if(oneHandMagic.length > 0){
       oneHandMagic.forEach(w => {
@@ -4717,8 +4751,7 @@ function equipBestGear(style){
         }
       });
     }
-    
-    
+
     if(magicShields.length > 0){
       magicShields.forEach(s => {
         const tier = getBestRarityTier(s.name);
@@ -4732,8 +4765,7 @@ function equipBestGear(style){
         }
       });
     }
-    
-    
+
     const twoHandMagic = magicWeapons.filter(w => w.twoHand);
     if(twoHandMagic.length > 0){
       twoHandMagic.forEach(w => {
@@ -4748,24 +4780,22 @@ function equipBestGear(style){
         }
       });
     }
-    
-    
+
     const _aewMag = _getAutoEquipWeights();
     const _wScoreM = (it, mult) => it ? ((it.magic||0)*_aewMag.O + (it.def||0)*_aewMag.D + (it.lifesteal||0)*1000*_aewMag.L) * mult : 0;
     const combo1hScore = _wScoreM(best1hWand, best1hMult) + _wScoreM(bestTome, bestTomeMult);
     const combo2hScore = _wScoreM(best2hStaff, best2hMult);
 
-    
+
     if(best2hStaff && ((!best1hWand && !bestTome) || combo2hScore > combo1hScore)){
       equipItemSilent(best2hStaff.name);
     } else {
       if(best1hWand) equipItemSilent(best1hWand.name);
       if(bestTome) equipItemSilent(bestTome.name);
     }
-    
-    
+
     const magicAmmo = available.filter(i => i.slot === 'ammo' && i.magicMult);
-    
+
     const _runeEff = (i) => (i.magicMult||0) + (getRarityByTier(getBestRarityTier(i.name)).mult - 1) * (EQUIPMENT[i.name]?.magicScale || 0);
     if(magicAmmo.length > 0){
       if(game.alwaysBestRune){
@@ -4774,7 +4804,7 @@ function equipBestGear(style){
           runes.sort((a,b) => _runeEff(b) - _runeEff(a));
           equipItemSilent(runes[0].name);
         } else {
-          
+
           magicAmmo.sort((a,b) => game.ammoWorstFirst
             ? (a.magicMult||0) - (b.magicMult||0)
             : (b.magicMult||0) - (a.magicMult||0)
@@ -4789,10 +4819,10 @@ function equipBestGear(style){
         const bestRuneMult = bestRune ? _runeEff(bestRune) : 0;
 
         if(game.ammoWorstFirst && bestRune){
-          
+
           equipItemSilent(bestRune.name);
         } else {
-          
+
           const candidateSpells = bestRune ? spellsOnly.filter(s => (s.magicMult||0) > bestRuneMult) : spellsOnly;
           if(candidateSpells.length > 0){
             candidateSpells.sort((a,b) => (b.magicMult||0) - (a.magicMult||0));
@@ -4806,58 +4836,54 @@ function equipBestGear(style){
         }
       }
     }
-    
+
     const _aewMagic = _getAutoEquipWeights();
     for(const slot of ['helm','body','legs','boots','gloves','cape','amulet']){
       const best = findBest(slot, i => (i.magic||0)*_aewMagic.O + (i.def||0)*_aewMagic.D + (i.lifesteal||0)*1000*_aewMagic.L);
       if(best) equipItemSilent(best);
     }
-    
-    
+
     equipBestRings('magic');
   }
 
   _autoEquipAshlynSet(style);
-  recalcProductionSpeed();   
+  recalcProductionSpeed();
   saveGame();
   render();
   notify(tN('Equipped best {0} gear!', _nh(style==='melee' ? tMisc('Melee') : tSkill(style))), 'success');
 }
 function equipBestRings(style){
-  
+
   const buildAvailable = () => {
     const available = [];
-    
-    
+
     if(game.itemRarities){
       for(const[name, tiers] of Object.entries(game.itemRarities)){
         if(EQUIPMENT[name] && EQUIPMENT[name].slot === 'ring1' && !_hunterLocked(name)){
           const eq = EQUIPMENT[name];
           for(const[tier, count] of Object.entries(tiers)){
             if(count > 0){
-              
+
               available.push({name, ...eq, tier: parseInt(tier), qty: count});
             }
           }
         }
       }
     }
-    
-    
+
     for(const[name,qty]of Object.entries(game.inv)){
       if(EQUIPMENT[name] && EQUIPMENT[name].slot === 'ring1' && qty > 0){
-        
+
         if(!itemHasRarity(name)){
           const eq = EQUIPMENT[name];
           available.push({name, ...eq, tier: 1, qty: qty});
         }
       }
     }
-    
+
     return available;
   };
-  
-  
+
   const _aewRing = _getAutoEquipWeights();
   const scoreRing = (ring) => {
     let baseStat;
@@ -4871,40 +4897,34 @@ function equipBestRings(style){
     const rarityMult = getRarityByTier(ring.tier).mult;
     return baseStat * rarityMult;
   };
-  
-  
+
   const equipRingToSlot = (slot) => {
     const available = buildAvailable();
     if(available.length === 0) return;
-    
-    
+
     const scored = available.map(r => ({...r, score: scoreRing(r)}));
-    
-    
+
     scored.sort((a, b) => (b.score - a.score) || (b.tier - a.tier));
-    
+
     const ring = scored[0];
-    
-    
+
     if(ring.qty <= 0) return;
-    
+
     game.equip[slot] = ring.name;
     game.equippedRarity[slot] = ring.tier;
-    
-    
+
     if(itemHasRarity(ring.name) && game.itemRarities[ring.name]){
       game.itemRarities[ring.name][ring.tier]--;
       if(game.itemRarities[ring.name][ring.tier] <= 0) delete game.itemRarities[ring.name][ring.tier];
       if(Object.keys(game.itemRarities[ring.name]).length === 0) delete game.itemRarities[ring.name];
-      
+
       if(game.inv[ring.name]) delete game.inv[ring.name];
     } else {
       game.inv[ring.name]--;
       if(game.inv[ring.name] <= 0) delete game.inv[ring.name];
     }
   };
-  
-  
+
   equipRingToSlot('ring1');
   equipRingToSlot('ring2');
 }
@@ -4918,7 +4938,7 @@ function _autoEquipAshlynSet(style){
   }
   const slots = Object.keys(bySlot);
   if(!slots.length) return;
-  const opts = slots.map(s => [null, ...bySlot[s]]);   
+  const opts = slots.map(s => [null, ...bySlot[s]]);
   const w = _getAutoEquipWeights();
   const score = st => (style === 'melee' ? st.atk + st.str : style === 'ranged' ? st.rng : st.mag) * w.O + st.def * w.D + (st.lifesteal || 0) * 1000 * w.L;
   const statsOf = (eq, rr) => { const e0 = game.equip, r0 = game.equippedRarity; game.equip = eq; game.equippedRarity = rr; try { return getPlayerStats(); } finally { game.equip = e0; game.equippedRarity = r0; } };
@@ -4927,7 +4947,7 @@ function _autoEquipAshlynSet(style){
   for(;;){
     let k = 0;
     while(k < at.length && ++at[k] === opts[k].length) at[k++] = 0;
-    if(k === at.length) break;   
+    if(k === at.length) break;
     const eq = {...game.equip}, rr = {...game.equippedRarity};
     for(let i = 0; i < slots.length; i++){
       const n = opts[i][at[i]];
@@ -4944,67 +4964,67 @@ function _autoEquipAshlynSet(style){
 function equipItemSilent(name, forceTier, slotOverride){
   const eq=EQUIPMENT[name];
   if(!eq)return;
-  
+
   const slot = slotOverride || eq.slot;
 
-  
+
   const hasInInv = (game.inv[name] || 0) > 0;
   const hasInRarities = game.itemRarities && game.itemRarities[name] && Object.keys(game.itemRarities[name]).length > 0;
 
   if(!hasInInv && !hasInRarities) return;
 
-  
+
   if(itemHasRarity(name) && game.inv[name] && game.inv[name] > 0 && (!game.itemRarities[name] || Object.keys(game.itemRarities[name]).length === 0)){
     console.log('LEGACY MIGRATION:', name, 'from game.inv qty:', game.inv[name]);
     if(!game.itemRarities[name]) game.itemRarities[name] = {};
     game.itemRarities[name][1] = game.inv[name];
-    delete game.inv[name]; 
+    delete game.inv[name];
   }
 
   const bestTier = forceTier || getBestRarityTier(name);
   console.log('equipItemSilent:', name, 'bestTier:', bestTier, 'available tiers:', game.itemRarities[name] ? Object.keys(game.itemRarities[name]) : 'none');
   if(itemHasRarity(name) && (!game.itemRarities[name] || !game.itemRarities[name][bestTier])) return;
-  
+
   if(eq.slot === 'weapon') _ejectSigilForWeapon(eq);
-  
+
   if(eq.twoHand && eq.slot==='weapon' && game.equip.shield && !(EQUIPMENT[game.equip.shield]?.quiver && eq.ranged)){
     const oldShield = game.equip.shield;
     const oldTier = game.equippedRarity.shield || 1;
-    
+
     if(itemHasRarity(oldShield)){
       if(!game.itemRarities[oldShield]) game.itemRarities[oldShield] = {};
       game.itemRarities[oldShield][oldTier] = (game.itemRarities[oldShield][oldTier]||0)+1;
     } else {
       game.inv[oldShield]=(game.inv[oldShield]||0)+1;
     }
-    
+
     game.equip.shield=null;
     delete game.equippedRarity.shield;
   }
-  
+
   if(eq.slot==='shield' && game.equip.weapon){
     const currentWeapon = EQUIPMENT[game.equip.weapon];
     if(currentWeapon && currentWeapon.twoHand && !(eq.quiver && currentWeapon.ranged)){
       const oldWeapon = game.equip.weapon;
       const oldTier = game.equippedRarity.weapon || 1;
-      
+
       if(itemHasRarity(oldWeapon)){
         if(!game.itemRarities[oldWeapon]) game.itemRarities[oldWeapon] = {};
         game.itemRarities[oldWeapon][oldTier] = (game.itemRarities[oldWeapon][oldTier]||0)+1;
       } else {
         game.inv[oldWeapon]=(game.inv[oldWeapon]||0)+1;
       }
-      
+
       game.equip.weapon=null;
       delete game.equippedRarity.weapon;
     }
   }
-  
+
   if(game.equip[slot]){
     const oldItem = game.equip[slot];
     const oldTier = game.equippedRarity[slot] || 1;
 
-    
+
     if(itemHasRarity(oldItem)){
       if(!game.itemRarities[oldItem]) game.itemRarities[oldItem] = {};
       game.itemRarities[oldItem][oldTier] = (game.itemRarities[oldItem][oldTier]||0)+1;
@@ -5015,8 +5035,7 @@ function equipItemSilent(name, forceTier, slotOverride){
 
   game.equip[slot]=name;
   game.equippedRarity[slot]=bestTier;
-  
-  
+
   if(itemHasRarity(name)){
     if(game.itemRarities[name] && game.itemRarities[name][bestTier]){
       game.itemRarities[name][bestTier]--;
@@ -5052,24 +5071,22 @@ function _hunterLocked(name){ const e = EQUIPMENT[name]; return !!(e && e.hunter
 function _gearStyle(name){
   const eq = EQUIPMENT[name];
   if(!eq) return 'melee';
-  
-  
+
   if(eq.magic || eq.magicMult) return 'magic';
   if(eq.ranged || eq.rng || eq.rngBonus || eq.rangedMult || eq.quiver) return 'ranged';
   return 'melee';
 }
 function itemHasRarity(itemName){
-  
+
   if(itemName === 'Arrow Shafts') return false;
   if(itemName === 'Bowstring') return false;
-  
-  
+
   const eq = EQUIPMENT[itemName];
-  if(eq && eq.slot === 'ammo' && eq.magicMult && !eq.rune) return false;   
-  
-  return EQUIPMENT[itemName] || 
+  if(eq && eq.slot === 'ammo' && eq.magicMult && !eq.rune) return false;
+
+  return EQUIPMENT[itemName] ||
          itemName.includes('Axe') || itemName.includes('Pick') || itemName.includes('Rod') ||
-         itemName.includes('Bow') || itemName.includes('Arrows'); 
+         itemName.includes('Bow') || itemName.includes('Arrows');
 }
 function getBestRarityTier(itemName){
   if(!game.itemRarities[itemName]) return 1;
@@ -5079,9 +5096,9 @@ function getBestRarityTier(itemName){
 function _isLockableAmmo(name){ const eq = EQUIPMENT[name]; return !!(eq && eq.slot === 'ammo' && !eq.infinite && !eq.sigil && (eq.rngBonus || eq.magicMult)); }
   equipBestGear(style);
 }
-return {getXPMultiplier,getGearSkillingBonus,talentLevel,getTalentBonus,getHallBonus,getHallDmgMult,potionKind,potionOn,getPotion,potionValue,potionMsLeft,_potionFromCharges,_potionUse,getPetDef,equippedSkillPetBonus,getPrayerBonuses,isUsingMagic,isUsingRanged,getCombatStyle,getPlayerStats,getMaxHit,getMinHitFrac,getMinHit,getHitRangeVs,_maxIncomingHit,getPetFlatDmg,getPetWalkSpeed,getPetGoldBoost,getPetBoneDouble,getLuckMultiplier,vampireSetCount,vampireSetBonus,museumUnlocked,lodgeUnlocked,getBestiaryBonus,getBestiaryDropMult,getBestiaryDmgMult,getBestiaryDefMult,getZoneWalkReduction,getZoneBossWalkReduction,getZoneWalkReductionTotal,getZoneWalkMult,_fightZoneOf,getMuseumRarity,getMuseumBonus,_isKeptFood,_autoEatFoods,getBestFood,_isKeptAmmo,_isKeptAmmoTier,_ammoTiers,_ammoPickTier,_dropKeptAmmo,_offlineConsumeAmmo,_slotRune,_ammoSwitch,_ammoStep,_recolorLine,_prayerBonusesRaw,_petB,_swingPen,_swingCut,_xmMon,_isXmasFood,_foodOk,_foodHeal,_petWorksVs,_xmPetRegen,_petRegen,collectionMuseumBonus,beginFight,activeStep,resumeFight,autoEquip,env,game};
+return {getXPMultiplier,getGearSkillingBonus,talentLevel,getTalentBonus,getHallBonus,getHallDmgMult,potionKind,potionOn,getPotion,potionValue,potionMsLeft,_potionFromCharges,_potionUse,getPetDef,equippedSkillPetBonus,getPrayerBonuses,isUsingMagic,isUsingRanged,getCombatStyle,getPlayerStats,getMaxHit,getMinHitFrac,getMinHit,getHitRangeVs,_maxIncomingHit,getPetFlatDmg,getPetWalkSpeed,getPetGoldBoost,getPetBoneDouble,getLuckMultiplier,vampireSetCount,vampireSetBonus,museumUnlocked,lodgeUnlocked,getBestiaryBonus,getBestiaryDropMult,getBestiaryDmgMult,getBestiaryDefMult,getZoneWalkReduction,getZoneBossWalkReduction,getZoneWalkReductionTotal,getZoneWalkMult,_fightZoneOf,getMuseumRarity,getMuseumBonus,_isKeptFood,_autoEatFoods,getBestFood,_isKeptAmmo,_isKeptAmmoTier,_ammoTiers,_ammoPickTier,_dropKeptAmmo,_offlineConsumeAmmo,_slotRune,_ammoSwitch,_ammoStep,_petWorksVs,_xmPet,_petRegen,_xmPetRegen,_recolorLine,_prayerBonusesRaw,_petB,_swingPen,_swingCut,_xmMon,_isXmasFood,_foodOk,_foodHeal,autoEquip,collectionMuseumBonus,beginFight,activeStep,resumeFight,env,game};
 }
-const API={version:'4.1.6.0',TALENTS,CC_TIERS,RARITIES,EQUIPMENT,MONSTERS,ZONES,POTIONS,POTION_MINUTES,POTION_KIND,FOOD_HEALS,BONE_TYPES,EVENT_PETS,BOSS_PETS,SKILL_PETS,MONSTER_PETS,PRAYERS,TOME_UNLOCKED_PRAYERS,BESTIARY_TIERS,WORLD_BOSS,ASHLYN_CHEST_SIZES,MUSEUM_TIER_MULT,MUSEUM_BASE,MUSEUM_CAP,MUSEUM_DEF_CAP,MUSEUM_DR_CAP,FORGE_MATERIAL_TIER,ASSET_PATHS,PNG_ICONS,SVG,MONSTER_TINTS,CANDY_KINDS,CANDY_TIERS,CANDY_TIER_AURA,WEATHERS,SEASONS,XMAS_TIER_AURA,XMAS_TREATS,CANDY_DEFS,getLevel,getXPFor,hpPerDefLvl,getMaxHpFor,getRarityByTier,getItemMaterialTier,museumRarityFactor,museumFamilies,museumWeaponMult,getPngPath,icon,itemIcon,monsterIcon,candyIcon,wbChestFor,wbCacheChance,ashlynChestSize,isAshlynChest,create};
+const API={version:'4.1.6.2',TALENTS,CC_TIERS,RARITIES,EQUIPMENT,MONSTERS,ZONES,POTIONS,POTION_MINUTES,POTION_KIND,FOOD_HEALS,BONE_TYPES,EVENT_PETS,BOSS_PETS,SKILL_PETS,MONSTER_PETS,PRAYERS,TOME_UNLOCKED_PRAYERS,BESTIARY_TIERS,WORLD_BOSS,ASHLYN_CHEST_SIZES,MUSEUM_TIER_MULT,MUSEUM_BASE,MUSEUM_CAP,MUSEUM_DEF_CAP,MUSEUM_DR_CAP,FORGE_MATERIAL_TIER,ASSET_PATHS,PNG_ICONS,SVG,MONSTER_TINTS,CANDY_KINDS,CANDY_TIERS,CANDY_TIER_AURA,WEATHERS,SEASONS,XMAS_TIER_AURA,XMAS_TREATS,CANDY_DEFS,getLevel,getXPFor,hpPerDefLvl,getMaxHpFor,getRarityByTier,getItemMaterialTier,museumRarityFactor,museumFamilies,museumWeaponMult,getPngPath,icon,itemIcon,monsterIcon,candyIcon,wbChestFor,wbCacheChance,ashlynChestSize,isAshlynChest,create};
 if(typeof module!=='undefined') module.exports=API;
 root.RealmRules=API;
 })(globalThis);

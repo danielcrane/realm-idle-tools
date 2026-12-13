@@ -1,4 +1,4 @@
-// Generated from Realm Idle 4.1.5.2; do not edit by hand.
+// Generated from Realm Idle 4.1.6.2; do not edit by hand.
 const SkillBossSource=(()=>{
 const SKILL_BOSSES = [
   {id:'skill_boss_treant', name:'Elder Treant', level:3271, skill:'woodcutting', img:'Assets/SWB/treantboss.png', color:'#6ee7b7',
@@ -79,6 +79,9 @@ function swbChestFor(boss, dmg){
   const fallback = i > 0 ? {band:i-1, name:boss.chests[i-1], chance:SKILL_BOSS.cacheMaxChance} : null;
   return {band:i, name:boss.chests[i], chance, fallback};
 }
-return {bosses:SKILL_BOSSES,config:SKILL_BOSS,chest:swbChestFor,bossFor:skillBossFor,sourceHash:'6fde312580c4d27487794907da492362ab22a60d9fad8eaff937c25c000b5f41'};
+const SWB_SPREAD = 0.15;
+function swbTickRange(skill){ const b = swbTickDamage(skill); return [Math.max(1, Math.floor(b * (1 - SWB_SPREAD))), Math.max(1, Math.ceil(b * (1 + SWB_SPREAD)))]; }
+function swbTickDamage(damage){return damage;}
+return {bosses:SKILL_BOSSES,config:SKILL_BOSS,tickRange:swbTickRange,chest:swbChestFor,bossFor:skillBossFor,sourceHash:'9a7ffed990cfc7b302343dafbf6887cd2e4a5f943bc4fcaacf89361d1fa4f744'};
 })();
 if(typeof module!=='undefined')module.exports=SkillBossSource;

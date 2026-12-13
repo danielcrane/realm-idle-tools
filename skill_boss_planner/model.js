@@ -37,11 +37,63 @@ const SkillBossModel=(()=>{
  }
  function stats(p,t){const weather=(R.SEASONS[p.s.season].bonus.gather_speed||0)+(R.WEATHERS[p.s.weather].bonus.gather_speed||0);const candy=p.s.candy!=='None'&&t<p.start+p.candyMinutes*60000?G.candies[p.s.candy].gather*R.candyStrengthAt(t,'halloween'):0;const factors={...p.factors,Potion:t<p.start+p.potionMinutes*60000?p.factors.Potion:1,Weather:1+weather,Candy:1+candy};const speed=Object.values(factors).reduce((a,b)=>a*b,1);return {factors,speed,tick:Math.max(1,Math.floor(speed*C.dmgPerSpeed))};}
  function reward(boss,damage){const c=S.chest(boss,damage),probs=[0,0,0];probs[c.band]=c.chance;let miss=1-c.chance;for(let band=c.band-1;band>=0;band--){probs[band]=miss*S.config.cacheMaxChance;miss*=1-S.config.cacheMaxChance;}return {...c,probs,none:1-probs.reduce((a,b)=>a+b,0),petChance:probs.reduce((sum,p,i)=>sum+p*C.chestBands[i].petChance,0)};}
+ // Chest odds (including fallback and pet rolls) are linear within each band,
+ // but change abruptly at the next band and flatten at the Grand cap.
+ function activeAttempt(boss,ticks){
+  const ranges=ticks.map(S.tickRange);
+  let minimum=0,maximum=0;
+  for(const [lo,hi] of ranges){minimum+=lo;maximum+=hi;}
+  const damage=(minimum+maximum)/2;
+  const result={damage,ticks:ticks.length,complete:true,reward:reward(boss,damage)};
+  const limits=C.chestBands.map(b=>b.upTo);
+  if(!limits.some(limit=>minimum<limit&&maximum>=limit))return result;
+
+  // Convolve the independent integer rolls. Each window is a uniform PMF.
+  // Both halves are identical, so accumulate only up to the midpoint.
+  const size=maximum-minimum+1;
+  let prev=new Float64Array(size),next=new Float64Array(size),end=0;
+  prev[0]=1;
+  for(const [lo,hi] of ranges){
+   const width=hi-lo+1,last=end+width-1;
+   let sum=0;
+   for(let i=0;i<=last/2;i++){
+    if(i<=end)sum+=prev[i];
+    if(i>=width)sum-=prev[i-width];
+    next[i]=next[last-i]=sum/width;
+   }
+   [prev,next]=[next,prev];
+   end=last;
+  }
+  // Evaluate the game rule once at the conditional mean in each interval.
+  const probs=limits.map(()=>0);
+  let from=0,none=0,petChance=0;
+  for(const limit of [...limits,Infinity]){
+   const to=Math.min(size,limit-minimum);
+   let mass=0,weighted=0;
+   for(;from<to;from++){mass+=prev[from];weighted+=from*prev[from];}
+   if(!mass)continue;
+   const roll=reward(boss,minimum+weighted/mass);
+   roll.probs.forEach((p,i)=>probs[i]+=mass*p);
+   none+=mass*roll.none;
+   petChance+=mass*roll.petChance;
+  }
+  result.reward={...result.reward,probs,none,petChance,chance:probs[result.reward.band]};
+  return result;
+ }
  function rotation(t){const week=Math.floor(t/(7*24*60*60*1000));return {week,start:week*(7*24*60*60*1000),end:(week+1)*(7*24*60*60*1000),boss:S.bossFor(week),next:S.bossFor(week+1)};}
  function calculate(input){
   const p=prepare(input),st=stats(p,p.start),rot=rotation(p.start),runs=[];let t=p.start,added=0,spent=0;
   if(p.s.mode==='active'){
-   for(let i=0;i<p.attempts&&t<rot.end;i++){let dmg=0,n=0;for(;n<p.ticks;n++){t+=600;if(t>=rot.end)break;dmg+=stats(p,t).tick;}spent+=n;added+=dmg;runs.push({damage:dmg,ticks:n,complete:true,reward:reward(p.boss,dmg)});}
+   for(let i=0;i<p.attempts&&t<rot.end;i++){
+    const ticks=[];
+    for(let n=0;n<p.ticks;n++){
+     t+=600;
+     if(t>=rot.end)break;
+     ticks.push(stats(p,t).tick);
+    }
+    const run=activeAttempt(p.boss,ticks);
+    spent+=run.ticks;added+=run.damage;runs.push(run);
+   }
   }else{const n=Math.min(p.remaining,Math.floor(p.awaySeconds*1000/600)),rate=p.s.reload?Math.min(st.tick,C.weekDmgCap/(C.attemptsPerWeek*C.attemptTicks)):st.tick;spent=n;added=n*rate;runs.push({damage:p.banked+added,ticks:n,complete:n===p.remaining,reward:reward(p.boss,p.banked+added)});}
   const finished=runs.filter(r=>r.complete),best=Math.max(p.best,...finished.map(r=>r.damage)),total=p.prior+added,capped=Math.min(C.weekDmgCap,total),expected=[0,0,0];let noChest=1;
   for(const r of finished){r.reward.probs.forEach((v,i)=>expected[i]+=v);noChest*=r.reward.none;}
@@ -53,9 +105,10 @@ const SkillBossModel=(()=>{
   const p=prepare(s),st=stats(p,p.start);
   st.factors.Candy=1+(s.candy==='None'?0:G.candies[s.candy].gather*(s.eventActive?1:.5));
   st.speed=Object.values(st.factors).reduce((a,b)=>a*b,1);st.tick=Math.max(1,Math.floor(st.speed*C.dmgPerSpeed));
-  const damage=st.tick*C.attemptTicks,roll=reward(p.boss,damage),target=roll.band<2?C.chestBands[roll.band].upTo:null;
-  return {...p,...st,rotation:rotation(p.start),first:{damage,ticks:C.attemptTicks,complete:true,reward:roll},next:target?{target,missing:target-damage,tick:Math.ceil(target/C.attemptTicks),speed:Math.ceil(target/C.attemptTicks)/C.dmgPerSpeed}:null};
+  const first=activeAttempt(p.boss,Array(C.attemptTicks).fill(st.tick));
+  const {damage,reward:roll}=first,target=roll.band<2?C.chestBands[roll.band].upTo:null;
+  return {...p,...st,tickRange:S.tickRange(st.tick),rotation:rotation(p.start),first,next:target?{target,missing:target-damage,tick:Math.ceil(target/C.attemptTicks),speed:Math.ceil(target/C.attemptTicks)/C.dmgPerSpeed}:null};
  }
- return {calculateAttempt,S,G,R,options,slots,pets,armor,defaults,prepare,stats,reward,rotation,calculate};
+ return {calculateAttempt,S,G,R,options,slots,pets,armor,defaults,prepare,stats,reward,activeAttempt,rotation,calculate};
 })();
 if(typeof module!=='undefined')module.exports=SkillBossModel;

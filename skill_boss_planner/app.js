@@ -18,14 +18,15 @@
   try{
    const r=M.calculateAttempt(s);last=r;$('error').hidden=true;$('result-content').hidden=false;$('pin').disabled=false;
    text('rotation',`${r.rotation.boss.name} · ${date(r.rotation.start)} → ${date(r.rotation.end)}. Next: ${r.rotation.next.name}.${r.boss.id!==r.rotation.boss.id?' Exploring '+r.boss.name+' outside its rotation.':''}`);
-   text('set-info',`${r.pieces} matching set pieces · +${fmt(r.set*100)}% set speed`);
+   const gatheringPerk={woodcutting:'5% chance for triple logs',fishing:'up to 6 extra pearls per hour',mining:'up to 10 extra gems per hour'}[r.boss.skill];
+   text('set-info',`${r.pieces} matching set pieces · +${fmt(r.set*100)}% set speed. Full set while gathering gives ${gatheringPerk}.`);
    const first=r.first,roll=first?.reward||M.reward(r.boss,0);
-   text('damage',fmt(first.damage));text('attempt-caption','damage · 200 ticks · 120 seconds');
-   text('tick',fmt(r.tick));text('speed',fmt(r.speed,3)+'×');
-   text('band',roll.name);
+   text('damage',fmt(first.damage));text('attempt-caption','average damage · 200 ticks · 120 seconds');
+   text('tick',r.tickRange.map(v=>fmt(v)).join('–'));text('speed',fmt(r.speed,3)+'×');
+   text('band','At average damage · '+roll.name);
    $('roll').innerHTML=roll.probs.map((p,i)=>`<div class="roll-row"><span>${escape(r.boss.chests[i])}</span><strong>${escape(pct(p))}</strong><div class="roll-track" aria-hidden="true"><div style="width:${p*100}%"></div></div></div>`).join('')+`<div class="roll-row"><span>No chest</span><strong>${escape(pct(roll.none))}</strong></div>`;
    text('pet-roll',r.pet.name===r.boss.pet?'This matching boss pet is already equipped; another copy cannot drop.':`Matching pet chance from this attempt: ${pct(roll.petChance)} if neither owned nor equipped.`);
-   text('next',r.next?`Next band: ${fmt(r.next.target)} damage (${fmt(r.next.missing)} more). With 200 ticks available, a constant ${fmt(r.next.tick)} damage/tick requires ${fmt(r.next.speed,3)}× speed. Extra attempts cannot combine to reach a band.`:'Top band reached. Grand chest chance reaches its 90% ceiling at 2,500,000 damage; higher damage adds no chest odds.');
+   text('next',r.next?`The next band starts at ${fmt(r.next.target)} damage. Aim for ${fmt(r.next.speed,3)}× speed to reach it on average. Each attempt rolls separately.`:'Grand chest odds cap at 90% for an attempt that deals at least 2,500,000 damage.');
    $('breakdown').innerHTML=dl(Object.entries(r.factors).map(([k,v])=>[k,fmt(v,4)+'×']));
    $('loot-table').innerHTML='<table><caption>Rewards per Opened Chest</caption><thead><tr><th>Chest Band</th><th>Attempt Damage</th><th>Tool Chance</th><th>Armor Chance</th><th>Minimum Rarity</th><th>Pet Chance</th></tr></thead><tbody>'+M.S.config.chestBands.map((c,i)=>`<tr><td>${escape(r.boss.chests[i])}</td><td>${i===0?'Under 250,000':i===1?'250,000–1,499,999':'1,500,000+'}</td><td>${pct(c.toolChance)}<small>${escape(r.boss.tools[i])}</small></td><td>${pct(c.armorChance+(1-c.armorChance)*((c.extraSets||[]).find(x=>x.set===i)?.chance||0))} own set<small>${(c.extraSets||[]).filter(x=>x.set!==i).map(x=>['Minor','Standard','Grand'][x.set]+' '+pct(x.chance)).join(' · ')||'Own set only'}</small></td><td>${escape(M.G.rarities.find(x=>x.tier===c.toolMin).name)}+</td><td>${pct(c.petChance)} · if unowned</td></tr>`).join('')+'</tbody></table>';
    if(pinned){const same=pinned.boss.id===r.boss.id,diff=(first?.damage||0)-(pinned.first?.damage||0);text('comparison',`Pinned: ${pinned.boss.name} · ${pinned.tool.name}, ${pinned.s.toolRarity} · ${fmt(pinned.first?.damage||0)} damage. Current: ${diff>=0?'+':''}${fmt(diff)} damage; ${fmt(r.speed-pinned.speed,3)}× speed difference.${same?'':' Different bosses.'}`);}else text('comparison','Pin a setup, then change equipment to compare.');
