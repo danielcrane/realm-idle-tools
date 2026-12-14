@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   const fmt = n => n.toLocaleString('en-GB');
   const num = n => '#'+fmt(n);
+  const nextChest = last => last>=m.maxChests?'You’ve reached '+num(m.maxChests):'Next chest '+num(last+1);
   const assets = 'combat_simulator/Assets/';
   const imageURL = path => window.chestArt?.[path] || path;
   const el = (tag, text, className) => {
@@ -25,7 +26,8 @@
     return b;
   }
   const pressed = (btn,active) => btn.setAttribute('aria-pressed',String(active));
-  let boss=m.currentBoss(), uid='', imported=null, states=new Map();
+  let boss='ashlyn', uid='', imported=null, importId=0;
+  const states=new Map();
   const selectedTiers={};
   const hiddenByChest=new Map();
   const tier=()=>selectedTiers[boss]||0;
@@ -59,10 +61,11 @@
     return s.rows;
   }
   function resetAccount(value,save=null) {
+    importId++;
     uid=value;
     imported=save;
     states.clear();
-    $('account-status').textContent=save?'Save imported. Showing positions from your export.':'';
+    $('account-status').textContent=save?'Save imported.':'';
     $('account-status').className='';
     $('clear-uid').hidden=!value;
     render();
@@ -96,6 +99,7 @@
     if (accept()) showResults();
   };
   $('uid').oninput=()=>{
+    importId++;
     $('uid').setCustomValidity('');
     $('account-status').textContent='';
     if (uid && $('uid').value.trim()!==uid) resetAccount('');
@@ -111,17 +115,22 @@
   $('save').onchange=async e=>{
     const file=e.target.files[0];
     if (!file) return;
+    const request=++importId;
     e.target.value='';
     try {
       if (file.size>15*1024*1024) throw Error('Choose a JSON save smaller than 15 MB.');
-      const data=m.readSave(JSON.parse(await file.text()));
+      const contents=await file.text();
+      if (request!==importId) return;
+      const data=m.readSave(JSON.parse(contents));
       $('uid').setCustomValidity('');
       $('uid').value=data.uid;
       resetAccount(data.uid,data);
       showResults();
     } catch (err) {
+      if (request!==importId) return;
       $('account-status').className='error';
-      $('account-status').textContent=err instanceof SyntaxError?'Could not read this file. Choose a Realm Idle JSON save.':err.message;
+      const message=err instanceof SyntaxError?'Could not read this file. Choose a Realm Idle JSON save.':err.message;
+      $('account-status').textContent=message+(uid?' The previous account is still displayed.':'');
     }
   };
   $('version').onchange=render;
@@ -315,7 +324,7 @@
     if (s.manual) {
       if (s.source==='Manual') {
         box.className='success';
-        box.append(el('strong',s.last===m.maxChests?'You’ve reached #1,000':'Next chest '+num(s.last+1)));
+        box.append(el('strong',nextChest(s.last)));
       }
       return;
     }
@@ -328,13 +337,14 @@
     if (s.last!==null) {
       box.className='success';
       const first=s.last-s.tail-(gathering()?0:1);
-      box.append(el('strong','Next chest '+num(s.last+1)),
+      box.append(el('strong',nextChest(s.last)),
         el('p',first===s.last?'Matched chest '+num(s.last)+'.':'Matched chests '+num(first)+'–'+fmt(s.last)+'.'));
       return;
     }
     box.className='warning';
     box.append(el('strong',s.matches.length+' possible matches'));
     if (s.matches.length<=6) box.append(el('p',s.matches.map(num).join(' · ')));
+    const atLimit=s.matches.includes(m.maxChests);
     if (s.question) {
       const q=s.question;
       const prompt=q.mode==='presence'?'Did you get '+q.item+'?':'How much '+q.item+' did you get?';
@@ -343,12 +353,17 @@
       for (const [answer,matches] of q.answers) {
         options.append(button(answer,()=>{s.matches=matches;consider(s);}));
       }
-      box.append(options,button('Use the next chest instead',()=>{
+      box.append(options);
+      if (!atLimit) box.append(button('Use the next chest instead',()=>{
         s.question=null;
         s.skipped=true;
         renderFeedback();
         $('next-gold').focus();
       },'link'));
+      return;
+    }
+    if (atLimit) {
+      box.append(el('p','One match is the last chest in the list. Import a save or choose Enter number to set your position.'));
       return;
     }
     const more=el('form',undefined,'follow');
@@ -360,10 +375,8 @@
     more.onsubmit=e=>{
       e.preventDefault();
       const value=m.parse(input.value,true);
-      const matches=s.matches.filter(n=>{
-        const next=sequence()[n] || m.opening(uid,boss,tier(),n+1,$('version').value);
-        return m.display(next.gold)===value;
-      }).map(n=>n+1);
+      const rows=sequence();
+      const matches=s.matches.filter(n=>m.display(rows[n].gold)===value).map(n=>n+1);
       if (!matches.length) {
         input.setCustomValidity('No match. Check this reward or start again with Clear.');
         input.reportValidity();return;
