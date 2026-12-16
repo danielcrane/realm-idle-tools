@@ -33,21 +33,13 @@ tr[aria-current="date"]{background:var(--soft)}
 .recent{margin-top:20px}
 summary{padding:10px 0;cursor:pointer;color:var(--accent)}
 .recent[open] summary{margin-bottom:6px}
-#forecast-form{margin-top:22px;padding:18px 20px 14px}
-.date-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:14px}
-.date-fields label{font-size:.84rem;font-weight:600;min-width:0}
-input{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;margin-top:6px;background:var(--bg);color:var(--ink);padding:7px 10px;font:inherit;font-size:.96rem;font-weight:450}
-input,button{height:44px}
-.date-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
-.date-nav button{color:var(--accent);background:var(--soft);font-size:.9rem}
-#today{background:none;border:1px solid var(--line)}
+.date-nav{display:flex;gap:10px}
+.date-nav button{min-height:44px;color:var(--accent);background:var(--soft);font-size:.9rem}
 button:disabled{opacity:.45;cursor:default}
 button:enabled:hover{filter:brightness(.94);text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.section-head{margin:24px 0 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
-.hint,#summary{font-size:.84rem;color:var(--muted)}
-.hint{margin:10px 0 14px}
-#error,#historical{margin:14px 0;background:var(--soft);padding:12px 16px;border-left:3px solid var(--accent);font-size:.92rem}
+.section-head{margin:24px 0 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+#historical{margin:14px 0;background:var(--soft);padding:12px 16px;border-left:3px solid var(--accent);font-size:.92rem}
 @media(max-width:1000px){
   th,td{padding:14px 10px}
   .condition{gap:7px;font-size:.94rem}
@@ -57,12 +49,7 @@ button:enabled:hover{filter:brightness(.94);text-decoration:underline;text-under
   tbody th small{font-size:.78rem}
 }
 @media(max-width:850px){
-  .date-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  #forecast-form{padding:14px}
-  .date-fields button{grid-column:1/-1;font-size:.92rem;padding:6px}
-  .date-nav{gap:6px}
   .date-nav button{padding-inline:10px}
-  input{padding-inline:6px;font-size:.92rem}
   table,tbody{display:block}
   thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
   tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;padding:16px;align-items:center}
@@ -75,23 +62,13 @@ button:enabled:hover{filter:brightness(.94);text-decoration:underline;text-under
   .bonuses{display:flex;flex-wrap:wrap;gap:3px 16px;grid-column:1/-1}
   .bonus b{min-width:auto}
 }
-@media(max-width:520px){
-  .date-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
-  .date-nav button{font-size:.82rem;padding:3px 6px;line-height:1.25}
-  .date-fields label,.hint,#summary{font-size:.79rem}
-  .section-head{margin-top:18px;display:block}
-  #summary{display:block;margin-top:4px}
-  .date-nav [aria-hidden]{display:none}
-}
-@media(max-width:380px){
-  .date-nav .step{display:block}
+@media(max-width:600px){
+  .section-head{margin-top:18px}
+  .date-nav{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:8px}
+  .date-nav button{font-size:.84rem;padding:5px;line-height:1.25}
 }
 @media(max-width:365px){
-  #forecast-form{padding:10px}
-  .date-fields{gap:8px}
-  input{font-size:.81rem;padding-inline:3px}
-  .date-nav button{font-size:.77rem}
-  .date-fields button{font-size:.83rem}
+  .date-nav button{font-size:.78rem}
   tbody tr{padding:14px 12px}
   .condition{font-size:.9rem}
   .condition img{width:28px;height:28px}
