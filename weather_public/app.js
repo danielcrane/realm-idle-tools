@@ -1,22 +1,17 @@
 (() => {
   'use strict';
   const M=PublicWeather,$=id=>document.getElementById(id);
-  const format=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',
-    hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'});
-  let data=null,loading=false,followToday=true,dayShown;
-
-  function setDates(range){
-    $('start').value=M.dateString(range.start);
-    $('end').value=M.dateString(range.end);
-  }
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+  let data=null,loading=false;
+  let current=M.currentWeek(Date.now()),first=current;
 
   function label(id,entry){
     return '<span class="condition"><img src="assets/weather/'+id+'.png" width="42" height="42" alt="">'+entry.name+'</span>';
   }
 
-  function weekRow(row,current){
-    const active=row.start===current;
-    const title=active?'This Week':row.start===current+M.week?'Next Week':'';
+  function weekRow(row){
+    const active=row.start===current*M.week;
+    const title=active?'This Week':row.start===(current+1)*M.week?'Next Week':'';
     const lines=Object.entries(M.bonuses(row)).map(([stat,amount])=>
       '<span class="bonus"><b>+'+amount+'%</b> '+stat+'</span>').join('');
     const time=t=>'<time datetime="'+new Date(t).toISOString()+'">'+format.format(t)+'</time>';
@@ -28,51 +23,32 @@
   }
 
   function render(){
-    const now=Date.now(),current=Math.floor(now/M.week)*M.week;
-    const rowHtml=row=>weekRow(row,current);
-    if(data){
-      const previous={start:Math.max(M.min,current-3*M.week),end:Math.min(M.max,current-M.day)};
-      const history=M.periods(data,previous).reverse();
-      $('recent').hidden=!history.length;
-      $('history').innerHTML=history.map(rowHtml).join('');
-    }
-    let range;
-    try{
-      range=M.selection($('start').value,$('end').value);
-    }catch(error){
-      $('schedule').hidden=true;
-      $('forecast-body').replaceChildren();
-      $('previous-weeks').disabled=$('next-weeks').disabled=true;
-      $('error').textContent=error.message;
-      $('error').hidden=false;
-      return;
-    }
-    $('error').hidden=true;
-    $('previous-weeks').disabled=!M.shift(range,-1);
-    $('next-weeks').disabled=!M.shift(range,1);
     if(!data)return;
-    const rows=M.periods(data,range);
-    $('forecast-body').innerHTML=rows.map(rowHtml).join('');
-    $('summary').textContent=rows.length+(rows.length===1?' week':' weeks')+' overlapping your dates';
-    $('historical').hidden=range.start>=Date.UTC(2026,0,1);
+    const rows=M.periods(data,first,M.pageSize);
+    $('forecast-body').innerHTML=rows.map(weekRow).join('');
+    $('previous-weeks').disabled=first<=0;
+    $('next-weeks').disabled=first+M.pageSize>=data.weeks.length;
+    $('historical').hidden=rows[0].start>=Date.UTC(2026,0,1);
     $('schedule').hidden=false;
+
+    const history=M.periods(data,current-3,3).reverse();
+    $('recent').hidden=!history.length;
+    $('history').innerHTML=history.map(weekRow).join('');
   }
 
   function move(direction){
-    let range;
-    try{range=M.shift(M.selection($('start').value,$('end').value),direction);}
-    catch{render();return;}
-    if(!range)return;
-    followToday=false;
-    setDates(range);
+    if(!data)return;
+    const next=first+direction*M.pageSize;
+    if(next+M.pageSize<=0||next>=data.weeks.length)return;
+    first=next;
     render();
   }
 
-  function refreshDay(){
-    const today=M.today(Date.now());
-    if(dayShown===today.start)return;
-    dayShown=today.start;
-    if(followToday)setDates(today);
+  function refreshWeek(){
+    const week=M.currentWeek(Date.now());
+    if(week===current)return;
+    if(first===current)first=week;
+    current=week;
     render();
   }
 
@@ -92,15 +68,11 @@
     render();
   }
 
-  $('forecast-form').addEventListener('submit',event=>{event.preventDefault();render();});
-  for(const id of ['start','end'])$(id).addEventListener('change',()=>{followToday=false;render();});
   $('previous-weeks').addEventListener('click',()=>move(-1));
   $('next-weeks').addEventListener('click',()=>move(1));
-  $('today').addEventListener('click',()=>{followToday=true;dayShown=undefined;refreshDay();});
   $('retry-weather').addEventListener('click',load);
-  function refresh(){if(!document.hidden){refreshDay();if(!data)load();}}
+  function refresh(){if(!document.hidden){refreshWeek();if(!data)load();}}
   document.addEventListener('visibilitychange',refresh);
   setInterval(refresh,60000);
-  refreshDay();
-  load();
+  refresh();
 })();
