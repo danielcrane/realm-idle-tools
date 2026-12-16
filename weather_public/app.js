@@ -30,10 +30,6 @@
     $('next-weeks').disabled=first+M.pageSize>=data.weeks.length;
     $('historical').hidden=rows[0].start>=Date.UTC(2026,0,1);
     $('schedule').hidden=false;
-
-    const history=M.periods(data,current-3,3).reverse();
-    $('recent').hidden=!history.length;
-    $('history').innerHTML=history.map(weekRow).join('');
   }
 
   function move(direction){
