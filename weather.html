@@ -9,12 +9,12 @@
 <link rel="icon" href="combat_simulator/Assets/realmidle.png">
 <link rel="stylesheet" href="maintenance/navigation.css">
 <link rel="stylesheet" href="maintenance/page-design.css">
-<link rel="stylesheet" href="weather_public/styles.css?v=2">
+<link rel="stylesheet" href="weather_public/styles.css?v=3">
 <script defer src="maintenance/navigation.js"></script>
-<script defer src="weather_public/model.js?v=2"></script>
-<script defer src="weather_public/weeks.js?v=2"></script>
-<script defer src="weather_public/unlock.js"></script>
-<script defer src="weather_public/app.js?v=2"></script>
+<script defer src="weather_public/model.js?v=3"></script>
+<script defer src="weather_public/weeks.js?v=3"></script>
+<script defer src="weather_public/unlock.js?v=3"></script>
+<script defer src="weather_public/app.js?v=3"></script>
 </head>
 <body>
 <nav class="realm-nav" aria-label="Realm Idle tools"><div class="realm-nav-brand"><span class="realm-nav-label">Realm Idle Tools</span><span class="realm-nav-version">Game Version <b>4.1.6.2</b></span></div><div class="realm-nav-links"><a href="index.html">Home</a><details class="realm-nav-menu"><summary>Simulator</summary><div class="realm-nav-dropdown"><a href="character-profile.html">Character Setup</a><a href="xp-calculator.html">XP Calculator</a><a href="combat-simulator.html">Combat Simulator</a><a href="skill-boss-planner.html">Gathering Bosses</a></div></details><a href="weather.html" aria-current="page">Weather</a><a href="item-catalogue.html">Item Catalogue</a><a href="forge-planner.html">Forge Planner</a><a href="rare-gathering.html">Rare Gathering</a><a href="event-planner.html">Events</a><a href="update-notes.html">Update Notes</a></div></nav>
@@ -23,18 +23,36 @@
   <h1>Weather</h1>
   <p class="intro">Weather changes every Thursday at <strong>00:00 UTC</strong>. Bonuses below include both the season and the weather.</p>
 </header>
+<form id="forecast-form" class="panel" novalidate>
+  <div class="date-fields">
+    <label for="start">Start Date (UTC)<input id="start" type="date" min="1970-01-01" max="2100-12-31" required></label>
+    <label for="end">End Date (UTC)<input id="end" type="date" min="1970-01-01" max="2100-12-31" required></label>
+    <label for="zone">Show Times In<select id="zone"><option value="UTC">UTC</option><option value="Europe/London">UK (Europe/London)</option></select></label>
+    <button type="submit">Show Weather</button>
+  </div>
+  <p class="hint">Both dates are included. Choose up to 3,660 days between 1970 and 2100.</p>
+  <div class="date-nav" role="group" aria-label="Move the selected dates">
+    <button type="button" id="previous-weeks" disabled><span aria-hidden="true">← </span>Previous <span class="step">4 Weeks</span></button>
+    <button type="button" id="today">Today</button>
+    <button type="button" id="next-weeks" disabled>Next <span class="step">4 Weeks</span><span aria-hidden="true"> →</span></button>
+  </div>
+</form>
+<p id="error" role="alert" hidden></p>
 <p id="freshness" role="status">Loading weather…</p>
 <div id="stale" hidden>
-  <p role="alert">The latest weather is temporarily unavailable.</p>
+  <p role="alert">Weather is temporarily unavailable.</p>
   <button id="retry-weather" type="button">Try Again</button>
 </div>
 <section aria-labelledby="schedule-title" id="schedule" hidden>
-  <h2 id="schedule-title">This Week and the Next Four</h2>
+  <div class="section-head">
+    <h2 id="schedule-title">Weekly Weather</h2>
+    <span id="summary" role="status"></span>
+  </div>
+  <p id="historical" hidden>Dates before 1 January 2026 use the game’s historical fallback. These weeks may repeat and do not represent recorded game conditions.</p>
   <div class="panel">
     <table>
-      <thead><tr><th scope="col">Dates (UTC)</th><th scope="col">Weather</th><th scope="col">Season</th><th scope="col">Combined Bonuses</th></tr></thead>
-      <tbody id="current"></tbody>
-      <tbody id="upcoming"></tbody>
+      <thead><tr><th scope="col">Full Weather Period</th><th scope="col">Weather</th><th scope="col">Season</th><th scope="col">Combined Bonuses</th></tr></thead>
+      <tbody id="forecast-body"></tbody>
     </table>
   </div>
 </section>
@@ -42,7 +60,7 @@
   <summary>Recent Weather</summary>
   <div class="panel">
     <table>
-      <thead><tr><th scope="col">Dates (UTC)</th><th scope="col">Weather</th><th scope="col">Season</th><th scope="col">Combined Bonuses</th></tr></thead>
+      <thead><tr><th scope="col">Full Weather Period</th><th scope="col">Weather</th><th scope="col">Season</th><th scope="col">Combined Bonuses</th></tr></thead>
       <tbody id="history"></tbody>
     </table>
   </div>
