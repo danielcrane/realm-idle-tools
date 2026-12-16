@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const M=PublicWeather,$=id=>document.getElementById(id);
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',
+    hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'});
   let data=null,loading=false,followToday=true,dayShown;
 
   function setDates(range){
@@ -12,7 +14,7 @@
     return '<span class="condition"><img src="assets/weather/'+id+'.png" width="42" height="42" alt="">'+entry.name+'</span>';
   }
 
-  function weekRow(row,format,current){
+  function weekRow(row,current){
     const active=row.start===current;
     const title=active?'This Week':row.start===current+M.week?'Next Week':'';
     const lines=Object.entries(M.bonuses(row)).map(([stat,amount])=>
@@ -27,9 +29,7 @@
 
   function render(){
     const now=Date.now(),current=Math.floor(now/M.week)*M.week;
-    const format=new Intl.DateTimeFormat('en-GB',{timeZone:$('zone').value,day:'numeric',month:'short',year:'numeric',
-      hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'});
-    const rowHtml=row=>weekRow(row,format,current);
+    const rowHtml=row=>weekRow(row,current);
     if(data){
       const previous={start:Math.max(M.min,current-3*M.week),end:Math.min(M.max,current-M.day)};
       const history=M.periods(data,previous).reverse();
@@ -94,7 +94,6 @@
 
   $('forecast-form').addEventListener('submit',event=>{event.preventDefault();render();});
   for(const id of ['start','end'])$(id).addEventListener('change',()=>{followToday=false;render();});
-  $('zone').addEventListener('change',render);
   $('previous-weeks').addEventListener('click',()=>move(-1));
   $('next-weeks').addEventListener('click',()=>move(1));
   $('today').addEventListener('click',()=>{followToday=true;dayShown=undefined;refreshDay();});

@@ -34,10 +34,10 @@ tr[aria-current="date"]{background:var(--soft)}
 summary{padding:10px 0;cursor:pointer;color:var(--accent)}
 .recent[open] summary{margin-bottom:6px}
 #forecast-form{margin-top:22px;padding:18px 20px 14px}
-.date-fields{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:end;gap:14px}
+.date-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:14px}
 .date-fields label{font-size:.84rem;font-weight:600;min-width:0}
-input,select{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;margin-top:6px;background:var(--bg);color:var(--ink);padding:7px 10px;font:inherit;font-size:.96rem;font-weight:450}
-input,select,button{height:44px}
+input{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;margin-top:6px;background:var(--bg);color:var(--ink);padding:7px 10px;font:inherit;font-size:.96rem;font-weight:450}
+input,button{height:44px}
 .date-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .date-nav button{color:var(--accent);background:var(--soft);font-size:.9rem}
 #today{background:none;border:1px solid var(--line)}
@@ -59,10 +59,10 @@ button:enabled:hover{filter:brightness(.94);text-decoration:underline;text-under
 @media(max-width:850px){
   .date-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   #forecast-form{padding:14px}
-  .date-fields button{font-size:.92rem;padding:6px}
+  .date-fields button{grid-column:1/-1;font-size:.92rem;padding:6px}
   .date-nav{gap:6px}
   .date-nav button{padding-inline:10px}
-  input,select{padding-inline:6px;font-size:.92rem}
+  input{padding-inline:6px;font-size:.92rem}
   table,tbody{display:block}
   thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
   tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;padding:16px;align-items:center}
@@ -89,7 +89,7 @@ button:enabled:hover{filter:brightness(.94);text-decoration:underline;text-under
 @media(max-width:365px){
   #forecast-form{padding:10px}
   .date-fields{gap:8px}
-  input,select{font-size:.81rem;padding-inline:3px}
+  input{font-size:.81rem;padding-inline:3px}
   .date-nav button{font-size:.77rem}
   .date-fields button{font-size:.83rem}
   tbody tr{padding:14px 12px}
