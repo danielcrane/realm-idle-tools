@@ -1,10 +1,10 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;line-height:1.5}
-body>main{max-width:1140px}
+body>main{max-width:1184px}
 h1{margin:0 0 12px}
 h2,summary{font-size:1.25rem;line-height:1.3;font-weight:650}
-h2{margin:30px 0 14px}
+h2{margin:0}
 p{margin:0}
 .intro,#freshness{color:var(--muted)}
 .intro strong{font-weight:600;color:var(--ink)}
@@ -13,15 +13,16 @@ p{margin:0}
 button{border:0;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;border-radius:8px;padding:10px 16px;cursor:pointer}
 .panel{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
 table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
-th,td{padding:16px 20px}
-th:first-child{width:24%}
-thead th:nth-child(2){width:25%}
-thead th:nth-child(3){width:20%}
+th,td{padding:16px}
+th:first-child{width:29%}
+thead th:nth-child(2){width:23%}
+thead th:nth-child(3){width:18%}
 thead th,.week-label{font-size:.76rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;font-weight:700}
 thead th{padding-block:12px}
 tbody tr{border-top:1px solid var(--line)}
-tbody th{font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:550}
-#current{background:var(--soft)}
+tbody th{font-variant-numeric:tabular-nums;font-size:.92rem;font-weight:600}
+tbody th small{display:block;font-size:.84rem;font-weight:400;color:var(--muted);margin-top:3px}
+tr[aria-current="date"]{background:var(--soft)}
 .week-label{display:block;margin-bottom:4px;color:var(--accent)}
 .condition{display:flex;align-items:center;gap:12px;font-weight:650}
 .condition img{object-fit:contain;flex-shrink:0}
@@ -32,27 +33,65 @@ tbody th{font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:550}
 .recent{margin-top:20px}
 summary{padding:10px 0;cursor:pointer;color:var(--accent)}
 .recent[open] summary{margin-bottom:6px}
-@media(max-width:960px){
+#forecast-form{margin-top:22px;padding:18px 20px 14px}
+.date-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:14px}
+.date-fields label{font-size:.84rem;font-weight:600;min-width:0}
+input{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;margin-top:6px;background:var(--bg);color:var(--ink);padding:7px 10px;font:inherit;font-size:.96rem;font-weight:450}
+input,button{height:44px}
+.date-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.date-nav button{color:var(--accent);background:var(--soft);font-size:.9rem}
+#today{background:none;border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover{filter:brightness(.94);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.section-head{margin:24px 0 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
+.hint,#summary{font-size:.84rem;color:var(--muted)}
+.hint{margin:10px 0 14px}
+#error,#historical{margin:14px 0;background:var(--soft);padding:12px 16px;border-left:3px solid var(--accent);font-size:.92rem}
+@media(max-width:1000px){
   th,td{padding:14px 10px}
   .condition{gap:7px;font-size:.94rem}
   .condition img{width:34px;height:34px}
   .season img{width:26px;height:26px}
   tbody th,.bonus{font-size:.84rem}
+  tbody th small{font-size:.78rem}
 }
-@media(max-width:800px){
+@media(max-width:850px){
+  .date-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #forecast-form{padding:14px}
+  .date-fields button{grid-column:1/-1;font-size:.92rem;padding:6px}
+  .date-nav{gap:6px}
+  .date-nav button{padding-inline:10px}
+  input{padding-inline:6px;font-size:.92rem}
   table,tbody{display:block}
   thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
   tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;padding:16px;align-items:center}
   tbody:first-of-type tr:first-child{border-top:0}
   th,td{padding:0}
-  tbody th:first-child{display:flex;align-items:center;gap:8px;justify-content:space-between;grid-column:1/-1;width:100%;color:var(--muted)}
-  .week-label{margin:0}
+  tbody th:first-child{grid-column:1/-1;width:100%}
+  .week-label{float:right;margin:0}
   .condition{font-size:1rem}
   .season .condition{font-size:.88rem;gap:5px}
   .bonuses{display:flex;flex-wrap:wrap;gap:3px 16px;grid-column:1/-1}
   .bonus b{min-width:auto}
 }
+@media(max-width:520px){
+  .date-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .date-nav button{font-size:.82rem;padding:3px 6px;line-height:1.25}
+  .date-fields label,.hint,#summary{font-size:.79rem}
+  .section-head{margin-top:18px;display:block}
+  #summary{display:block;margin-top:4px}
+  .date-nav [aria-hidden]{display:none}
+}
+@media(max-width:380px){
+  .date-nav .step{display:block}
+}
 @media(max-width:365px){
+  #forecast-form{padding:10px}
+  .date-fields{gap:8px}
+  input{font-size:.81rem;padding-inline:3px}
+  .date-nav button{font-size:.77rem}
+  .date-fields button{font-size:.83rem}
   tbody tr{padding:14px 12px}
   .condition{font-size:.9rem}
   .condition img{width:28px;height:28px}

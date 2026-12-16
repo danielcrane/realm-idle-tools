@@ -1,6 +1,8 @@
 (function(root){
   'use strict';
-  const week=7*86400000;
+  const day=86400000,week=7*day;
+  const min=Date.UTC(1970,0,1),max=Date.UTC(2100,11,31);
+  const dateString=t=>new Date(t).toISOString().slice(0,10);
   const weather={
     sunny:{name:'Sunny',bonus:{'Melee Damage':8,Gold:6}},
     rain:{name:'Rain',bonus:{'Magic Damage':8,'Gathering Speed':6}},
@@ -27,20 +29,53 @@
   }
 
   function validate(data){
-    const start=data?.current?.start;
-    if(!Number.isSafeInteger(start)||start%week!==0||data.validUntil!==start+week||
-       !Number.isFinite(data.asOf)||data.asOf<start||data.asOf>=data.validUntil||
-       !Array.isArray(data.history)||data.history.length!==3||
-       !Array.isArray(data.upcoming)||data.upcoming.length!==4)throw Error('Invalid weekly update');
-    const rows=[...data.history].reverse().concat(data.current,data.upcoming);
-    for(const [i,row] of rows.entries()){
-      if(row?.start!==start+(i-3)*week||row.end!==row.start+week||
-         typeof row.weather!=='string'||!Object.hasOwn(weather,row.weather)||
-         typeof row.season!=='string'||!Object.hasOwn(seasons,row.season))throw Error('Invalid weather period');
+    if(!Array.isArray(data?.types)||!Array.isArray(data.weeks)||data.weeks.length!==Math.floor(max/week)+1)
+      throw Error('Invalid calendar length');
+    for(const row of data.types){
+      if(typeof row?.weather!=='string'||!Object.hasOwn(weather,row.weather)||
+         typeof row.season!=='string'||!Object.hasOwn(seasons,row.season))throw Error('Unknown weather or season');
+    }
+    for(const i of data.weeks){
+      if(!Number.isInteger(i)||i<0||i>=data.types.length)throw Error('Missing weather period');
     }
     return data;
   }
-  const model={weather,seasons,bonuses,validate};
+
+  function parseDate(value){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(value))throw Error('Choose both a start date and an end date.');
+    const t=Date.parse(value+'T00:00:00Z');
+    if(!Number.isFinite(t)||dateString(t)!==value)throw Error('Choose a valid calendar date.');
+    if(t<min||t>max)throw Error('Choose dates between 1 January 1970 and 31 December 2100.');
+    return t;
+  }
+
+  function selection(first,last){
+    const start=parseDate(first),end=parseDate(last);
+    if(end<start)throw Error('The end date must be on or after the start date.');
+    if(end-start+day>3660*day)throw Error('Choose a range of 3,660 days or fewer.');
+    return {start,end};
+  }
+
+  function shift(range,direction){
+    const offset=direction*28*day;
+    const start=range.start+offset,end=range.end+offset;
+    return start<min||end>max?null:{start,end};
+  }
+
+  function today(now){
+    const start=Math.min(max,Math.max(min,Math.floor(now/day)*day));
+    return {start,end:Math.min(max,start+27*day)};
+  }
+
+  function periods(data,{start,end}){
+    const rows=[];
+    for(let i=Math.floor(start/week);i<=Math.floor(end/week);i++){
+      rows.push({...data.types[data.weeks[i]],start:i*week,end:(i+1)*week});
+    }
+    return rows;
+  }
+
+  const model={weather,seasons,bonuses,validate,selection,shift,today,periods,dateString,day,week,min,max};
   if(typeof module==='object')module.exports=model;
   else root.PublicWeather=model;
 })(globalThis);
